@@ -1,0 +1,781 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kegiatan SSB - SSB TRFL</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary:#00a65a;
+      --primary-dark:#005c35;
+      --gold:#ffd166;
+      --blue:#2563eb;
+      --danger:#ef4444;
+      --dark:#07130d;
+      --muted:#64748b;
+      --line:#dbeade;
+      --card:#fff;
+      --shadow:0 20px 54px rgba(0,73,35,.14);
+    }
+
+    * { box-sizing:border-box; }
+
+    body {
+      margin:0;
+      min-height:100vh;
+      font-family:"Segoe UI", Arial, sans-serif;
+      color:var(--dark);
+      background:
+        radial-gradient(circle at 8% 12%, rgba(0,166,90,.15), transparent 30%),
+        radial-gradient(circle at 90% 16%, rgba(255,209,102,.22), transparent 28%),
+        linear-gradient(135deg,#f8fff9,#edf8f0);
+    }
+
+    .topbar {
+      padding:22px 30px;
+      background:linear-gradient(135deg,var(--primary-dark),var(--primary));
+      color:#fff;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:18px;
+      position:sticky;
+      top:0;
+      z-index:10;
+      box-shadow:0 12px 34px rgba(0,92,53,.25);
+    }
+
+    .brand { display:flex; align-items:center; gap:14px; }
+    .brand-icon {
+      width:58px;
+      height:58px;
+      border-radius:18px;
+      background:rgba(255,255,255,.15);
+      border:1px solid rgba(255,255,255,.28);
+      display:grid;
+      place-items:center;
+      color:var(--gold);
+      font-size:25px;
+    }
+    .brand h1 { margin:0; font-size:28px; font-weight:1000; }
+    .brand p { margin:5px 0 0; opacity:.86; font-weight:700; }
+
+    .btn {
+      border:0;
+      cursor:pointer;
+      border-radius:12px;
+      padding:12px 16px;
+      font-weight:900;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:9px;
+      text-decoration:none;
+      transition:.2s ease;
+      white-space:nowrap;
+      font-family:inherit;
+    }
+    .btn:hover { transform:translateY(-2px); }
+    .btn-white { background:#fff; color:var(--primary-dark); }
+    .btn-green { background:linear-gradient(135deg,var(--primary),#0bbd6a); color:#fff; }
+    .btn-dark { background:#10251a; color:#fff; }
+    .btn-blue { background:var(--blue); color:#fff; }
+    .btn-danger { background:var(--danger); color:#fff; }
+    .btn:disabled { opacity:.55; cursor:not-allowed; transform:none; }
+
+    .page {
+      width:min(1380px,94vw);
+      margin:28px auto 60px;
+    }
+
+    .grid {
+      display:grid;
+      grid-template-columns:420px 1fr;
+      gap:22px;
+      align-items:start;
+    }
+
+    .panel {
+      background:rgba(255,255,255,.94);
+      border:1px solid rgba(0,92,53,.12);
+      border-radius:22px;
+      padding:20px;
+      box-shadow:var(--shadow);
+    }
+
+    .panel-title {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:16px;
+    }
+    .panel-title h2 {
+      margin:0;
+      font-size:20px;
+      color:var(--primary-dark);
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .form-group { display:grid; gap:7px; margin-bottom:13px; }
+    label {
+      font-weight:900;
+      color:#315442;
+      font-size:13px;
+      letter-spacing:.45px;
+      text-transform:uppercase;
+    }
+    input, select, textarea {
+      width:100%;
+      border:1px solid var(--line);
+      border-radius:12px;
+      padding:12px 13px;
+      background:#fff;
+      color:var(--dark);
+      outline:none;
+      font-size:15px;
+      font-weight:700;
+      font-family:inherit;
+    }
+    textarea { min-height:92px; resize:vertical; }
+    input:focus, select:focus, textarea:focus {
+      border-color:var(--primary);
+      box-shadow:0 0 0 4px rgba(0,166,90,.1);
+    }
+
+    .hint {
+      color:var(--muted);
+      font-size:13px;
+      font-weight:700;
+      line-height:1.5;
+    }
+
+    .upload-box {
+      border:2px dashed #b9dfc7;
+      border-radius:16px;
+      padding:18px;
+      background:#f7fff9;
+      cursor:pointer;
+      display:grid;
+      gap:8px;
+      text-align:center;
+      color:var(--primary-dark);
+    }
+    .upload-box i { font-size:28px; color:var(--primary); }
+    .file-name { color:var(--muted); font-weight:800; font-size:13px; }
+
+    .toolbar {
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      margin-bottom:16px;
+    }
+    .toolbar select,
+    .toolbar input {
+      width:auto;
+      min-width:170px;
+    }
+
+    .events {
+      display:grid;
+      gap:14px;
+    }
+
+    .event-card {
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:16px;
+      box-shadow:0 10px 24px rgba(0,0,0,.04);
+    }
+    .event-head {
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:flex-start;
+      margin-bottom:10px;
+    }
+    .event-head h3 { margin:0; font-size:19px; color:var(--dark); }
+    .event-meta {
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-top:8px;
+    }
+    .badge {
+      border-radius:999px;
+      padding:6px 10px;
+      background:#eefbf2;
+      color:var(--primary-dark);
+      font-size:12px;
+      font-weight:900;
+      text-transform:uppercase;
+    }
+    .badge-blue { background:#eff6ff; color:#1d4ed8; }
+    .badge-gold { background:#fff8df; color:#9a6200; }
+
+    .notes {
+      color:#3b5245;
+      line-height:1.55;
+      font-weight:650;
+      margin:10px 0 0;
+      white-space:pre-wrap;
+    }
+
+    .photos {
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+      gap:10px;
+      margin-top:14px;
+    }
+    .photo-link {
+      display:block;
+      border-radius:14px;
+      overflow:hidden;
+      border:1px solid var(--line);
+      background:#f8fafc;
+      aspect-ratio:4/3;
+    }
+
+    .photo-item {
+      position:relative;
+    }
+
+    .photo-delete-btn {
+      position:absolute;
+      right:7px;
+      top:7px;
+      width:34px;
+      height:34px;
+      border:0;
+      border-radius:50%;
+      background:rgba(185,28,28,.92);
+      color:#fff;
+      cursor:pointer;
+      display:grid;
+      place-items:center;
+      box-shadow:0 8px 20px rgba(0,0,0,.22);
+    }
+    .photo-link img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .empty {
+      background:#fff;
+      border:1px dashed #b9dfc7;
+      border-radius:18px;
+      padding:34px;
+      text-align:center;
+      color:var(--muted);
+      font-weight:900;
+    }
+
+    .toast {
+      position:fixed;
+      right:20px;
+      bottom:20px;
+      z-index:100;
+      min-width:280px;
+      max-width:min(420px,92vw);
+      padding:14px 16px;
+      border-radius:14px;
+      color:#fff;
+      background:#10251a;
+      box-shadow:0 18px 46px rgba(0,0,0,.22);
+      opacity:0;
+      transform:translateY(16px);
+      pointer-events:none;
+      transition:.2s ease;
+      font-weight:850;
+    }
+    .toast.active { opacity:1; transform:translateY(0); }
+    .toast.error { background:#b91c1c; }
+    .toast.success { background:#047857; }
+
+    @media (max-width: 900px) {
+      .topbar { align-items:flex-start; flex-direction:column; }
+      .grid { grid-template-columns:1fr; }
+      .toolbar select, .toolbar input { width:100%; }
+    }
+  </style>
+  <link rel="stylesheet" href="mobile_production.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon"><i class="fa-solid fa-images"></i></div>
+      <div>
+        <h1>Dokumentasi Kegiatan</h1>
+        <p>Latihan, sparing, dan kompetisi tersimpan terpisah di Google Drive</p>
+      </div>
+    </div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <a class="btn btn-white" href="galeri_foto.html"><i class="fa-solid fa-photo-film"></i> Galeri</a>
+      <a class="btn btn-white" href="dashboard.html"><i class="fa-solid fa-arrow-left"></i> Dashboard</a>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="grid">
+      <aside class="panel" id="formPanel">
+        <div class="panel-title">
+          <h2><i class="fa-solid fa-cloud-arrow-up"></i> Upload Kegiatan</h2>
+        </div>
+
+        <form id="activityForm">
+          <div class="form-group">
+            <label for="activityType">Jenis Kegiatan</label>
+            <select id="activityType" required>
+              <option value="latihan">Latihan</option>
+              <option value="sparing">Main Sparing</option>
+              <option value="kompetisi">Kompetisi</option>
+              <option value="desain_baju">Desain Baju</option>
+              <option value="foto_atlet">Foto Atlet</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="activityDate">Tanggal</label>
+            <input id="activityDate" type="date" required>
+          </div>
+
+          <div class="form-group">
+            <label for="activityTitle">Judul</label>
+            <input id="activityTitle" type="text" required placeholder="Contoh: Latihan finishing U-13">
+          </div>
+
+          <div class="form-group">
+            <label for="activityLocation">Lokasi</label>
+            <input id="activityLocation" type="text" placeholder="Contoh: Lapangan Mojang">
+          </div>
+
+          <div class="form-group">
+            <label for="activityNotes">Catatan</label>
+            <textarea id="activityNotes" placeholder="Ringkasan kegiatan, lawan sparing, skor, atau catatan pelatih"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>Foto Kegiatan</label>
+            <div class="upload-box" id="uploadBox">
+              <i class="fa-solid fa-folder-open"></i>
+              <strong>Klik untuk pilih foto</strong>
+              <span class="hint">Bisa pilih banyak foto. Maksimal 6MB per file, otomatis dikompres sebelum masuk Drive.</span>
+              <div class="file-name" id="fileName">Belum ada file dipilih</div>
+            </div>
+            <input id="photoInput" type="file" accept=".jpg,.jpeg,.png,.webp" multiple style="display:none">
+          </div>
+
+          <button class="btn btn-green" id="saveBtn" type="submit">
+            <i class="fa-solid fa-floppy-disk"></i> Simpan Kegiatan
+          </button>
+        </form>
+      </aside>
+
+      <section class="panel">
+        <div class="panel-title">
+          <h2><i class="fa-solid fa-calendar-days"></i> Daftar Kegiatan</h2>
+        </div>
+
+        <div class="toolbar">
+          <select id="filterType">
+            <option value="all">Semua Kegiatan</option>
+            <option value="latihan">Latihan</option>
+            <option value="sparing">Main Sparing</option>
+            <option value="kompetisi">Kompetisi</option>
+            <option value="desain_baju">Desain Baju</option>
+            <option value="foto_atlet">Foto Atlet</option>
+          </select>
+          <input id="filterMonth" type="month">
+          <button class="btn btn-dark" id="refreshBtn" type="button">
+            <i class="fa-solid fa-rotate"></i> Refresh
+          </button>
+        </div>
+
+        <div class="events" id="eventsWrap">
+          <div class="empty">Memuat kegiatan...</div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+    import {
+      auth,
+      firestoreDb,
+      collection,
+      doc,
+      getDoc,
+      getDocs,
+      addDoc,
+      updateDoc,
+      serverTimestamp,
+      onAuthStateChanged
+    } from './firebase_config.js';
+    import { uploadFileToDrive } from './drive_storage.js';
+
+    const activityForm = document.getElementById('activityForm');
+    const activityType = document.getElementById('activityType');
+    const activityDate = document.getElementById('activityDate');
+    const activityTitle = document.getElementById('activityTitle');
+    const activityLocation = document.getElementById('activityLocation');
+    const activityNotes = document.getElementById('activityNotes');
+    const uploadBox = document.getElementById('uploadBox');
+    const photoInput = document.getElementById('photoInput');
+    const fileName = document.getElementById('fileName');
+    const saveBtn = document.getElementById('saveBtn');
+    const formPanel = document.getElementById('formPanel');
+    const filterType = document.getElementById('filterType');
+    const filterMonth = document.getElementById('filterMonth');
+    const refreshBtn = document.getElementById('refreshBtn');
+    const eventsWrap = document.getElementById('eventsWrap');
+    const toast = document.getElementById('toast');
+
+    const typeLabels = {
+      latihan: 'Latihan',
+      sparing: 'Main Sparing',
+      kompetisi: 'Kompetisi',
+      desain_baju: 'Desain Baju',
+      foto_atlet: 'Foto Atlet'
+    };
+
+    const folderByType = {
+      latihan: 'foto_kegiatan_latihan',
+      sparing: 'foto_kegiatan_sparing',
+      kompetisi: 'foto_kegiatan_kompetisi',
+      desain_baju: 'desain_baju',
+      foto_atlet: 'foto_atlet'
+    };
+
+    const monthNames = [
+      'januari','februari','maret','april','mei','juni',
+      'juli','agustus','september','oktober','november','desember'
+    ];
+
+    const state = {
+      user: null,
+      profile: null,
+      role: 'guest',
+      events: [],
+      selectedFiles: []
+    };
+
+    const today = new Date();
+    activityDate.value = today.toISOString().slice(0, 10);
+    filterMonth.value = today.toISOString().slice(0, 7);
+
+    function showToast(message, type = 'info') {
+      toast.textContent = message;
+      toast.className = `toast active ${type}`;
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => toast.classList.remove('active'), 3600);
+    }
+
+    function escapeHTML(value) {
+      return String(value ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+
+    function safe(value, fallback = '-') {
+      const text = String(value ?? '').trim();
+      return text || fallback;
+    }
+
+    function normalizeRole(value) {
+      const role = String(value || '').trim().toLowerCase();
+      if (['owner', 'superadmin', 'admin'].includes(role)) return 'admin';
+      if (['coach', 'pelatih'].includes(role)) return 'coach';
+      if (['player', 'siswa', 'atlet'].includes(role)) return 'player';
+      return 'guest';
+    }
+
+    function isStaff() {
+      return ['admin', 'coach'].includes(state.role);
+    }
+
+    function cleanFilename(value) {
+      return safe(value, 'kegiatan')
+        .replace(/[\\/:*?"<>|#%{}[\]^~`]+/g, '_')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function monthFolder(dateText) {
+      const date = new Date(`${dateText}T00:00:00`);
+      if (Number.isNaN(date.getTime())) return '';
+      return `${String(date.getMonth() + 1).padStart(2, '0')}_${monthNames[date.getMonth()]}`;
+    }
+
+    function formatDate(dateText) {
+      const date = new Date(`${dateText}T00:00:00`);
+      if (Number.isNaN(date.getTime())) return safe(dateText);
+      return date.toLocaleDateString('id-ID', {
+        weekday: 'long',
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric'
+      });
+    }
+
+    function photoPreviewUrl(file) {
+      if (file.thumbnailUrl) return file.thumbnailUrl;
+      if (file.id) return `https://drive.google.com/thumbnail?id=${encodeURIComponent(file.id)}&sz=w1200`;
+      return file.viewUrl || file.webViewLink || '';
+    }
+
+    function validateFiles(files) {
+      const allowed = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+      const list = Array.from(files || []);
+
+      if (!list.length) {
+        showToast('Pilih minimal satu foto kegiatan.', 'error');
+        return false;
+      }
+
+      const invalid = list.find((file) => !allowed.includes(file.type));
+      if (invalid) {
+        showToast('Foto harus format JPG, PNG, atau WEBP.', 'error');
+        return false;
+      }
+
+      const tooLarge = list.find((file) => file.size > 6 * 1024 * 1024);
+      if (tooLarge) {
+        showToast(`File ${tooLarge.name} lebih dari 6MB.`, 'error');
+        return false;
+      }
+
+      return true;
+    }
+
+    async function loadProfile(user) {
+      const snap = await getDoc(doc(firestoreDb, 'users', user.uid));
+      state.profile = snap.exists() ? { id: snap.id, ...snap.data() } : null;
+      state.role = normalizeRole(state.profile?.role || localStorage.getItem('role') || 'player');
+    }
+
+    async function loadEvents() {
+      eventsWrap.innerHTML = '<div class="empty">Memuat kegiatan...</div>';
+
+      const snap = await getDocs(collection(firestoreDb, 'app_data'));
+      state.events = [];
+      snap.forEach((item) => {
+        const data = item.data();
+        if (data.type === 'activity_event') {
+          state.events.push({ id: item.id, ...data });
+        }
+      });
+
+      state.events.sort((a, b) => safe(b.activity_date, '').localeCompare(safe(a.activity_date, '')));
+      renderEvents();
+    }
+
+    function renderEvents() {
+      const selectedType = filterType.value;
+      const selectedMonth = filterMonth.value;
+
+      const rows = state.events.filter((event) => {
+        const typeOk = selectedType === 'all' || event.activity_type === selectedType;
+        const monthOk = !selectedMonth || safe(event.activity_date, '').startsWith(selectedMonth);
+        return typeOk && monthOk;
+      });
+
+      if (!rows.length) {
+        eventsWrap.innerHTML = '<div class="empty">Belum ada kegiatan untuk filter ini.</div>';
+        return;
+      }
+
+      eventsWrap.innerHTML = rows.map((event) => {
+        const files = Array.isArray(event.files) ? event.files : [];
+        const type = safe(event.activity_type, 'latihan');
+        const badgeClass = type === 'kompetisi' ? 'badge-gold' : type === 'sparing' ? 'badge-blue' : '';
+
+        return `
+          <article class="event-card">
+            <div class="event-head">
+              <div>
+                <h3>${escapeHTML(event.title || typeLabels[type] || 'Kegiatan')}</h3>
+                <div class="event-meta">
+                  <span class="badge ${badgeClass}">${escapeHTML(typeLabels[type] || type)}</span>
+                  <span class="badge">${escapeHTML(formatDate(event.activity_date))}</span>
+                  <span class="badge">${escapeHTML(event.location || 'Lokasi belum diisi')}</span>
+                </div>
+              </div>
+              ${event.drive_folder_link ? `<a class="btn btn-blue" href="${escapeHTML(event.drive_folder_link)}" target="_blank" rel="noopener"><i class="fa-solid fa-folder-open"></i> Drive</a>` : ''}
+            </div>
+            ${event.notes ? `<p class="notes">${escapeHTML(event.notes)}</p>` : ''}
+            <div class="photos">
+              ${files.map((file, index) => `
+                <div class="photo-item">
+                  <a class="photo-link" href="${escapeHTML(file.webViewLink || file.viewUrl || '#')}" target="_blank" rel="noopener">
+                    <img src="${escapeHTML(photoPreviewUrl(file))}" alt="${escapeHTML(file.name || 'Foto kegiatan')}">
+                  </a>
+                  ${isStaff() ? `<button class="photo-delete-btn" type="button" data-action="delete-photo" data-event-id="${escapeHTML(event.id)}" data-file-index="${index}" title="Hapus dari kegiatan"><i class="fa-solid fa-trash"></i></button>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      eventsWrap.querySelectorAll('[data-action="delete-photo"]').forEach((button) => {
+        button.addEventListener('click', deletePhotoFromEvent);
+      });
+    }
+
+    async function deletePhotoFromEvent(event) {
+      event.preventDefault();
+      event.stopPropagation();
+
+      if (!isStaff()) {
+        showToast('Hanya admin atau coach yang bisa menghapus foto kegiatan.', 'error');
+        return;
+      }
+
+      const eventId = event.currentTarget.dataset.eventId;
+      const fileIndex = Number(event.currentTarget.dataset.fileIndex);
+      const activity = state.events.find((item) => item.id === eventId);
+      const files = Array.isArray(activity?.files) ? [...activity.files] : [];
+
+      if (!activity || !files[fileIndex]) {
+        showToast('Foto kegiatan tidak ditemukan.', 'error');
+        return;
+      }
+
+      if (!confirm('Hapus foto ini dari kegiatan? File di Google Drive tidak ikut dihapus.')) return;
+
+      files.splice(fileIndex, 1);
+
+      try {
+        await updateDoc(doc(firestoreDb, 'app_data', eventId), {
+          files,
+          updated_at: serverTimestamp()
+        });
+        showToast('Foto dihapus dari kegiatan.', 'success');
+        await loadEvents();
+      } catch (error) {
+        console.error(error);
+        showToast('Gagal menghapus foto kegiatan.', 'error');
+      }
+    }
+
+    async function saveActivity(event) {
+      event.preventDefault();
+
+      if (!isStaff()) {
+        showToast('Hanya admin atau coach yang bisa upload kegiatan.', 'error');
+        return;
+      }
+
+      const files = Array.from(photoInput.files || []);
+      if (!validateFiles(files)) return;
+
+      saveBtn.disabled = true;
+      const oldText = saveBtn.innerHTML;
+      saveBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Upload...';
+
+      try {
+        const type = activityType.value;
+        const dateText = activityDate.value;
+        const title = activityTitle.value.trim();
+        const location = activityLocation.value.trim();
+        const notes = activityNotes.value.trim();
+        const ownerName = state.profile?.nama || state.profile?.name || state.user.email || state.user.uid;
+        const year = dateText.slice(0, 4);
+        const month = monthFolder(dateText);
+        const folderTitle = `${dateText} ${title || typeLabels[type]}`;
+
+        const uploadedFiles = [];
+        for (let index = 0; index < files.length; index += 1) {
+          saveBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Upload ${index + 1}/${files.length}`;
+          const file = files[index];
+          const driveFile = await uploadFileToDrive(file, {
+            category: 'activity_photo',
+            folderName: folderByType[type] || 'foto_kegiatan_lain',
+            ownerId: state.user.uid,
+            ownerName: cleanFilename(folderTitle),
+            year,
+            month,
+            filename: file.name,
+            prefix: `${dateText}_${type}`
+          });
+          uploadedFiles.push(driveFile);
+        }
+
+        await addDoc(collection(firestoreDb, 'app_data'), {
+          type: 'activity_event',
+          activity_type: type,
+          activity_date: dateText,
+          title,
+          location,
+          notes,
+          files: uploadedFiles,
+          drive_folder_id: uploadedFiles[0]?.folderId || '',
+          drive_folder_name: uploadedFiles[0]?.folderName || '',
+          drive_folder_link: uploadedFiles[0]?.folderId ? `https://drive.google.com/drive/folders/${uploadedFiles[0].folderId}` : '',
+          created_by: state.user.uid,
+          created_by_email: state.user.email || '',
+          created_by_name: ownerName,
+          created_at: serverTimestamp(),
+          updated_at: serverTimestamp()
+        });
+
+        activityForm.reset();
+        activityDate.value = today.toISOString().slice(0, 10);
+        state.selectedFiles = [];
+        fileName.textContent = 'Belum ada file dipilih';
+        showToast('Kegiatan berhasil disimpan ke Google Drive.', 'success');
+        await loadEvents();
+      } catch (error) {
+        console.error(error);
+        showToast(error.message || 'Gagal menyimpan kegiatan.', 'error');
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = oldText;
+      }
+    }
+
+    uploadBox.addEventListener('click', () => photoInput.click());
+    photoInput.addEventListener('change', () => {
+      const files = Array.from(photoInput.files || []);
+      if (!files.length) {
+        fileName.textContent = 'Belum ada file dipilih';
+        return;
+      }
+      fileName.textContent = files.length === 1 ? files[0].name : `${files.length} foto dipilih`;
+    });
+
+    activityForm.addEventListener('submit', saveActivity);
+    filterType.addEventListener('change', renderEvents);
+    filterMonth.addEventListener('change', renderEvents);
+    refreshBtn.addEventListener('click', loadEvents);
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        window.location.href = 'index.html';
+        return;
+      }
+
+      state.user = user;
+      await loadProfile(user);
+      formPanel.style.display = isStaff() ? '' : 'none';
+      await loadEvents();
+    });
+  </script>
+</body>
+</html>
+
+

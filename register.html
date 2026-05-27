@@ -1,0 +1,1262 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Pendaftaran Atlet Baru - SSB TRFL MOJANG TANGSEL SC</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #00a65a;
+      --primary-dark: #005c35;
+      --gold: #ffd166;
+      --danger: #ef4444;
+      --blue: #2563eb;
+      --dark: #07130d;
+      --muted: #64748b;
+      --line: #dbeade;
+      --card: rgba(255,255,255,.96);
+      --shadow: 0 28px 80px rgba(0, 40, 20, .28);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--dark);
+      background:
+        radial-gradient(circle at 10% 8%, rgba(255,209,102,.24), transparent 28%),
+        radial-gradient(circle at 90% 18%, rgba(0,166,90,.22), transparent 28%),
+        linear-gradient(135deg, rgba(4,26,16,.94), rgba(7,19,13,.96)),
+        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260" viewBox="0 0 260 260"><rect width="260" height="260" fill="%2307130d"/><path d="M20 130h220M130 20v220" stroke="%2300a65a" stroke-opacity=".20" stroke-width="2" stroke-dasharray="8 10"/><circle cx="130" cy="130" r="56" fill="none" stroke="%23ffd166" stroke-opacity=".16" stroke-width="4"/></svg>');
+      background-size: cover, cover, cover, 340px;
+      padding: 28px 14px 60px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+    }
+
+    .shell {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      color: #fff;
+      margin-bottom: 22px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .brand-logo {
+      width: 74px;
+      height: 74px;
+      border-radius: 0;
+      background: transparent;
+      border: 0;
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-size: 27px;
+      overflow: visible;
+      flex: 0 0 auto;
+      filter: drop-shadow(0 12px 18px rgba(0,0,0,.26));
+    }
+
+    .brand-logo img {
+      width: 118%;
+      height: 118%;
+      object-fit: contain;
+      background: transparent;
+      padding: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 1000;
+      letter-spacing: -.5px;
+      line-height: 1.1;
+    }
+
+    .brand p {
+      margin: 4px 0 0;
+      color: rgba(255,255,255,.72);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 15px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.18);
+      color: #fff;
+      font-weight: 900;
+      backdrop-filter: blur(12px);
+    }
+
+    .card {
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.98), rgba(247,255,250,.94));
+      border-radius: 34px;
+      overflow: hidden;
+      box-shadow: 0 34px 100px rgba(0,0,0,.34);
+      border: 1px solid rgba(255,255,255,.62);
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 34px;
+      color: #fff;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.10), transparent 35%),
+        radial-gradient(circle at 86% 20%, rgba(255,209,102,.26), transparent 26%),
+        linear-gradient(135deg, #03150d, var(--primary-dark) 48%, var(--primary));
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: 24px;
+      border: 1px solid rgba(255,255,255,.16);
+      box-shadow: inset 0 0 0 1px rgba(255,209,102,.14);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "JOIN";
+      position: absolute;
+      right: 24px;
+      bottom: -28px;
+      font-size: clamp(82px, 13vw, 170px);
+      font-weight: 1000;
+      color: rgba(255,255,255,.08);
+      letter-spacing: -8px;
+      pointer-events: none;
+    }
+
+    .hero h2 {
+      position: relative;
+      z-index: 2;
+      margin: 0;
+      font-size: clamp(30px, 4vw, 56px);
+      font-weight: 1000;
+      letter-spacing: -1.8px;
+      line-height: 1;
+    }
+
+    .hero p {
+      position: relative;
+      z-index: 2;
+      margin: 12px 0 0;
+      max-width: 820px;
+      line-height: 1.65;
+      color: rgba(255,255,255,.88);
+      font-weight: 700;
+    }
+
+    .hero-badges {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.16);
+      border: 1px solid rgba(255,255,255,.22);
+      font-size: 13px;
+      font-weight: 900;
+      backdrop-filter: blur(12px);
+    }
+
+    form {
+      padding: 30px;
+    }
+
+    .notice {
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #854d0e;
+      font-weight: 800;
+      line-height: 1.55;
+      margin-bottom: 24px;
+    }
+
+    .section {
+      margin-bottom: 28px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section:last-of-type {
+      border-bottom: 0;
+    }
+
+    .section-title {
+      margin: 0 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: #0b2d1c;
+      font-size: 21px;
+      font-weight: 1000;
+    }
+
+    .section-title i {
+      width: 42px;
+      height: 42px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      font-size: 18px;
+      flex: 0 0 auto;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 17px;
+    }
+
+    .form-grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .form-group {
+      display: grid;
+      gap: 8px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 1000;
+      color: #315442;
+      text-transform: uppercase;
+      letter-spacing: .45px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 13px 14px;
+      background: #fff;
+      color: var(--dark);
+      font-size: 15px;
+      font-weight: 700;
+      outline: none;
+      transition: .18s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(0,166,90,.11);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 102px;
+      line-height: 1.55;
+    }
+
+    .gender-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .choice {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 13px;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 15px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .choice input {
+      width: auto;
+    }
+
+    .age-hint {
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 13px;
+      margin-top: -2px;
+    }
+
+    .photo-preview {
+      width: 104px;
+      height: 104px;
+      border-radius: 24px;
+      display: none;
+      object-fit: cover;
+      border: 3px solid #fff;
+      box-shadow: 0 14px 30px rgba(0,0,0,.15);
+      margin-top: 10px;
+    }
+
+    .terms {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 15px;
+      background: #f0fff5;
+      border: 1px solid #c9f5d7;
+      border-radius: 18px;
+      color: #0b5e35;
+      font-weight: 800;
+      line-height: 1.5;
+      margin-bottom: 22px;
+    }
+
+    .terms input {
+      width: auto;
+      margin-top: 4px;
+      flex: 0 0 auto;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+
+    .btn {
+      border: 0;
+      cursor: pointer;
+      border-radius: 15px;
+      padding: 14px 18px;
+      font-weight: 1000;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      transition: .2s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      box-shadow: 0 14px 30px rgba(0,166,90,.24);
+      min-width: 260px;
+    }
+
+    .btn-light {
+      background: #f1f5f9;
+      color: #334155;
+    }
+
+    .btn:disabled {
+      opacity: .62;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      top: 18px;
+      z-index: 999;
+      max-width: 460px;
+      display: none;
+      background: #fff;
+      border-left: 6px solid var(--primary);
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: 0 18px 44px rgba(0,0,0,.22);
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .toast.active {
+      display: block;
+    }
+
+    .toast.error {
+      border-left-color: var(--danger);
+    }
+
+    .toast.success {
+      border-left-color: var(--primary);
+    }
+
+    @media (max-width: 820px) {
+      body {
+        padding: 18px 10px 40px;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .back-link {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .hero,
+      form {
+        padding: 22px;
+      }
+
+      .card {
+        border-radius: 24px;
+      }
+
+      .form-grid,
+      .form-grid.three,
+      .gender-row {
+        grid-template-columns: 1fr;
+      }
+
+      .actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="mobile_production.css">
+</head>
+
+<body>
+  <div class="shell">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-logo">
+          <img src="logo.png" alt="Logo SSB" onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=&quot;fa-solid fa-shield-halved&quot;></i>';">
+        </div>
+        <div>
+          <h1>SSB TRFL MOJANG TANGSEL SC</h1>
+          <p>Akademi Sepak Bola Berlisensi - Formulir Resmi Atlet Baru</p>
+        </div>
+      </div>
+
+      <a href="index.html" class="back-link">
+        <i class="fa-solid fa-arrow-left"></i> Kembali ke Login
+      </a>
+    </div>
+
+    <div class="card">
+      <section class="hero">
+        <h2>Pendaftaran Atlet Baru</h2>
+        <p>
+          Isi data calon atlet dengan lengkap untuk mengikuti proses pembinaan resmi SSB TRFL Mojang Tangsel SC,
+          akademi sepak bola berlisensi dengan pelatih bersertifikat dan program latihan berjenjang.
+        </p>
+
+        <div class="hero-badges">
+          <span class="hero-badge"><i class="fa-solid fa-certificate"></i> Berlisensi</span>
+          <span class="hero-badge"><i class="fa-solid fa-user-tie"></i> Pelatih Bersertifikat</span>
+          <span class="hero-badge"><i class="fa-solid fa-futbol"></i> Pembinaan Profesional</span>
+        </div>
+      </section>
+
+      <form id="registerForm" autocomplete="on">
+        <div class="notice">
+          <i class="fa-solid fa-circle-info"></i>
+          Pendaftaran ini khusus untuk calon <b>atlet/siswa</b>. Data digunakan untuk kebutuhan pembinaan,
+          komunikasi wali, evaluasi perkembangan, dan administrasi resmi SSB.
+        </div>
+
+        <section class="section">
+          <h3 class="section-title">
+            <i class="fa-solid fa-lock"></i>
+            Data Akun Login
+          </h3>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="email">Email Aktif</label>
+              <input type="email" id="email" placeholder="contoh@email.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="password">Password</label>
+              <input type="password" id="password" minlength="6" placeholder="Minimal 6 karakter" required>
+            </div>
+
+            <div class="form-group">
+              <label for="confirmPassword">Ulangi Password</label>
+              <input type="password" id="confirmPassword" minlength="6" placeholder="Ulangi password" required>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Nomor HP Atlet / WhatsApp</label>
+              <input type="tel" id="phone" placeholder="08xxxxxxxxxx" required>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h3 class="section-title">
+            <i class="fa-solid fa-id-card"></i>
+            Identitas Atlet
+          </h3>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="nama">Nama Lengkap Atlet</label>
+              <input type="text" id="nama" placeholder="Nama sesuai identitas" required>
+            </div>
+
+            <div class="form-group">
+              <label for="namaPanggilan">Nama Panggilan</label>
+              <input type="text" id="namaPanggilan" placeholder="Contoh: Rendi" required>
+            </div>
+
+            <div class="form-group">
+              <label>Jenis Kelamin</label>
+              <div class="gender-row">
+                <label class="choice">
+                  <input type="radio" name="jenisKelamin" value="Laki-laki" required>
+                  <i class="fa-solid fa-mars"></i> Laki-laki
+                </label>
+
+                <label class="choice">
+                  <input type="radio" name="jenisKelamin" value="Perempuan" required>
+                  <i class="fa-solid fa-venus"></i> Perempuan
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="agama">Agama</label>
+              <select id="agama" required>
+                <option value="">Pilih agama</option>
+                <option>Islam</option>
+                <option>Kristen</option>
+                <option>Katolik</option>
+                <option>Hindu</option>
+                <option>Buddha</option>
+                <option>Konghucu</option>
+                <option>Lainnya</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="tempatLahir">Tempat Lahir</label>
+              <input type="text" id="tempatLahir" placeholder="Kota kelahiran" required>
+            </div>
+
+            <div class="form-group">
+              <label for="tanggalLahir">Tanggal Lahir</label>
+              <input type="date" id="tanggalLahir" required>
+              <div class="age-hint" id="ageHint">Usia akan dihitung otomatis.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="nik">NIK / Nomor Identitas</label>
+              <input type="text" id="nik" placeholder="Opsional">
+            </div>
+
+            <div class="form-group">
+              <label for="noKK">Nomor Kartu Keluarga</label>
+              <input type="text" id="noKK" placeholder="Opsional">
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h3 class="section-title">
+            <i class="fa-solid fa-school"></i>
+            Data Sekolah & Fisik
+          </h3>
+
+          <div class="form-grid three">
+            <div class="form-group">
+              <label for="sekolah">Asal Sekolah</label>
+              <input type="text" id="sekolah" placeholder="Nama sekolah" required>
+            </div>
+
+            <div class="form-group">
+              <label for="kelas">Kelas</label>
+              <input type="text" id="kelas" placeholder="Contoh: 5 SD / 7 SMP" required>
+            </div>
+
+            <div class="form-group">
+              <label for="kelompokUsia">Kelompok Usia</label>
+              <select id="kelompokUsia" required>
+                <option value="">Pilih kelompok</option>
+                <option>U-6</option>
+                <option>U-8</option>
+                <option>U-10</option>
+                <option>U-12</option>
+                <option>U-14</option>
+                <option>U-16</option>
+                <option>U-18</option>
+                <option>Senior</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="tinggi">Tinggi Badan</label>
+              <input type="number" id="tinggi" min="70" max="230" placeholder="cm">
+            </div>
+
+            <div class="form-group">
+              <label for="berat">Berat Badan</label>
+              <input type="number" id="berat" min="15" max="150" placeholder="kg">
+            </div>
+
+            <div class="form-group">
+              <label for="golonganDarah">Golongan Darah</label>
+              <select id="golonganDarah">
+                <option value="">Belum tahu</option>
+                <option>A</option>
+                <option>B</option>
+                <option>AB</option>
+                <option>O</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h3 class="section-title">
+            <i class="fa-solid fa-futbol"></i>
+            Profil Sepak Bola
+          </h3>
+
+          <div class="form-grid three">
+            <div class="form-group">
+              <label for="posisi">Posisi Utama</label>
+              <select id="posisi" required>
+                <option value="">Pilih posisi</option>
+                <option>GK - Kiper</option>
+                <option>CB - Bek Tengah</option>
+                <option>LB - Bek Kiri</option>
+                <option>RB - Bek Kanan</option>
+                <option>DMF - Gelandang Bertahan</option>
+                <option>CMF - Gelandang Tengah</option>
+                <option>AMF - Gelandang Serang</option>
+                <option>LW - Sayap Kiri</option>
+                <option>RW - Sayap Kanan</option>
+                <option>ST - Penyerang</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="posisiAlternatif">Posisi Alternatif</label>
+              <input type="text" id="posisiAlternatif" placeholder="Contoh: RW / AMF">
+            </div>
+
+            <div class="form-group">
+              <label for="kakiDominan">Kaki Dominan</label>
+              <select id="kakiDominan" required>
+                <option value="">Pilih</option>
+                <option>Kanan</option>
+                <option>Kiri</option>
+                <option>Keduanya</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="nomorPunggung">Nomor Punggung Favorit</label>
+              <input type="number" id="nomorPunggung" min="1" max="99" placeholder="Contoh: 10">
+            </div>
+
+            <div class="form-group">
+              <label for="pengalaman">Pengalaman Bermain</label>
+              <select id="pengalaman" required>
+                <option value="">Pilih</option>
+                <option>Pemula</option>
+                <option>1 tahun</option>
+                <option>2 tahun</option>
+                <option>3 tahun atau lebih</option>
+                <option>Pernah ikut akademi/klub</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="klubSebelumnya">Klub / SSB Sebelumnya</label>
+              <input type="text" id="klubSebelumnya" placeholder="Isi jika ada">
+            </div>
+
+            <div class="form-group full">
+              <label for="motivasi">Motivasi Bergabung</label>
+              <textarea id="motivasi" placeholder="Tulis alasan ingin bergabung dengan SSB TRFL..." required></textarea>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h3 class="section-title">
+            <i class="fa-solid fa-house-user"></i>
+            Data Orang Tua / Wali
+          </h3>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="namaWali">Nama Orang Tua / Wali</label>
+              <input type="text" id="namaWali" placeholder="Nama wali" required>
+            </div>
+
+            <div class="form-group">
+              <label for="hubunganWali">Hubungan Dengan Atlet</label>
+              <select id="hubunganWali" required>
+                <option value="">Pilih hubungan</option>
+                <option>Ayah</option>
+                <option>Ibu</option>
+                <option>Kakak</option>
+                <option>Paman/Bibi</option>
+                <option>Wali Lainnya</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="hpWali">Nomor WhatsApp Wali</label>
+              <input type="tel" id="hpWali" placeholder="08xxxxxxxxxx" required>
+            </div>
+
+            <div class="form-group">
+              <label for="emailWali">Email Wali</label>
+              <input type="email" id="emailWali" placeholder="Opsional">
+            </div>
+
+            <div class="form-group">
+              <label for="pekerjaanWali">Pekerjaan Wali</label>
+              <input type="text" id="pekerjaanWali" placeholder="Contoh: Wiraswasta">
+            </div>
+
+            <div class="form-group">
+              <label for="emergencyPhone">Nomor Darurat</label>
+              <input type="tel" id="emergencyPhone" placeholder="Nomor darurat selain nomor wali">
+            </div>
+
+            <div class="form-group full">
+              <label for="alamat">Alamat Lengkap</label>
+              <textarea id="alamat" placeholder="Jalan, RT/RW, kelurahan, kecamatan, kota..." required></textarea>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h3 class="section-title">
+            <i class="fa-solid fa-heart-pulse"></i>
+            Kesehatan & Keamanan Latihan
+          </h3>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="riwayatPenyakit">Riwayat Penyakit</label>
+              <textarea id="riwayatPenyakit" placeholder="Contoh: asma, jantung, tidak ada"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="alergi">Alergi</label>
+              <textarea id="alergi" placeholder="Contoh: makanan, obat, tidak ada"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="riwayatCedera">Riwayat Cedera</label>
+              <textarea id="riwayatCedera" placeholder="Contoh: cedera lutut, engkel, tidak ada"></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="izinLatihan">Izin Mengikuti Latihan Fisik</label>
+              <select id="izinLatihan" required>
+                <option value="">Pilih</option>
+                <option value="diizinkan">Diizinkan oleh orang tua/wali</option>
+                <option value="perlu_konsultasi">Perlu konsultasi pelatih/orang tua</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <h3 class="section-title">
+            <i class="fa-solid fa-camera"></i>
+            Foto Atlet
+          </h3>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="foto">Upload Foto Atlet</label>
+              <input type="file" id="foto" accept=".jpg,.jpeg,.png,.webp">
+              <div class="age-hint">Opsional. Gunakan foto wajah yang jelas untuk identitas atlet resmi.</div>
+              <img id="photoPreview" class="photo-preview" alt="Preview foto">
+            </div>
+
+            <div class="form-group">
+              <label for="catatan">Catatan Tambahan</label>
+              <textarea id="catatan" placeholder="Contoh: jadwal sekolah, kebutuhan khusus, dan informasi penting lainnya."></textarea>
+            </div>
+          </div>
+        </section>
+
+        <label class="terms">
+          <input type="checkbox" id="agree" required>
+          <span>
+            Saya menyatakan data yang diisi benar dan menyetujui bahwa data ini digunakan untuk kebutuhan administrasi,
+            pembinaan, komunikasi wali, evaluasi perkembangan, pembayaran, dan kegiatan resmi SSB TRFL MOJANG TANGSEL SC.
+          </span>
+        </label>
+
+        <div class="actions">
+          <a href="index.html" class="btn btn-light">
+            <i class="fa-solid fa-arrow-left"></i> Sudah Punya Akun
+          </a>
+
+          <button type="submit" class="btn btn-primary" id="submitBtn">
+            <i class="fa-solid fa-paper-plane"></i> Daftar Sekarang
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+    import {
+      auth,
+      firestoreDb,
+      doc,
+      setDoc,
+      serverTimestamp,
+      createUserWithEmailAndPassword,
+      signOut,
+      deleteUser
+    } from './firebase_config.js';
+    import { uploadFileToDrive } from './drive_storage.js';
+
+    const form = document.getElementById('registerForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const toast = document.getElementById('toast');
+    const tanggalLahir = document.getElementById('tanggalLahir');
+    const ageHint = document.getElementById('ageHint');
+    const fotoInput = document.getElementById('foto');
+    const photoPreview = document.getElementById('photoPreview');
+
+    function showToast(message, type = 'info') {
+      toast.textContent = message;
+      toast.className = `toast active ${type}`;
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => {
+        toast.className = 'toast';
+      }, 5200);
+    }
+
+    function getValue(id) {
+      return String(document.getElementById(id)?.value || '').trim();
+    }
+
+    function getGender() {
+      return document.querySelector('input[name="jenisKelamin"]:checked')?.value || '';
+    }
+
+    function cleanPhone(value) {
+      return String(value || '').replace(/[^\d+]/g, '');
+    }
+
+    function calculateAge(dateString) {
+      if (!dateString) return 0;
+
+      const today = new Date();
+      const birth = new Date(dateString);
+
+      if (Number.isNaN(birth.getTime())) return 0;
+
+      let age = today.getFullYear() - birth.getFullYear();
+      const monthDiff = today.getMonth() - birth.getMonth();
+
+      if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birth.getDate())) {
+        age--;
+      }
+
+      return age;
+    }
+
+    function makeRegistrationNumber(uid) {
+      const year = new Date().getFullYear();
+      const shortUid = String(uid || '').replace(/[^a-zA-Z0-9]/g, '').slice(0, 6).toUpperCase();
+      return `TRFL-${year}-${shortUid}`;
+    }
+
+    function validateImage(file) {
+      if (!file) return true;
+
+      const allowed = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+
+      if (!allowed.includes(file.type)) {
+        showToast('Foto harus format JPG, PNG, atau WEBP.', 'error');
+        return false;
+      }
+
+      if (file.size > 10 * 1024 * 1024) {
+        showToast('Ukuran foto maksimal 10MB.', 'error');
+        return false;
+      }
+
+      return true;
+    }
+
+    function compressImageToBase64(file, maxWidth = 680, quality = 0.62) {
+      return new Promise((resolve, reject) => {
+        if (!file) {
+          resolve('');
+          return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = () => {
+          const img = new Image();
+
+          img.onload = () => {
+            let width = img.width;
+            let height = img.height;
+
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+
+            const base64 = canvas.toDataURL('image/jpeg', quality);
+
+            if (base64.length > 650000) {
+              reject(new Error('Foto masih terlalu besar setelah dikompres. Gunakan foto yang lebih kecil.'));
+              return;
+            }
+
+            resolve(base64);
+          };
+
+          img.onerror = () => reject(new Error('Foto tidak bisa dibaca.'));
+          img.src = reader.result;
+        };
+
+        reader.onerror = () => reject(new Error('Gagal membaca file foto.'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    tanggalLahir.addEventListener('change', () => {
+      const age = calculateAge(tanggalLahir.value);
+
+      if (age > 0) {
+        ageHint.textContent = `Usia atlet: ${age} tahun.`;
+      } else {
+        ageHint.textContent = 'Usia akan dihitung otomatis.';
+      }
+    });
+
+    fotoInput.addEventListener('change', () => {
+      const file = fotoInput.files?.[0];
+
+      if (!validateImage(file)) {
+        fotoInput.value = '';
+        photoPreview.style.display = 'none';
+        return;
+      }
+
+      if (file) {
+        photoPreview.src = URL.createObjectURL(file);
+        photoPreview.style.display = 'block';
+      } else {
+        photoPreview.style.display = 'none';
+      }
+    });
+
+    function validateForm() {
+      const email = getValue('email');
+      const password = getValue('password');
+      const confirmPassword = getValue('confirmPassword');
+      const age = calculateAge(getValue('tanggalLahir'));
+
+      if (!email.includes('@')) {
+        showToast('Email tidak valid.', 'error');
+        return false;
+      }
+
+      if (password.length < 6) {
+        showToast('Password minimal 6 karakter.', 'error');
+        return false;
+      }
+
+      if (password !== confirmPassword) {
+        showToast('Password dan ulangi password tidak sama.', 'error');
+        return false;
+      }
+
+      if (!getGender()) {
+        showToast('Pilih jenis kelamin atlet.', 'error');
+        return false;
+      }
+
+      if (age < 4) {
+        showToast('Tanggal lahir tidak valid atau usia terlalu kecil untuk didaftarkan.', 'error');
+        return false;
+      }
+
+      if (!document.getElementById('agree').checked) {
+        showToast('Centang persetujuan pendaftaran terlebih dahulu.', 'error');
+        return false;
+      }
+
+      return true;
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      if (!validateForm()) return;
+
+      const fotoFile = fotoInput.files?.[0] || null;
+
+      if (!validateImage(fotoFile)) return;
+
+      submitBtn.disabled = true;
+      const oldText = submitBtn.innerHTML;
+      submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Membuat Akun...';
+
+      let createdUser = null;
+
+      try {
+        const email = getValue('email').toLowerCase();
+        const password = getValue('password');
+
+        const credential = await createUserWithEmailAndPassword(auth, email, password);
+        createdUser = credential.user;
+
+        submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan Data Atlet...';
+
+        const uid = createdUser.uid;
+        const registrationNumber = makeRegistrationNumber(uid);
+        const usia = calculateAge(getValue('tanggalLahir'));
+        let fotoUrl = '';
+        let fotoDrive = null;
+        if (fotoFile) {
+          fotoDrive = await uploadFileToDrive(fotoFile, {
+            category: 'player_photo',
+            ownerId: uid,
+            ownerName: getValue('nama'),
+            prefix: getValue('nama') || uid
+          });
+          fotoUrl = fotoDrive.thumbnailUrl || fotoDrive.viewUrl;
+        }
+
+        const playerData = {
+          uid,
+          id: uid,
+          registration_number: registrationNumber,
+
+          role: 'player',
+          status: 'pending',
+          registration_status: 'menunggu_verifikasi',
+          account_type: 'athlete',
+
+          email,
+          nama: getValue('nama'),
+          name: getValue('nama'),
+          nama_panggilan: getValue('namaPanggilan'),
+          nickname: getValue('namaPanggilan'),
+          phone: cleanPhone(getValue('phone')),
+          no_hp: cleanPhone(getValue('phone')),
+
+          jenis_kelamin: getGender(),
+          gender: getGender(),
+          agama: getValue('agama'),
+          tempat_lahir: getValue('tempatLahir'),
+          tanggal_lahir: getValue('tanggalLahir'),
+          usia,
+          nik: getValue('nik'),
+          no_kk: getValue('noKK'),
+
+          sekolah: getValue('sekolah'),
+          school: getValue('sekolah'),
+          kelas: getValue('kelas'),
+          kelompok: getValue('kelompokUsia'),
+          kelompok_usia: getValue('kelompokUsia'),
+          tinggi_badan: Number(getValue('tinggi')) || '',
+          berat_badan: Number(getValue('berat')) || '',
+          golongan_darah: getValue('golonganDarah'),
+
+          posisi: getValue('posisi'),
+          position: getValue('posisi'),
+          posisi_alternatif: getValue('posisiAlternatif'),
+          kaki_dominan: getValue('kakiDominan'),
+          nomor_punggung: getValue('nomorPunggung'),
+          pengalaman: getValue('pengalaman'),
+          klub_sebelumnya: getValue('klubSebelumnya'),
+          motivasi: getValue('motivasi'),
+
+          nama_wali: getValue('namaWali'),
+          hubungan_wali: getValue('hubunganWali'),
+          hp_wali: cleanPhone(getValue('hpWali')),
+          email_wali: getValue('emailWali'),
+          pekerjaan_wali: getValue('pekerjaanWali'),
+          emergency_phone: cleanPhone(getValue('emergencyPhone')) || cleanPhone(getValue('hpWali')),
+          alamat: getValue('alamat'),
+          address: getValue('alamat'),
+
+          riwayat_penyakit: getValue('riwayatPenyakit') || 'Tidak ada',
+          alergi: getValue('alergi') || 'Tidak ada',
+          riwayat_cedera: getValue('riwayatCedera') || 'Tidak ada',
+          izin_latihan: getValue('izinLatihan'),
+
+          foto: fotoUrl,
+          photo: fotoUrl,
+          foto_drive_id: fotoDrive?.id || '',
+          foto_drive_link: fotoDrive?.webViewLink || '',
+          foto_drive_folder_id: fotoDrive?.folderId || '',
+          catatan: getValue('catatan'),
+
+          spp_nominal: 0,
+          nominal_spp: 0,
+          status_spp: 'belum_lunas',
+
+          created_at: serverTimestamp(),
+          updated_at: serverTimestamp()
+        };
+
+        const userData = {
+          uid,
+          email,
+          nama: getValue('nama'),
+          name: getValue('nama'),
+          role: 'player',
+          status: 'pending',
+          registration_status: 'menunggu_verifikasi',
+          phone: cleanPhone(getValue('phone')),
+          photo: fotoUrl,
+          foto: fotoUrl,
+          foto_drive_id: fotoDrive?.id || '',
+          foto_drive_link: fotoDrive?.webViewLink || '',
+          foto_drive_folder_id: fotoDrive?.folderId || '',
+          player_ref: uid,
+          created_at: serverTimestamp(),
+          updated_at: serverTimestamp()
+        };
+
+        await Promise.all([
+          setDoc(doc(firestoreDb, 'users', uid), userData, { merge: true }),
+          setDoc(doc(firestoreDb, 'players', uid), playerData, { merge: true })
+        ]);
+
+        localStorage.setItem('uid', uid);
+        localStorage.setItem('role', 'player');
+        localStorage.setItem('userRole', 'player');
+        localStorage.setItem('userEmail', email);
+        localStorage.setItem('userData', JSON.stringify({
+          ...playerData,
+          created_at: '',
+          updated_at: ''
+        }));
+
+        showToast('Pendaftaran berhasil. Akun atlet sudah dibuat.', 'success');
+
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 1600);
+
+      } catch (error) {
+        console.error(error);
+
+        if (createdUser) {
+          try {
+            await deleteUser(createdUser);
+          } catch (deleteError) {
+            console.warn('Akun Auth sudah dibuat, tetapi gagal dihapus otomatis:', deleteError);
+          }
+        }
+
+        let message = 'Pendaftaran gagal. Periksa koneksi, email, dan password.';
+
+        if (error.code === 'auth/email-already-in-use') {
+          message = 'Email ini sudah terdaftar. Silakan login atau gunakan email lain.';
+        } else if (error.code === 'auth/invalid-email') {
+          message = 'Format email tidak valid.';
+        } else if (error.code === 'auth/weak-password') {
+          message = 'Password terlalu lemah. Gunakan minimal 6 karakter.';
+        } else if (error.code === 'permission-denied') {
+          message = 'Gagal menyimpan data pendaftaran. Silakan hubungi admin SSB.';
+        } else if (error.message) {
+          message = error.message;
+        }
+
+        showToast(message, 'error');
+
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = oldText;
+      }
+    });
+  </script>
+</body>
+</html>
+
+

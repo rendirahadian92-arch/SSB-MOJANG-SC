@@ -1,0 +1,345 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Migrasi Realtime Database ke Firestore</title>
+  <style>
+    :root { --bg:#0f172a; --card:#111827; --line:#334155; --text:#e5e7eb; --muted:#94a3b8; --accent:#38bdf8; --ok:#22c55e; --bad:#ef4444; --warn:#f59e0b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Arial, sans-serif; background:linear-gradient(135deg,#020617,#0f172a); color:var(--text); min-height:100vh; }
+    .wrap { width:min(1050px, 94vw); margin:0 auto; padding:32px 0; }
+    .hero { display:flex; justify-content:space-between; gap:16px; align-items:flex-start; margin-bottom:22px; }
+    h1 { margin:0 0 8px; font-size:28px; }
+    p { color:var(--muted); line-height:1.55; }
+    .badge { padding:8px 12px; border:1px solid var(--line); border-radius:999px; color:var(--accent); white-space:nowrap; }
+    .grid { display:grid; grid-template-columns: 1fr 1fr; gap:16px; }
+    .card { background:rgba(17,24,39,.86); border:1px solid var(--line); border-radius:18px; padding:18px; box-shadow:0 20px 60px rgba(0,0,0,.25); }
+    label { display:block; font-size:13px; color:var(--muted); margin:12px 0 7px; }
+    input { width:100%; padding:12px 13px; border-radius:12px; border:1px solid var(--line); background:#020617; color:var(--text); outline:none; }
+    button { border:0; border-radius:12px; padding:12px 14px; background:var(--accent); color:#00111b; font-weight:700; cursor:pointer; margin:8px 8px 0 0; }
+    button.secondary { background:#1f2937; color:var(--text); border:1px solid var(--line); }
+    button.danger { background:var(--bad); color:white; }
+    button:disabled { opacity:.55; cursor:not-allowed; }
+    pre { background:#020617; border:1px solid var(--line); border-radius:14px; padding:14px; overflow:auto; max-height:380px; white-space:pre-wrap; }
+    .status { padding:12px; border-radius:14px; background:#020617; border:1px solid var(--line); color:var(--muted); }
+    .ok { color:var(--ok); } .bad { color:var(--bad); } .warn { color:var(--warn); }
+    .full { grid-column:1 / -1; }
+    .checklist li { margin:8px 0; color:var(--muted); }
+    @media (max-width:800px){ .grid{grid-template-columns:1fr;} .hero{display:block;} .badge{display:inline-block;margin-top:10px;} }
+  </style>
+  <link rel="stylesheet" href="mobile_production.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>Migrasi Realtime Database ke Firestore</h1>
+        <p>Gunakan halaman ini satu kali setelah rules Firestore dipasang dan admin pertama dibuat di <b>users/{UID}</b>. Firebase Storage tidak digunakan.</p>
+      </div>
+      <div class="badge">Firestore Migration Tool</div>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1. Login Admin</h2>
+        <p>Masuk dengan akun admin lama. Setelah login, salin UID kalau perlu membuat admin pertama manual di Firestore.</p>
+        <label>Email</label>
+        <input id="email" type="email" placeholder="admin@email.com" />
+        <label>Password</label>
+        <input id="password" type="password" placeholder="Password" />
+        <button id="loginBtn">Login</button>
+        <button id="logoutBtn" class="secondary">Logout</button>
+        <div id="authStatus" class="status" style="margin-top:12px;">Belum login.</div>
+      </section>
+
+      <section class="card">
+        <h2>2. Syarat Sebelum Migrasi</h2>
+        <ul class="checklist">
+          <li>Firestore Database sudah dibuat di Firebase Console.</li>
+          <li>File <b>firestore.rules</b> sudah dipublish.</li>
+          <li>Admin pertama sudah dibuat manual di collection <b>users</b>.</li>
+          <li>Field admin minimal: <b>uid, email, nama, role: admin, status: aktif</b>.</li>
+        </ul>
+        <button id="checkBtn" class="secondary">Cek Status Admin Firestore</button>
+        <div id="adminCheck" class="status" style="margin-top:12px;">Belum dicek.</div>
+      </section>
+
+      <section class="card full">
+        <h2>3. Jalankan Migrasi</h2>
+        <p>Proses ini menyalin data dari Realtime Database ke Firestore. Data lama tidak dihapus.</p>
+        <button id="migrateBtn">Mulai Migrasi</button>
+        <button id="dryRunBtn" class="secondary">Preview Data Lama</button>
+        <button id="clearLogBtn" class="secondary">Bersihkan Log</button>
+        <pre id="log">Log migrasi akan muncul di sini...</pre>
+      </section>
+    </div>
+  </div>
+
+  <script type="module">
+    import {
+      auth,
+      realtimeDb,
+      firestoreDb,
+      ref,
+      get,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged,
+      doc,
+      getDoc,
+      setDoc,
+      writeBatch,
+      serverTimestamp
+    } from './firebase_config.js';
+
+    const $ = (id) => document.getElementById(id);
+    const state = { user: null };
+
+    function log(message, type = '') {
+      const prefix = type ? `[${type.toUpperCase()}] ` : '';
+      $('log').textContent += `\n${new Date().toLocaleTimeString('id-ID')} ${prefix}${message}`;
+      $('log').scrollTop = $('log').scrollHeight;
+    }
+
+    function cleanId(value) {
+      return String(value || '').trim().replace(/[\/#[\]?]/g, '_');
+    }
+
+    function normalizeEmail(email) {
+      return String(email || '').trim().toLowerCase();
+    }
+
+    function normalizeRole(role, fallback = 'player') {
+      const value = String(role || fallback).trim().toLowerCase();
+      if (['admin', 'administrator', 'superadmin', 'owner'].includes(value)) return 'admin';
+      if (['coach', 'pelatih', 'trainer'].includes(value)) return 'coach';
+      return 'player';
+    }
+
+    function normalizeStatus(status, fallback = 'aktif') {
+      const value = String(status || fallback).trim().toLowerCase();
+      if (['aktif', 'active'].includes(value)) return 'aktif';
+      if (['pending', 'menunggu'].includes(value)) return 'pending';
+      return 'nonaktif';
+    }
+
+    function normalizeMonth(month) {
+      const raw = String(month || '').trim().toLowerCase();
+      const map = {
+        januari:'januari', january:'januari', jan:'januari',
+        februari:'februari', february:'februari', feb:'februari',
+        maret:'maret', march:'maret', mar:'maret',
+        april:'april', apr:'april', mei:'mei', may:'mei',
+        juni:'juni', june:'juni', jun:'juni', juli:'juli', july:'juli', jul:'juli',
+        agustus:'agustus', august:'agustus', aug:'agustus', september:'september', sep:'september',
+        oktober:'oktober', october:'oktober', oct:'oktober', november:'november', nov:'november',
+        desember:'desember', december:'desember', dec:'desember'
+      };
+      return map[raw] || raw || 'unknown';
+    }
+
+    async function readRTDB(path) {
+      const snap = await get(ref(realtimeDb, path));
+      return snap.exists() ? snap.val() : null;
+    }
+
+    function chunkArray(items, size) {
+      const chunks = [];
+      for (let i = 0; i < items.length; i += size) chunks.push(items.slice(i, i + size));
+      return chunks;
+    }
+
+    async function commitWrites(writes, dryRun = false) {
+      if (dryRun) return;
+      const chunks = chunkArray(writes, 450);
+      for (const chunk of chunks) {
+        const batch = writeBatch(firestoreDb);
+        chunk.forEach((item) => batch.set(item.ref, item.data, { merge: true }));
+        await batch.commit();
+      }
+    }
+
+    function addUserWrite(writes, uid, data, roleFallback) {
+      const email = normalizeEmail(data.email || data.Email || data.username || '');
+      const nama = data.nama || data.name || data.Nama || email.split('@')[0] || 'User';
+      const role = normalizeRole(data.role || data.userRole, roleFallback);
+      const status = normalizeStatus(data.status, 'aktif');
+      writes.push({
+        ref: doc(firestoreDb, 'users', uid),
+        data: {
+          uid,
+          email,
+          nama,
+          role,
+          status,
+          legacy_source: 'realtime_database',
+          updated_at: serverTimestamp(),
+          created_at: data.created_at || data.createdAt || serverTimestamp()
+        }
+      });
+    }
+
+    async function buildMigrationWrites() {
+      const writes = [];
+      const summary = {};
+
+      const adminUsers = await readRTDB('admin_users') || {};
+      summary.admin_users = Object.keys(adminUsers).length;
+      for (const [uidRaw, dataRaw] of Object.entries(adminUsers)) {
+        const uid = cleanId(uidRaw);
+        const data = dataRaw || {};
+        addUserWrite(writes, uid, data, 'admin');
+        writes.push({ ref: doc(firestoreDb, 'admin_users', uid), data: { uid, ...data, role: 'admin', status: normalizeStatus(data.status, 'aktif'), updated_at: serverTimestamp() } });
+      }
+
+      const coaches = await readRTDB('coaches') || {};
+      summary.coaches = Object.keys(coaches).length;
+      for (const [uidRaw, dataRaw] of Object.entries(coaches)) {
+        const uid = cleanId(uidRaw);
+        const data = dataRaw || {};
+        addUserWrite(writes, uid, data, 'coach');
+        writes.push({ ref: doc(firestoreDb, 'coaches', uid), data: { uid, ...data, role: 'coach', status: normalizeStatus(data.status, 'aktif'), updated_at: serverTimestamp() } });
+      }
+
+      const players = await readRTDB('players') || {};
+      summary.players = Object.keys(players).length;
+      for (const [uidRaw, dataRaw] of Object.entries(players)) {
+        const uid = cleanId(uidRaw);
+        const data = dataRaw || {};
+        addUserWrite(writes, uid, data, 'player');
+        writes.push({ ref: doc(firestoreDb, 'players', uid), data: { uid, ...data, role: 'player', status: normalizeStatus(data.status, 'aktif'), updated_at: serverTimestamp() } });
+      }
+
+      const attendance = await readRTDB('attendance') || {};
+      summary.attendance_dates = Object.keys(attendance).length;
+      let attendanceRecords = 0;
+      for (const [dateRaw, rows] of Object.entries(attendance)) {
+        const dateId = cleanId(dateRaw);
+        if (!rows || typeof rows !== 'object') continue;
+        for (const [uidRaw, dataRaw] of Object.entries(rows)) {
+          const uid = cleanId(uidRaw);
+          const data = dataRaw || {};
+          attendanceRecords++;
+          writes.push({ ref: doc(firestoreDb, 'attendance', dateId, 'records', uid), data: { uid, tanggal: dateRaw, ...data, updated_at: serverTimestamp() } });
+        }
+      }
+      summary.attendance_records = attendanceRecords;
+
+      const spp = await readRTDB('spp_payments') || {};
+      summary.spp_years = Object.keys(spp).length;
+      let sppRecords = 0;
+      for (const [yearRaw, months] of Object.entries(spp)) {
+        if (!months || typeof months !== 'object') continue;
+        const yearId = cleanId(yearRaw);
+        for (const [monthRaw, rows] of Object.entries(months)) {
+          if (!rows || typeof rows !== 'object') continue;
+          const monthId = normalizeMonth(monthRaw);
+          for (const [uidRaw, dataRaw] of Object.entries(rows)) {
+            const uid = cleanId(uidRaw);
+            const data = dataRaw || {};
+            sppRecords++;
+            writes.push({ ref: doc(firestoreDb, 'spp_payments', yearId, 'months', monthId, 'records', uid), data: { uid, tahun: Number(yearRaw) || yearRaw, bulan: monthId, ...data, updated_at: serverTimestamp() } });
+          }
+        }
+      }
+      summary.spp_records = sppRecords;
+
+      const reports = await readRTDB('reports') || {};
+      summary.reports = Object.keys(reports).length;
+      for (const [uidRaw, dataRaw] of Object.entries(reports)) {
+        const uid = cleanId(uidRaw);
+        writes.push({ ref: doc(firestoreDb, 'reports', uid), data: { uid, ...(dataRaw || {}), updated_at: serverTimestamp() } });
+      }
+
+      const settings = await readRTDB('system_settings') || {};
+      summary.system_settings = settings ? 1 : 0;
+      writes.push({ ref: doc(firestoreDb, 'system_settings', 'app'), data: { ...settings, updated_at: serverTimestamp() } });
+
+      const logs = await readRTDB('system_logs') || {};
+      summary.system_logs = Object.keys(logs).length;
+      for (const [logIdRaw, dataRaw] of Object.entries(logs)) {
+        const logId = cleanId(logIdRaw);
+        writes.push({ ref: doc(firestoreDb, 'system_logs', logId), data: { ...(dataRaw || {}), migrated_at: serverTimestamp() } });
+      }
+
+      return { writes, summary };
+    }
+
+    async function checkAdmin() {
+      if (!state.user) {
+        $('adminCheck').innerHTML = '<span class="bad">Belum login.</span>';
+        return false;
+      }
+      try {
+        const snap = await getDoc(doc(firestoreDb, 'users', state.user.uid));
+        if (!snap.exists()) {
+          $('adminCheck').innerHTML = `<span class="bad">users/${state.user.uid} belum ada.</span><br>UID: <b>${state.user.uid}</b>`;
+          return false;
+        }
+        const data = snap.data() || {};
+        const ok = normalizeRole(data.role) === 'admin' && normalizeStatus(data.status) === 'aktif';
+        $('adminCheck').innerHTML = ok
+          ? `<span class="ok">Admin Firestore aktif.</span><br>UID: <b>${state.user.uid}</b>`
+          : `<span class="bad">User ada, tapi role/status belum admin aktif.</span><br>Role: ${data.role || '-'}<br>Status: ${data.status || '-'}`;
+        return ok;
+      } catch (error) {
+        $('adminCheck').innerHTML = `<span class="bad">Gagal cek admin: ${error.message}</span>`;
+        return false;
+      }
+    }
+
+    $('loginBtn').addEventListener('click', async () => {
+      try {
+        await signInWithEmailAndPassword(auth, $('email').value.trim(), $('password').value.trim());
+      } catch (error) {
+        alert(error.message);
+      }
+    });
+
+    $('logoutBtn').addEventListener('click', () => signOut(auth));
+    $('checkBtn').addEventListener('click', checkAdmin);
+    $('clearLogBtn').addEventListener('click', () => $('log').textContent = 'Log migrasi dibersihkan.');
+
+    $('dryRunBtn').addEventListener('click', async () => {
+      $('log').textContent = 'Membaca data lama...';
+      try {
+        const { writes, summary } = await buildMigrationWrites();
+        log(`Preview selesai. Total rencana tulis: ${writes.length}`, 'ok');
+        log(JSON.stringify(summary, null, 2));
+      } catch (error) {
+        log(error.message, 'error');
+      }
+    });
+
+    $('migrateBtn').addEventListener('click', async () => {
+      $('log').textContent = 'Mulai migrasi...';
+      $('migrateBtn').disabled = true;
+      try {
+        const isAdmin = await checkAdmin();
+        if (!isAdmin) throw new Error('Akun ini belum admin aktif di Firestore. Buat users/{UID} admin dahulu.');
+        const { writes, summary } = await buildMigrationWrites();
+        log(`Data siap ditulis: ${writes.length} dokumen.`);
+        log(JSON.stringify(summary, null, 2));
+        await commitWrites(writes, false);
+        log('Migrasi selesai. Data lama tetap aman di Realtime Database.', 'ok');
+      } catch (error) {
+        console.error(error);
+        log(error.message, 'error');
+      } finally {
+        $('migrateBtn').disabled = false;
+      }
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      state.user = user;
+      if (user) {
+        $('authStatus').innerHTML = `<span class="ok">Login:</span> ${user.email}<br>UID: <b>${user.uid}</b>`;
+      } else {
+        $('authStatus').innerHTML = '<span class="warn">Belum login.</span>';
+      }
+    });
+  </script>
+</body>
+</html>
+

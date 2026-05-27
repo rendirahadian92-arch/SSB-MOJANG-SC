@@ -1,0 +1,1068 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Scanner Absensi QR - SSB TRFL</title>
+
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    :root {
+      --primary: #00a65a;
+      --primary-dark: #005c35;
+      --gold: #ffd166;
+      --danger: #ef4444;
+      --blue: #2563eb;
+      --dark: #07130d;
+      --muted: #64748b;
+      --line: #dbeade;
+      --bg: #f3fbf5;
+      --card: rgba(255,255,255,.9);
+      --shadow: 0 22px 60px rgba(0, 73, 35, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--dark);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 10% 15%, rgba(0,166,90,.15), transparent 30%),
+        radial-gradient(circle at 88% 16%, rgba(255,209,102,.22), transparent 25%),
+        linear-gradient(135deg, #f8fff9, #eaf7ee);
+    }
+
+    .topbar {
+      padding: 22px 30px;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 12px 34px rgba(0, 92, 53, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.28);
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-size: 26px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 1000;
+      letter-spacing: -0.6px;
+    }
+
+    .brand p {
+      margin: 5px 0 0;
+      opacity: .85;
+      font-size: 14px;
+    }
+
+    .btn {
+      border: 0;
+      cursor: pointer;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      text-decoration: none;
+      transition: .2s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-white {
+      background: #fff;
+      color: var(--primary-dark);
+    }
+
+    .btn-green {
+      background: linear-gradient(135deg, var(--primary), #0bbd6a);
+      color: #fff;
+      box-shadow: 0 12px 24px rgba(0,166,90,.2);
+    }
+
+    .btn-dark {
+      background: #10251a;
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #f59e0b);
+      color: #322000;
+    }
+
+    .btn:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .page {
+      width: min(1220px, 94vw);
+      margin: 30px auto 60px;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid rgba(0, 92, 53, 0.12);
+      border-radius: 28px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .panel-title {
+      margin: 0 0 18px;
+      font-size: 22px;
+      font-weight: 1000;
+      letter-spacing: -0.4px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: #0b2d1c;
+    }
+
+    .panel-title i {
+      color: var(--primary);
+    }
+
+    .scanner-box {
+      border-radius: 24px;
+      overflow: hidden;
+      background: #07130d;
+      border: 1px solid rgba(255,255,255,.15);
+      min-height: min(72vh, 560px);
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    #reader {
+      width: 100%;
+      min-height: min(72vh, 560px);
+      background: #07130d;
+    }
+
+    #reader video {
+      object-fit: cover !important;
+      border-radius: 18px;
+    }
+
+    .scanner-placeholder {
+      color: #d1fae5;
+      text-align: center;
+      padding: 28px;
+    }
+
+    .scanner-placeholder i {
+      font-size: 58px;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .form-row {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .camera-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    label {
+      font-weight: 900;
+      color: #315442;
+      font-size: 13px;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+    }
+
+    input,
+    select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 13px;
+      background: #fff;
+      color: var(--dark);
+      outline: none;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(0,166,90,.1);
+    }
+
+    .result-card {
+      border-radius: 24px;
+      padding: 22px;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(255,209,102,.26), transparent 25%),
+        linear-gradient(135deg, #063b22, #00a65a);
+      color: #fff;
+      min-height: 260px;
+      box-shadow: 0 18px 42px rgba(0, 73, 35, .18);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .result-card::after {
+      content: "SCAN";
+      position: absolute;
+      right: 12px;
+      bottom: -14px;
+      font-size: 64px;
+      font-weight: 1000;
+      letter-spacing: -4px;
+      color: rgba(255,255,255,.08);
+    }
+
+    .result-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .avatar {
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      border: 4px solid rgba(255,255,255,.75);
+      background: rgba(255,255,255,.14);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-size: 28px;
+      font-weight: 1000;
+      margin-bottom: 13px;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .result-card h2 {
+      margin: 0 0 6px;
+      font-size: 26px;
+      font-weight: 1000;
+      letter-spacing: -0.7px;
+    }
+
+    .result-card p {
+      margin: 5px 0;
+      color: rgba(255,255,255,.88);
+      font-weight: 800;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.26);
+      font-weight: 1000;
+      text-transform: uppercase;
+      font-size: 12px;
+      letter-spacing: .6px;
+    }
+
+    .history {
+      display: grid;
+      gap: 10px;
+      max-height: 470px;
+      overflow: auto;
+      padding-right: 4px;
+    }
+
+    .history-item {
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 18px;
+      padding: 12px;
+    }
+
+    .history-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      background: #e8fff1;
+      color: var(--primary-dark);
+      font-weight: 1000;
+      overflow: hidden;
+    }
+
+    .history-item strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .history-item small {
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .history-time {
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .notice {
+      padding: 14px 16px;
+      border-radius: 18px;
+      border: 1px solid #c9f5d7;
+      background: #f0fff5;
+      color: #0b5e35;
+      line-height: 1.55;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      top: 18px;
+      z-index: 999;
+      max-width: 390px;
+      display: none;
+      background: #fff;
+      border-left: 6px solid var(--primary);
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: 0 18px 44px rgba(0,0,0,.18);
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .toast.active {
+      display: block;
+    }
+
+    .toast.error {
+      border-left-color: var(--danger);
+    }
+
+    .toast.warning {
+      border-left-color: var(--gold);
+    }
+
+    @media (max-width: 1000px) {
+      .page {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .topbar .btn {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .camera-row {
+        grid-template-columns: 1fr;
+      }
+
+      .control-row {
+        display: grid;
+      }
+
+      .control-row .btn {
+        width: 100%;
+      }
+
+      .brand h1 {
+        font-size: 22px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="mobile_production.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">
+        <i class="fa-solid fa-qrcode"></i>
+      </div>
+      <div>
+        <h1>Scanner Absensi QR</h1>
+        <p>Scan kartu atlet untuk menyimpan absensi ke Firestore</p>
+      </div>
+    </div>
+
+    <a href="dashboard.html" class="btn btn-white">
+      <i class="fa-solid fa-arrow-left"></i> Kembali ke Dashboard
+    </a>
+  </header>
+
+  <main class="page">
+    <section class="panel">
+      <h2 class="panel-title">
+        <i class="fa-solid fa-camera"></i> Kamera Scanner
+      </h2>
+
+      <div class="notice">
+        Dekatkan kamera ke QR sampai QR memenuhi kotak scanner. Scanner menerima QR baru berisi UID dan QR lama format JSON. Hasil scan akan disimpan ke:
+        <b>attendance/{tanggal}/records/{uid}</b>.
+      </div>
+
+      <div class="form-row">
+        <label for="attendanceDate">Tanggal Absensi</label>
+        <input type="date" id="attendanceDate" />
+      </div>
+
+      <div class="form-row">
+        <label for="attendanceStatus">Status Absensi</label>
+        <select id="attendanceStatus">
+          <option value="hadir">Hadir</option>
+          <option value="izin">Izin</option>
+          <option value="sakit">Sakit</option>
+          <option value="alfa">Alfa</option>
+        </select>
+      </div>
+
+      <div class="form-row camera-row">
+        <div>
+          <label for="cameraSelect">Pilihan Kamera</label>
+          <select id="cameraSelect">
+            <option value="">Kamera belakang otomatis</option>
+          </select>
+        </div>
+        <button class="btn btn-dark" id="refreshCameraBtn" type="button">
+          <i class="fa-solid fa-camera-rotate"></i> Refresh Kamera
+        </button>
+      </div>
+
+      <div class="scanner-box" id="scannerBox">
+        <div class="scanner-placeholder" id="scannerPlaceholder">
+          <i class="fa-solid fa-camera-retro"></i>
+          <h2>Scanner Belum Aktif</h2>
+          <p>Klik tombol mulai untuk mengaktifkan kamera.</p>
+        </div>
+        <div id="reader" style="display:none;"></div>
+      </div>
+
+      <div class="control-row">
+        <button class="btn btn-green" id="startBtn" type="button">
+          <i class="fa-solid fa-play"></i> Mulai Scan
+        </button>
+        <button class="btn btn-danger" id="stopBtn" type="button" disabled>
+          <i class="fa-solid fa-stop"></i> Stop
+        </button>
+        <button class="btn btn-gold" id="manualBtn" type="button">
+          <i class="fa-solid fa-keyboard"></i> Input UID Manual
+        </button>
+        <button class="btn btn-dark" id="openAbsensiBtn" type="button">
+          <i class="fa-solid fa-list-check"></i> Buka Absensi
+        </button>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <h2 class="panel-title">
+        <i class="fa-solid fa-user-check"></i> Hasil Scan
+      </h2>
+
+      <div class="result-card" id="resultCard">
+        <div class="result-content">
+          <div class="avatar">
+            <i class="fa-solid fa-user"></i>
+          </div>
+          <h2>Belum Ada Scan</h2>
+          <p>Hasil scan pemain akan muncul di sini.</p>
+          <span class="status-pill">
+            <i class="fa-solid fa-clock"></i> Menunggu
+          </span>
+        </div>
+      </div>
+
+      <h2 class="panel-title" style="margin-top: 8px;">
+        <i class="fa-solid fa-clock-rotate-left"></i> Riwayat Scan
+      </h2>
+
+      <div class="history" id="historyList">
+        <div class="history-item">
+          <div class="history-icon">
+            <i class="fa-solid fa-info"></i>
+          </div>
+          <div>
+            <strong>Belum ada riwayat</strong>
+            <small>Scan pertama akan tampil di sini.</small>
+          </div>
+          <div class="history-time">-</div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+    import {
+      auth,
+      firestoreDb,
+      doc,
+      getDoc,
+      setDoc,
+      serverTimestamp,
+      onAuthStateChanged
+    } from './firebase_config.js';
+
+    const attendanceDate = document.getElementById('attendanceDate');
+    const attendanceStatus = document.getElementById('attendanceStatus');
+    const cameraSelect = document.getElementById('cameraSelect');
+    const refreshCameraBtn = document.getElementById('refreshCameraBtn');
+    const scannerPlaceholder = document.getElementById('scannerPlaceholder');
+    const reader = document.getElementById('reader');
+    const startBtn = document.getElementById('startBtn');
+    const stopBtn = document.getElementById('stopBtn');
+    const manualBtn = document.getElementById('manualBtn');
+    const openAbsensiBtn = document.getElementById('openAbsensiBtn');
+    const resultCard = document.getElementById('resultCard');
+    const historyList = document.getElementById('historyList');
+    const toast = document.getElementById('toast');
+
+    const state = {
+      user: null,
+      scanner: null,
+      isRunning: false,
+      lastScanValue: '',
+      lastScanTime: 0,
+      cameras: [],
+      history: []
+    };
+
+    function today() {
+      const date = new Date();
+      const yyyy = date.getFullYear();
+      const mm = String(date.getMonth() + 1).padStart(2, '0');
+      const dd = String(date.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    attendanceDate.value = today();
+
+    function escapeHTML(value) {
+      return String(value ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+
+    function safe(value, fallback = '-') {
+      const text = String(value ?? '').trim();
+      return text || fallback;
+    }
+
+    function cleanId(value) {
+      return String(value || '').trim().replace(/[\/#[\]?]/g, '_');
+    }
+
+    function initials(name) {
+      const words = safe(name, 'Pemain').split(/\s+/).filter(Boolean);
+      const a = words[0]?.[0] || 'P';
+      const b = words[1]?.[0] || '';
+      return (a + b).toUpperCase();
+    }
+
+    function getQrBoxSize(viewfinderWidth, viewfinderHeight) {
+      const smallestSide = Math.min(viewfinderWidth || 260, viewfinderHeight || 260);
+      const size = Math.max(220, Math.min(420, Math.floor(smallestSide * 0.86)));
+      return { width: size, height: size };
+    }
+
+    async function loadCameras(showMessage = false) {
+      try {
+        const cameras = await Html5Qrcode.getCameras();
+        state.cameras = Array.isArray(cameras) ? cameras : [];
+
+        cameraSelect.innerHTML = `
+          <option value="">Kamera belakang otomatis</option>
+          ${state.cameras.map((camera, index) => {
+            const label = camera.label || `Kamera ${index + 1}`;
+            return `<option value="${escapeHTML(camera.id)}">${escapeHTML(label)}</option>`;
+          }).join('')}
+        `;
+
+        if (showMessage) {
+          showToast(state.cameras.length ? 'Daftar kamera diperbarui.' : 'Kamera belum terdeteksi.', state.cameras.length ? 'info' : 'warning');
+        }
+      } catch (error) {
+        console.warn(error);
+        cameraSelect.innerHTML = '<option value="">Kamera belakang otomatis</option>';
+        if (showMessage) {
+          showToast('Belum bisa membaca daftar kamera. Izinkan akses kamera lalu refresh.', 'warning');
+        }
+      }
+    }
+
+    function selectedCameraConfig() {
+      const cameraId = cameraSelect.value;
+      return cameraId ? { deviceId: { exact: cameraId } } : { facingMode: 'environment' };
+    }
+
+    function showToast(message, type = 'info') {
+      toast.textContent = message;
+      toast.className = `toast active ${type}`;
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => {
+        toast.className = 'toast';
+      }, 4200);
+    }
+
+    function parseQrText(text) {
+      const raw = String(text || '').trim();
+
+      if (!raw) {
+        throw new Error('QR kosong.');
+      }
+
+      try {
+        const obj = JSON.parse(raw);
+        const uid = obj.uid || obj.id || obj.playerId || obj.player_id;
+        if (uid) {
+          return {
+            uid: cleanId(uid),
+            type: obj.type || 'player',
+            raw
+          };
+        }
+      } catch (error) {
+        // QR lama bisa berupa UID biasa, lanjut ke bawah.
+      }
+
+      try {
+        const url = new URL(raw);
+        const uid = url.searchParams.get('uid') || url.searchParams.get('id') || url.searchParams.get('playerId');
+        if (uid) {
+          return {
+            uid: cleanId(uid),
+            type: 'player',
+            raw
+          };
+        }
+      } catch (error) {
+        // Bukan URL.
+      }
+
+      return {
+        uid: cleanId(raw),
+        type: 'player',
+        raw
+      };
+    }
+
+    async function getPlayer(uid) {
+      const snap = await getDoc(doc(firestoreDb, 'players', uid));
+      if (!snap.exists()) return null;
+      return { id: snap.id, ...snap.data() };
+    }
+
+    function extractDriveFileId(value) {
+      const text = String(value || '').trim();
+      if (!text) return '';
+
+      const patterns = [
+        /\/file\/d\/([^/]+)/,
+        /[?&]id=([^&]+)/,
+        /\/thumbnail\?id=([^&]+)/,
+        /\/uc\?[^#]*id=([^&]+)/
+      ];
+
+      for (const pattern of patterns) {
+        const match = text.match(pattern);
+        if (match?.[1]) return decodeURIComponent(match[1]);
+      }
+
+      return '';
+    }
+
+    function driveThumbnailUrl(fileId) {
+      return fileId ? `https://drive.google.com/thumbnail?id=${encodeURIComponent(fileId)}&sz=w800` : '';
+    }
+
+    function playerPhotoUrl(player = {}) {
+      const directPhoto = String(player.foto || player.photo || player.foto_url || player.photo_url || '').trim();
+      const driveId = String(player.foto_drive_id || player.photo_drive_id || extractDriveFileId(directPhoto)).trim();
+
+      if (driveId) return driveThumbnailUrl(driveId);
+      if (directPhoto.startsWith('http') || directPhoto.startsWith('data:image')) return directPhoto;
+      return '';
+    }
+
+    function playerPhotoPosition(player = {}) {
+      const x = Number(player.foto_position_x ?? player.photo_position_x ?? 50);
+      const y = Number(player.foto_position_y ?? player.photo_position_y ?? 50);
+      const safeX = Number.isFinite(x) ? Math.max(0, Math.min(100, x)) : 50;
+      const safeY = Number.isFinite(y) ? Math.max(0, Math.min(100, y)) : 50;
+      return `${safeX}% ${safeY}%`;
+    }
+
+    function renderResult(player, status, alreadyExists = false) {
+      const name = safe(player.nama || player.name, 'Pemain');
+      const position = safe(player.posisi || player.position, 'Pemain');
+      const kelas = safe(player.kelas || player.kelompok || player.team, 'Akademi');
+      const nomor = safe(player.nomor_punggung || player.nomor || player.jersey_number, '-');
+      const photo = playerPhotoUrl(player);
+      const initialsText = escapeHTML(initials(name));
+
+      const avatarHTML = photo
+        ? `<img src="${escapeHTML(photo)}" alt="${escapeHTML(name)}" style="object-position:${playerPhotoPosition(player)};" onerror="const box=this.parentElement; this.remove(); if(box) box.textContent='${initialsText}';">`
+        : initialsText;
+
+      resultCard.innerHTML = `
+        <div class="result-content">
+          <div class="avatar">${avatarHTML}</div>
+          <h2>${escapeHTML(name)}</h2>
+          <p><i class="fa-solid fa-shirt"></i> No. ${escapeHTML(nomor)}  -  ${escapeHTML(position)}</p>
+          <p><i class="fa-solid fa-users"></i> ${escapeHTML(kelas)}</p>
+          <p><i class="fa-solid fa-calendar"></i> ${escapeHTML(attendanceDate.value)}</p>
+          <span class="status-pill">
+            <i class="fa-solid ${alreadyExists ? 'fa-circle-info' : 'fa-circle-check'}"></i>
+            ${alreadyExists ? 'Sudah Absen' : 'Tersimpan'}  -  ${escapeHTML(status.toUpperCase())}
+          </span>
+        </div>
+      `;
+    }
+
+    function renderHistory() {
+      if (!state.history.length) {
+        historyList.innerHTML = `
+          <div class="history-item">
+            <div class="history-icon">
+              <i class="fa-solid fa-info"></i>
+            </div>
+            <div>
+              <strong>Belum ada riwayat</strong>
+              <small>Scan pertama akan tampil di sini.</small>
+            </div>
+            <div class="history-time">-</div>
+          </div>
+        `;
+        return;
+      }
+
+      historyList.innerHTML = state.history.map(item => {
+        const historyAvatar = item.photo
+          ? `<img src="${escapeHTML(item.photo)}" alt="${escapeHTML(item.nama)}" style="width:100%;height:100%;object-fit:cover;object-position:${escapeHTML(item.photoPosition || '50% 50%')};" onerror="const box=this.parentElement; this.remove(); if(box) box.textContent='${escapeHTML(initials(item.nama))}';">`
+          : escapeHTML(initials(item.nama));
+
+        return `
+        <div class="history-item">
+          <div class="history-icon">${historyAvatar}</div>
+          <div>
+            <strong>${escapeHTML(item.nama)}</strong>
+            <small>${escapeHTML(item.status)}  -  ${escapeHTML(item.uid)}</small>
+          </div>
+          <div class="history-time">${escapeHTML(item.time)}</div>
+        </div>
+      `;
+      }).join('');
+    }
+
+    async function saveAttendance(player, status, rawQr = '') {
+      const uid = cleanId(player.id || player.uid);
+      const dateId = attendanceDate.value || today();
+
+      const recordRef = doc(firestoreDb, 'attendance', dateId, 'records', uid);
+      const existing = await getDoc(recordRef);
+
+      if (existing.exists()) {
+        return true;
+      }
+
+      const payload = {
+        uid,
+        tanggal: dateId,
+        nama: player.nama || player.name || '',
+        email: player.email || '',
+        posisi: player.posisi || player.position || '',
+        kelas: player.kelas || player.kelompok || '',
+        nomor_punggung: player.nomor_punggung || player.nomor || '',
+        status,
+        metode: 'scan_qr',
+        raw_qr: rawQr,
+        scanned_by: state.user?.uid || '',
+        scanned_by_email: state.user?.email || '',
+        scanned_at: serverTimestamp(),
+        updated_at: serverTimestamp()
+      };
+
+      payload.created_at = serverTimestamp();
+
+      await setDoc(recordRef, payload, { merge: true });
+      await updateAttendanceReportSnapshot(player, status, dateId);
+      return false;
+    }
+
+    async function updateAttendanceReportSnapshot(player, status, dateId) {
+      const uid = cleanId(player.id || player.uid);
+      if (!uid) return;
+
+      try {
+        await setDoc(doc(firestoreDb, 'reports', uid), {
+          uid,
+          nama: player.nama || player.name || '',
+          posisi: player.posisi || player.position || '',
+          kelas: player.kelas || player.kelompok || '',
+          attendance_last: {
+            tanggal: dateId,
+            status,
+            metode: 'scan_qr'
+          },
+          attendance_updated_at: serverTimestamp(),
+          updated_at: serverTimestamp()
+        }, { merge: true });
+      } catch (error) {
+        console.warn('Rekap raport belum bisa diperbarui:', error);
+      }
+    }
+
+    async function processScan(text) {
+      const nowTime = Date.now();
+
+      if (text === state.lastScanValue && nowTime - state.lastScanTime < 2800) {
+        return;
+      }
+
+      state.lastScanValue = text;
+      state.lastScanTime = nowTime;
+
+      try {
+        const parsed = parseQrText(text);
+
+        if (!parsed.uid) {
+          showToast('QR tidak berisi UID pemain.', 'error');
+          return;
+        }
+
+        const player = await getPlayer(parsed.uid);
+
+        if (!player) {
+          showToast(`Pemain tidak ditemukan: ${parsed.uid}`, 'error');
+          resultCard.innerHTML = `
+            <div class="result-content">
+              <div class="avatar">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+              </div>
+              <h2>Data Tidak Ditemukan</h2>
+              <p>UID: ${escapeHTML(parsed.uid)}</p>
+              <span class="status-pill">
+                <i class="fa-solid fa-xmark"></i> Gagal
+              </span>
+            </div>
+          `;
+          return;
+        }
+
+        const status = attendanceStatus.value || 'hadir';
+        const alreadyExists = await saveAttendance(player, status, parsed.raw);
+
+        renderResult(player, status, alreadyExists);
+
+        if (alreadyExists) {
+          showToast(`${player.nama || player.name || parsed.uid} sudah absen pada tanggal ${attendanceDate.value || today()}.`, 'warning');
+          return;
+        }
+
+        state.history.unshift({
+          uid: parsed.uid,
+          nama: player.nama || player.name || 'Pemain',
+          photo: playerPhotoUrl(player),
+          photoPosition: playerPhotoPosition(player),
+          status,
+          time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
+        });
+
+        state.history = state.history.slice(0, 12);
+        renderHistory();
+
+        showToast(`Absensi ${player.nama || player.name || parsed.uid} berhasil disimpan.`, 'info');
+      } catch (error) {
+        console.error(error);
+        showToast(error.message || 'Gagal memproses QR.', 'error');
+      }
+    }
+
+    async function startScanner() {
+      if (!state.user) {
+        showToast('Silakan login terlebih dahulu.', 'error');
+        return;
+      }
+
+      if (state.isRunning) return;
+
+      try {
+        if (!state.cameras.length) {
+          await loadCameras(false);
+        }
+
+        scannerPlaceholder.style.display = 'none';
+        reader.style.display = 'block';
+
+        state.scanner = new Html5Qrcode('reader');
+
+        await state.scanner.start(
+          selectedCameraConfig(),
+          {
+            fps: 15,
+            qrbox: getQrBoxSize,
+            aspectRatio: 1.333,
+            disableFlip: false
+          },
+          async (decodedText) => {
+            await processScan(decodedText);
+          },
+          () => {}
+        );
+
+        state.isRunning = true;
+        startBtn.disabled = true;
+        stopBtn.disabled = false;
+        showToast('Scanner aktif. Arahkan kamera ke QR kartu atlet.', 'info');
+      } catch (error) {
+        console.error(error);
+        scannerPlaceholder.style.display = 'block';
+        reader.style.display = 'none';
+        showToast('Gagal membuka kamera. Izinkan akses kamera di browser.', 'error');
+      }
+    }
+
+    async function stopScanner() {
+      if (!state.scanner || !state.isRunning) return;
+
+      try {
+        await state.scanner.stop();
+        await state.scanner.clear();
+      } catch (error) {
+        console.warn(error);
+      }
+
+      state.scanner = null;
+      state.isRunning = false;
+
+      startBtn.disabled = false;
+      stopBtn.disabled = true;
+      scannerPlaceholder.style.display = 'block';
+      reader.style.display = 'none';
+    }
+
+    async function manualInput() {
+      const uid = prompt('Masukkan UID pemain atau isi QR:');
+      if (!uid) return;
+      await processScan(uid);
+    }
+
+    async function restartScannerForCamera() {
+      if (!state.isRunning) return;
+      await stopScanner();
+      await startScanner();
+    }
+
+    startBtn.addEventListener('click', startScanner);
+    stopBtn.addEventListener('click', stopScanner);
+    manualBtn.addEventListener('click', manualInput);
+    refreshCameraBtn.addEventListener('click', async () => {
+      await loadCameras(true);
+    });
+    cameraSelect.addEventListener('change', restartScannerForCamera);
+    openAbsensiBtn.addEventListener('click', () => {
+      window.location.href = `absensi.html?tanggal=${encodeURIComponent(attendanceDate.value || today())}`;
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      state.user = user || null;
+
+      if (!user) {
+        showToast('Belum login. Silakan login dahulu.', 'warning');
+        return;
+      }
+
+      loadCameras(false);
+    });
+
+    window.addEventListener('beforeunload', () => {
+      if (state.isRunning) {
+        stopScanner();
+      }
+    });
+  </script>
+</body>
+</html>
+
+
+

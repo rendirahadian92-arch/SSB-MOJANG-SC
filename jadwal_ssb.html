@@ -1,0 +1,2417 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Jadwal & Program Latihan - SSB TRFL</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #00a65a;
+      --primary-dark: #005c35;
+      --gold: #ffd166;
+      --danger: #ef4444;
+      --blue: #2563eb;
+      --purple: #7c3aed;
+      --dark: #07130d;
+      --muted: #64748b;
+      --line: #dbeade;
+      --card: rgba(255,255,255,.94);
+      --shadow: 0 22px 60px rgba(0, 73, 35, .14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--dark);
+      background:
+        radial-gradient(circle at 8% 12%, rgba(0,166,90,.15), transparent 30%),
+        radial-gradient(circle at 90% 16%, rgba(255,209,102,.22), transparent 28%),
+        linear-gradient(135deg, #f8fff9, #edf8f0);
+    }
+
+    .topbar {
+      padding: 22px 30px;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 12px 34px rgba(0, 92, 53, .25);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.28);
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-size: 26px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 1000;
+      letter-spacing: -.6px;
+    }
+
+    .brand p {
+      margin: 5px 0 0;
+      opacity: .86;
+      font-size: 14px;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      border: 0;
+      cursor: pointer;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      text-decoration: none;
+      transition: .2s ease;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-white {
+      background: #fff;
+      color: var(--primary-dark);
+    }
+
+    .btn-green {
+      background: linear-gradient(135deg, var(--primary), #0bbd6a);
+      color: #fff;
+      box-shadow: 0 12px 24px rgba(0,166,90,.18);
+    }
+
+    .btn-dark {
+      background: #10251a;
+      color: #fff;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #f59e0b);
+      color: #322000;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .btn-purple {
+      background: var(--purple);
+      color: #fff;
+    }
+
+    .btn:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .page {
+      width: min(1500px, 94vw);
+      margin: 28px auto 60px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 32px;
+      padding: 30px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 86% 18%, rgba(255,209,102,.30), transparent 25%),
+        linear-gradient(135deg, #063b22, #00a65a);
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .hero::after {
+      content: "3 BULAN";
+      position: absolute;
+      right: 20px;
+      bottom: -20px;
+      font-size: 94px;
+      font-weight: 1000;
+      color: rgba(255,255,255,.07);
+      letter-spacing: -5px;
+    }
+
+    .hero h2 {
+      position: relative;
+      z-index: 2;
+      margin: 0;
+      font-size: clamp(30px, 4vw, 54px);
+      font-weight: 1000;
+      letter-spacing: -1.7px;
+      line-height: 1;
+    }
+
+    .hero p {
+      position: relative;
+      z-index: 2;
+      margin: 12px 0 0;
+      color: rgba(255,255,255,.86);
+      max-width: 880px;
+      line-height: 1.6;
+      font-weight: 700;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid rgba(0, 92, 53, .12);
+      border-radius: 26px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      margin-bottom: 22px;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr 180px 170px auto auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    .form-group {
+      display: grid;
+      gap: 7px;
+    }
+
+    label {
+      font-weight: 900;
+      color: #315442;
+      font-size: 13px;
+      letter-spacing: .45px;
+      text-transform: uppercase;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 13px;
+      background: #fff;
+      color: var(--dark);
+      outline: none;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(0,166,90,.1);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr .82fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .schedule-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 10px 28px rgba(0,0,0,.04);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .schedule-card::after {
+      content: "";
+      position: absolute;
+      right: -24px;
+      top: -24px;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: rgba(0,166,90,.08);
+    }
+
+    .schedule-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .schedule-date {
+      width: 66px;
+      height: 66px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      flex: 0 0 auto;
+    }
+
+    .schedule-date strong {
+      display: block;
+      font-size: 24px;
+      font-weight: 1000;
+      line-height: 1;
+    }
+
+    .schedule-date small {
+      display: block;
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+
+    .schedule-card h3 {
+      margin: 0 0 7px;
+      font-size: 20px;
+      font-weight: 1000;
+      color: #0b2d1c;
+      line-height: 1.2;
+    }
+
+    .schedule-card p {
+      margin: 7px 0;
+      color: var(--muted);
+      font-weight: 800;
+      line-height: 1.45;
+      position: relative;
+      z-index: 2;
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .chip {
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: #effaf3;
+      border: 1px solid #d4eadb;
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 1000;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .mini-btn {
+      border: 0;
+      cursor: pointer;
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 12px;
+      font-weight: 1000;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: inherit;
+    }
+
+    .mini-green {
+      background: var(--primary);
+    }
+
+    .mini-blue {
+      background: var(--blue);
+    }
+
+    .mini-purple {
+      background: var(--purple);
+    }
+
+    .mini-gold {
+      background: #f59e0b;
+      color: #322000;
+    }
+
+    .mini-danger {
+      background: var(--danger);
+    }
+
+    .program-list,
+    .month-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .program-card,
+    .month-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 16px;
+    }
+
+    .program-card h3,
+    .month-card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 1000;
+      color: #0b2d1c;
+    }
+
+    .program-card p,
+    .month-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+      font-weight: 700;
+    }
+
+    .program-actions,
+    .month-actions {
+      margin-top: 12px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 20, 11, .72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal {
+      width: min(980px, 96vw);
+      max-height: 92vh;
+      background: #fff;
+      border-radius: 28px;
+      box-shadow: 0 30px 90px rgba(0,0,0,.35);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal.large {
+      width: min(1180px, 96vw);
+    }
+
+    .modal-header {
+      padding: 22px 24px;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 1000;
+    }
+
+    .modal-close {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 0;
+      cursor: pointer;
+      background: rgba(255,255,255,.18);
+      color: #fff;
+      font-size: 18px;
+    }
+
+    .modal-body {
+      padding: 24px;
+      overflow: auto;
+    }
+
+    .modal-footer {
+      padding: 18px 24px;
+      border-top: 1px solid #e5eee8;
+      background: #f8fff9;
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .guide-title {
+      background:
+        radial-gradient(circle at 90% 20%, rgba(255,209,102,.22), transparent 26%),
+        linear-gradient(135deg, #063b22, #00a65a);
+      color: #fff;
+      border-radius: 24px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .guide-title h2 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      font-weight: 1000;
+      letter-spacing: -.8px;
+    }
+
+    .guide-title p {
+      margin: 6px 0;
+      color: rgba(255,255,255,.86);
+      font-weight: 800;
+    }
+
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .guide-box {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 16px;
+      background: #f8fff9;
+    }
+
+    .guide-box h4 {
+      margin: 0 0 10px;
+      font-size: 16px;
+      color: #0b2d1c;
+      font-weight: 1000;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .guide-box p,
+    .guide-box li {
+      color: #334155;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .guide-box ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .session-stack {
+      display: grid;
+      gap: 12px;
+    }
+
+    .session-item {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
+      background: #fff;
+    }
+
+    .session-item h4 {
+      margin: 0 0 8px;
+      color: #0b2d1c;
+      font-weight: 1000;
+    }
+
+    .session-item p {
+      margin: 6px 0;
+      color: var(--muted);
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .loading,
+    .empty,
+    .error {
+      min-height: 320px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 34px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .spinner {
+      width: 56px;
+      height: 56px;
+      border: 5px solid #dff2e6;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin .85s linear infinite;
+      margin: 0 auto 16px;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      top: 18px;
+      z-index: 999;
+      max-width: 400px;
+      display: none;
+      background: #fff;
+      border-left: 6px solid var(--primary);
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: 0 18px 44px rgba(0,0,0,.18);
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .toast.active {
+      display: block;
+    }
+
+    .toast.error {
+      border-left-color: var(--danger);
+    }
+
+    @media print {
+      .topbar,
+      .panel:first-of-type,
+      .toast,
+      .modal-backdrop,
+      .card-actions,
+      .program-actions,
+      .month-actions {
+        display: none !important;
+      }
+
+      body {
+        background: #fff;
+      }
+
+      .page {
+        width: 100%;
+        margin: 0;
+      }
+
+      .schedule-card,
+      .program-card,
+      .month-card {
+        break-inside: avoid;
+      }
+    }
+
+    @media (max-width: 1100px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .toolbar {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .topbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .top-actions .btn {
+        width: 100%;
+      }
+
+      .guide-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .toolbar,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-footer {
+        flex-direction: column;
+      }
+
+      .modal-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="mobile_production.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">
+        <i class="fa-solid fa-calendar-days"></i>
+      </div>
+      <div>
+        <h1>Jadwal & Program Latihan</h1>
+        <p>Program 3 bulan, 12 pertemuan Sabtu, panduan coach, dan video latihan</p>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn btn-gold staff-only" id="seedBtn" type="button" style="display:none;">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> Buat Program 3 Bulan
+      </button>
+      <button class="btn btn-green staff-only" id="addScheduleBtn" type="button" style="display:none;">
+        <i class="fa-solid fa-plus"></i> Tambah Jadwal
+      </button>
+      <a href="dashboard.html" class="btn btn-white">
+        <i class="fa-solid fa-arrow-left"></i> Dashboard
+      </a>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <h2>Kalender Akademi 3 Bulan</h2>
+      <p>
+        Sistem ini membuat program latihan mingguan setiap hari Sabtu selama 3 bulan.
+        Setiap pertemuan berisi tujuan latihan, pemanasan, teknik utama, small-sided game,
+        evaluasi coach, perlengkapan, dan link pencarian video YouTube.
+      </p>
+    </section>
+
+    <section class="panel">
+      <div class="toolbar">
+        <div class="form-group">
+          <label for="searchInput">Cari Jadwal</label>
+          <input type="search" id="searchInput" placeholder="Cari judul, lokasi, kelas, pelatih...">
+        </div>
+
+        <div class="form-group">
+          <label for="typeFilter">Jenis</label>
+          <select id="typeFilter">
+            <option value="all">Semua</option>
+            <option value="latihan">Latihan</option>
+            <option value="pertandingan">Pertandingan</option>
+            <option value="event">Event</option>
+            <option value="rapat">Rapat</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="statusFilter">Status</label>
+          <select id="statusFilter">
+            <option value="all">Semua</option>
+            <option value="aktif">Aktif</option>
+            <option value="selesai">Selesai</option>
+            <option value="batal">Batal</option>
+          </select>
+        </div>
+
+        <button class="btn btn-dark" id="refreshBtn" type="button">
+          <i class="fa-solid fa-rotate"></i> Refresh
+        </button>
+
+        <button class="btn btn-blue" id="printBtn" type="button">
+          <i class="fa-solid fa-print"></i> Cetak
+        </button>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div>
+        <section class="panel">
+          <div class="schedule-grid" id="scheduleGrid">
+            <div class="loading">
+              <div>
+                <div class="spinner"></div>
+                Memuat jadwal...
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <aside>
+        <section class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px;">
+            <h2 style="margin:0; font-size:22px; font-weight:1000; color:#0b2d1c;">
+              <i class="fa-solid fa-calendar-week" style="color:var(--primary);"></i> Panduan Bulanan
+            </h2>
+          </div>
+          <div class="month-list" id="monthList">
+            <div class="empty">
+              <div>
+                <i class="fa-solid fa-calendar" style="font-size:44px;color:#94a3b8;margin-bottom:12px;"></i>
+                Belum ada panduan bulanan.
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px;">
+            <h2 style="margin:0; font-size:22px; font-weight:1000; color:#0b2d1c;">
+              <i class="fa-solid fa-dumbbell" style="color:var(--primary);"></i> Program
+            </h2>
+            <button class="btn btn-green staff-only" id="addProgramBtn" type="button" style="display:none;">
+              <i class="fa-solid fa-plus"></i> Program
+            </button>
+          </div>
+
+          <div class="program-list" id="programList">
+            <div class="loading">
+              <div>
+                <div class="spinner"></div>
+                Memuat program...
+              </div>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="scheduleModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="scheduleModalTitle">Tambah Jadwal</h3>
+        <button class="modal-close" id="closeScheduleModalBtn" type="button">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <form id="scheduleForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="scheduleTitle">Judul Jadwal</label>
+              <input id="scheduleTitle" type="text" required>
+            </div>
+
+            <div class="form-group">
+              <label for="scheduleType">Jenis</label>
+              <select id="scheduleType">
+                <option value="latihan">Latihan</option>
+                <option value="pertandingan">Pertandingan</option>
+                <option value="event">Event</option>
+                <option value="rapat">Rapat</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="scheduleDate">Tanggal</label>
+              <input id="scheduleDate" type="date" required>
+            </div>
+
+            <div class="form-group">
+              <label for="scheduleTime">Jam</label>
+              <input id="scheduleTime" type="time" required>
+            </div>
+
+            <div class="form-group">
+              <label for="scheduleLocation">Lokasi</label>
+              <input id="scheduleLocation" type="text" placeholder="Lapangan / tempat latihan">
+            </div>
+
+            <div class="form-group">
+              <label for="scheduleClass">Kelas / Kelompok</label>
+              <input id="scheduleClass" type="text" placeholder="U-10 / U-12 / Semua">
+            </div>
+
+            <div class="form-group">
+              <label for="scheduleCoach">Pelatih</label>
+              <input id="scheduleCoach" type="text" placeholder="Coach Redy">
+            </div>
+
+            <div class="form-group">
+              <label for="scheduleStatus">Status</label>
+              <select id="scheduleStatus">
+                <option value="aktif">Aktif</option>
+                <option value="selesai">Selesai</option>
+                <option value="batal">Batal</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="scheduleProgramId">Program</label>
+              <select id="scheduleProgramId"></select>
+            </div>
+
+            <div class="form-group">
+              <label for="scheduleSessionNo">Pertemuan Ke</label>
+              <input id="scheduleSessionNo" type="number" min="1" max="99" value="1">
+            </div>
+
+            <div class="form-group full">
+              <label for="scheduleDesc">Deskripsi</label>
+              <textarea id="scheduleDesc" placeholder="Catatan tambahan jadwal..."></textarea>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-dark" id="cancelScheduleBtn" type="button">Batal</button>
+        <button class="btn btn-green" id="saveScheduleBtn" type="button">
+          <i class="fa-solid fa-floppy-disk"></i> Simpan Jadwal
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="programModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="programModalTitle">Tambah Program</h3>
+        <button class="modal-close" id="closeProgramModalBtn" type="button">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <form id="programForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="programTitle">Nama Program</label>
+              <input id="programTitle" type="text" required>
+            </div>
+
+            <div class="form-group">
+              <label for="programLevel">Level / Kelas</label>
+              <input id="programLevel" type="text" placeholder="Pemula / U-12 / Elite">
+            </div>
+
+            <div class="form-group">
+              <label for="programStatus">Status</label>
+              <select id="programStatus">
+                <option value="aktif">Aktif</option>
+                <option value="nonaktif">Nonaktif</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="programDuration">Durasi</label>
+              <input id="programDuration" type="text" placeholder="3 Bulan / 12 Pertemuan">
+            </div>
+
+            <div class="form-group full">
+              <label for="programDesc">Deskripsi Program</label>
+              <textarea id="programDesc" placeholder="Deskripsi program latihan..."></textarea>
+            </div>
+
+            <div class="form-group full">
+              <label for="programSessionsJson">Detail Pertemuan JSON</label>
+              <textarea id="programSessionsJson" style="min-height:220px;" placeholder="Boleh dikosongkan jika hanya edit nama program."></textarea>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-dark" id="cancelProgramBtn" type="button">Batal</button>
+        <button class="btn btn-green" id="saveProgramBtn" type="button">
+          <i class="fa-solid fa-floppy-disk"></i> Simpan Program
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="guideModal">
+    <div class="modal large">
+      <div class="modal-header">
+        <h3 id="guideModalTitle">Panduan Latihan</h3>
+        <button class="modal-close" id="closeGuideModalBtn" type="button">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="modal-body" id="guideModalBody"></div>
+
+      <div class="modal-footer">
+        <button class="btn btn-dark" id="closeGuideFooterBtn" type="button">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+    import {
+      auth,
+      firestoreDb,
+      collection,
+      doc,
+      getDoc,
+      setDoc,
+      deleteDoc,
+      onSnapshot,
+      onAuthStateChanged,
+      serverTimestamp
+    } from './firebase_config.js';
+
+    const scheduleGrid = document.getElementById('scheduleGrid');
+    const programList = document.getElementById('programList');
+    const monthList = document.getElementById('monthList');
+
+    const searchInput = document.getElementById('searchInput');
+    const typeFilter = document.getElementById('typeFilter');
+    const statusFilter = document.getElementById('statusFilter');
+    const refreshBtn = document.getElementById('refreshBtn');
+    const printBtn = document.getElementById('printBtn');
+    const seedBtn = document.getElementById('seedBtn');
+
+    const addScheduleBtn = document.getElementById('addScheduleBtn');
+    const scheduleModal = document.getElementById('scheduleModal');
+    const scheduleModalTitle = document.getElementById('scheduleModalTitle');
+    const closeScheduleModalBtn = document.getElementById('closeScheduleModalBtn');
+    const cancelScheduleBtn = document.getElementById('cancelScheduleBtn');
+    const saveScheduleBtn = document.getElementById('saveScheduleBtn');
+
+    const addProgramBtn = document.getElementById('addProgramBtn');
+    const programModal = document.getElementById('programModal');
+    const programModalTitle = document.getElementById('programModalTitle');
+    const closeProgramModalBtn = document.getElementById('closeProgramModalBtn');
+    const cancelProgramBtn = document.getElementById('cancelProgramBtn');
+    const saveProgramBtn = document.getElementById('saveProgramBtn');
+
+    const guideModal = document.getElementById('guideModal');
+    const guideModalTitle = document.getElementById('guideModalTitle');
+    const guideModalBody = document.getElementById('guideModalBody');
+    const closeGuideModalBtn = document.getElementById('closeGuideModalBtn');
+    const closeGuideFooterBtn = document.getElementById('closeGuideFooterBtn');
+
+    const toast = document.getElementById('toast');
+
+    const state = {
+      user: null,
+      role: 'guest',
+      schedules: [],
+      filteredSchedules: [],
+      programs: [],
+      scheduleEditingId: null,
+      programEditingId: null,
+      unsubscribeSchedules: null,
+      unsubscribePrograms: null
+    };
+
+    function escapeHTML(value) {
+      return String(value ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+
+    function safe(value, fallback = '-') {
+      const text = String(value ?? '').trim();
+      return text || fallback;
+    }
+
+    function cleanId(value) {
+      return String(value || '').trim().replace(/[\/#[\]?]/g, '_');
+    }
+
+    function normalizeRole(value) {
+      const role = String(value || '').toLowerCase();
+
+      if (['admin', 'superadmin', 'owner'].includes(role)) return 'admin';
+      if (['coach', 'pelatih'].includes(role)) return 'coach';
+      if (['player', 'siswa', 'pemain'].includes(role)) return 'player';
+
+      return 'guest';
+    }
+
+    function normalizeStatus(value) {
+      const status = String(value || 'aktif').toLowerCase();
+
+      if (['aktif', 'active'].includes(status)) return 'aktif';
+      if (['selesai', 'done'].includes(status)) return 'selesai';
+      if (['batal', 'cancelled'].includes(status)) return 'batal';
+      if (['nonaktif', 'inactive'].includes(status)) return 'nonaktif';
+
+      return status;
+    }
+
+    function isStaff() {
+      return ['admin', 'coach'].includes(state.role);
+    }
+
+    function showToast(message, type = 'info') {
+      toast.textContent = message;
+      toast.className = `toast active ${type}`;
+
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => {
+        toast.className = 'toast';
+      }, 4200);
+    }
+
+    function formatDateParts(dateValue) {
+      if (!dateValue) {
+        return { day: '-', month: '-' };
+      }
+
+      const date = new Date(`${dateValue}T00:00:00`);
+
+      if (Number.isNaN(date.getTime())) {
+        return { day: '-', month: '-' };
+      }
+
+      return {
+        day: String(date.getDate()).padStart(2, '0'),
+        month: date.toLocaleDateString('id-ID', { month: 'short' })
+      };
+    }
+
+    function formatFullDate(dateValue) {
+      if (!dateValue) return '-';
+
+      const date = new Date(`${dateValue}T00:00:00`);
+
+      if (Number.isNaN(date.getTime())) return '-';
+
+      return date.toLocaleDateString('id-ID', {
+        weekday: 'long',
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric'
+      });
+    }
+
+    function makeId(prefix) {
+      return cleanId(`${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`);
+    }
+
+    function youtubeSearchUrl(query) {
+      return `https://www.youtube.com/results?search_query=${encodeURIComponent(query || 'football training drill')}`;
+    }
+
+    function getNextSaturday() {
+      const date = new Date();
+      const day = date.getDay();
+      const diff = day === 6 ? 7 : (6 - day + 7) % 7;
+      date.setDate(date.getDate() + diff);
+      date.setHours(0, 0, 0, 0);
+      return date;
+    }
+
+    function addDays(date, days) {
+      const result = new Date(date);
+      result.setDate(result.getDate() + days);
+      return result;
+    }
+
+    function toDateInput(date) {
+      const yyyy = date.getFullYear();
+      const mm = String(date.getMonth() + 1).padStart(2, '0');
+      const dd = String(date.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function monthKey(dateValue) {
+      const date = new Date(`${dateValue}T00:00:00`);
+      if (Number.isNaN(date.getTime())) return 'Tanpa Bulan';
+      return date.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+    }
+
+    async function getUserProfile(uid) {
+      const snap = await getDoc(doc(firestoreDb, 'users', uid));
+      return snap.exists() ? { id: snap.id, ...snap.data() } : null;
+    }
+
+    async function checkRole() {
+      if (!state.user) {
+        state.role = 'guest';
+        return;
+      }
+
+      const profile = await getUserProfile(state.user.uid);
+      state.role = normalizeRole(profile?.role || 'player');
+    }
+
+    function updateStaffButtons() {
+      document.querySelectorAll('.staff-only').forEach((item) => {
+        item.style.display = isStaff() ? 'inline-flex' : 'none';
+      });
+    }
+
+    function defaultProgramSessions() {
+      return [
+        {
+          session_no: 1,
+          month: 1,
+          title: 'Tes Awal, Ball Mastery, dan Disiplin Latihan',
+          objective: 'Mengenal kemampuan awal pemain, kebiasaan latihan, kontrol bola dasar, dan kedisiplinan.',
+          warmup: '10 menit dynamic warm-up: jogging ringan, mobility pinggul, ankle, skipping, dan koordinasi ladder sederhana.',
+          technique: '20 menit ball mastery: sole roll, inside-outside touch, toe tap, pull-push, dan kontrol bola dua kaki.',
+          main_drill: '25 menit circuit kontrol bola 4 pos: dribble cone, passing dinding/pasangan, turning, dan control first touch.',
+          game: '25 menit small sided game 4v4. Fokus: berani pegang bola, bergerak setelah passing, dan komunikasi.',
+          coaching_points: [
+            'Kepala sesekali melihat ke depan, tidak terus melihat bola.',
+            'Gunakan dua kaki, bukan hanya kaki dominan.',
+            'Jaga jarak bola dekat dengan kaki saat dribble.',
+            'Biasakan pemain datang tepat waktu dan mendengar instruksi.'
+          ],
+          evaluation: 'Catat kontrol bola, keberanian menerima bola, disiplin, dan komunikasi.',
+          equipment: 'Cone, marker, bola, stopwatch, rompi.',
+          youtube_query: 'football ball mastery drills youth academy'
+        },
+        {
+          session_no: 2,
+          month: 1,
+          title: 'Passing, Receiving, dan Gerak Setelah Mengoper',
+          objective: 'Pemain mampu passing akurat, menerima bola dengan first touch baik, dan bergerak membuka ruang.',
+          warmup: '10 menit passing warm-up berpasangan dengan jarak 5-8 meter.',
+          technique: '25 menit passing inside foot, receiving open body, first touch ke ruang kosong.',
+          main_drill: '25 menit rondo 4v1 dan 5v2. Fokus sudut dukungan, scanning, dan passing cepat.',
+          game: '25 menit possession game 5v5 dengan aturan minimal 3 passing sebelum mencetak poin.',
+          coaching_points: [
+            'Badan terbuka sebelum menerima bola.',
+            'Passing ke kaki teman yang aman atau ke ruang depan teman.',
+            'Setelah passing langsung bergerak mencari ruang.',
+            'Komunikasi verbal dan nonverbal.'
+          ],
+          evaluation: 'Nilai akurasi passing, first touch, dan keputusan saat ditekan lawan.',
+          equipment: 'Cone, bola, rompi dua warna.',
+          youtube_query: 'youth football passing receiving drills rondo'
+        },
+        {
+          session_no: 3,
+          month: 1,
+          title: 'Dribbling, 1v1, dan Perubahan Arah',
+          objective: 'Melatih keberanian duel 1v1, perubahan arah, perubahan kecepatan, dan kreativitas individu.',
+          warmup: '10 menit dribble bebas area kecil dengan instruksi perubahan arah.',
+          technique: '20 menit gerakan 1v1: body feint, scissors, step over, drag back, inside cut.',
+          main_drill: '30 menit 1v1 channel. Pemain menyerang melewati gate kanan/kiri, defender menutup ruang.',
+          game: '25 menit 3v3 dengan zona bonus jika pemain berhasil melewati lawan 1v1.',
+          coaching_points: [
+            'Dekati lawan pelan, lewati dengan eksplosif.',
+            'Gunakan tubuh untuk melindungi bola.',
+            'Jangan takut gagal dalam latihan 1v1.',
+            'Perubahan arah harus disertai perubahan kecepatan.'
+          ],
+          evaluation: 'Catat keberanian duel, variasi skill, dan kemampuan melindungi bola.',
+          equipment: 'Cone, marker gate, bola, rompi.',
+          youtube_query: '1v1 football dribbling drills youth soccer'
+        },
+        {
+          session_no: 4,
+          month: 1,
+          title: 'First Touch, Scanning, dan Kontrol Ruang',
+          objective: 'Membiasakan pemain melihat sekitar sebelum menerima bola dan mengarahkan sentuhan pertama.',
+          warmup: '10 menit scanning game: coach memberi warna/angka sebelum pemain menerima bola.',
+          technique: '25 menit receiving dengan arah first touch: kanan, kiri, belakang, depan.',
+          main_drill: '25 menit possession 4v2 dengan target first touch menjauh dari tekanan.',
+          game: '25 menit 5v5. Poin bonus jika pemain melakukan scanning sebelum menerima bola.',
+          coaching_points: [
+            'Lihat bahu kiri-kanan sebelum bola datang.',
+            'First touch harus membantu aksi berikutnya.',
+            'Jaga posisi tubuh terbuka.',
+            'Jangan menerima bola dengan posisi mati.'
+          ],
+          evaluation: 'Nilai scanning, first touch, dan keputusan setelah menerima bola.',
+          equipment: 'Cone warna, bola, rompi.',
+          youtube_query: 'football scanning first touch drills academy'
+        },
+        {
+          session_no: 5,
+          month: 2,
+          title: 'Shooting, Finishing, dan Akurasi Tendangan',
+          objective: 'Melatih teknik menendang, penempatan bola, finishing cepat, dan mental mencetak gol.',
+          warmup: '10 menit activation kaki, passing kombinasi pendek, dan shooting ringan.',
+          technique: '20 menit teknik shooting: kaki tumpu, ayunan kaki, follow through, dan target sudut gawang.',
+          main_drill: '30 menit finishing circuit: shooting dari cut back, one touch finish, dribble-shoot, dan rebound.',
+          game: '25 menit 5v5 dengan zona finishing. Pemain wajib shooting maksimal 3 sentuhan di area akhir.',
+          coaching_points: [
+            'Kepala stabil saat menendang.',
+            'Pilih akurasi sebelum power.',
+            'Siap rebound setelah shooting.',
+            'Timing lari masuk kotak harus tepat.'
+          ],
+          evaluation: 'Catat akurasi shooting, pilihan kaki, dan keberanian finishing.',
+          equipment: 'Gawang, cone, bola banyak, rompi.',
+          youtube_query: 'football shooting finishing drills youth academy'
+        },
+        {
+          session_no: 6,
+          month: 2,
+          title: 'Defending 1v1 dan Prinsip Menutup Ruang',
+          objective: 'Pemain memahami body shape bertahan, jarak tekanan, delay, dan merebut bola tanpa panik.',
+          warmup: '10 menit mirror movement berpasangan untuk koordinasi bertahan.',
+          technique: '20 menit defending stance, jockey, forcing outside, dan timing tackle.',
+          main_drill: '30 menit 1v1 defending channel. Defender dinilai dari delay dan arah tekanan.',
+          game: '25 menit 4v4. Poin untuk tim jika berhasil merebut bola dalam 6 detik setelah kehilangan.',
+          coaching_points: [
+            'Jangan langsung menerjang bola.',
+            'Turunkan pusat gravitasi dan arahkan lawan ke sisi lemah.',
+            'Jaga jarak satu lengan dari lawan.',
+            'Setelah merebut bola, lakukan passing aman.'
+          ],
+          evaluation: 'Nilai posisi badan, kesabaran, dan efektivitas merebut bola.',
+          equipment: 'Cone, bola, rompi.',
+          youtube_query: '1v1 defending drills youth football'
+        },
+        {
+          session_no: 7,
+          month: 2,
+          title: 'Possession, Rondo, dan Bermain dari Belakang',
+          objective: 'Melatih penguasaan bola, dukungan segitiga, rotasi posisi, dan keberanian build up.',
+          warmup: '10 menit rondo ringan 4v1 dengan dua sentuhan.',
+          technique: '20 menit passing triangle, support angle, dan third man run sederhana.',
+          main_drill: '30 menit build up 5v3 dari zona belakang ke zona tengah.',
+          game: '25 menit 6v6 possession. Tim mencetak poin jika berhasil progres bola antar zona.',
+          coaching_points: [
+            'Buat segitiga dukungan di sekitar pembawa bola.',
+            'Jangan berdiri di belakang bayangan lawan.',
+            'Kiper/bek harus berani jadi opsi passing.',
+            'Keputusan cepat: tahan, oper, atau progres.'
+          ],
+          evaluation: 'Catat support angle, keberanian build up, dan jumlah kehilangan bola.',
+          equipment: 'Cone zona, bola, rompi.',
+          youtube_query: 'football possession rondo build up drills youth'
+        },
+        {
+          session_no: 8,
+          month: 2,
+          title: 'Transisi Menyerang dan Bertahan',
+          objective: 'Pemain cepat bereaksi setelah kehilangan atau memenangkan bola.',
+          warmup: '10 menit reaction game: perubahan instruksi menyerang/bertahan.',
+          technique: '20 menit passing-transition: setelah passing, pemain langsung pressing atau support.',
+          main_drill: '30 menit 4v3 transition wave. Tim menyerang berubah bertahan setelah kehilangan bola.',
+          game: '25 menit 5v5 dengan aturan 5 detik pressing setelah kehilangan bola.',
+          coaching_points: [
+            'Reaksi pertama sangat penting setelah bola hilang.',
+            'Pemain terdekat menekan, pemain lain tutup opsi passing.',
+            'Saat memenangkan bola, cari passing progresif pertama.',
+            'Komunikasi transisi harus jelas.'
+          ],
+          evaluation: 'Nilai reaksi, pressing awal, dan keputusan serangan balik.',
+          equipment: 'Cone, bola, rompi, stopwatch.',
+          youtube_query: 'football transition drills attack defense youth'
+        },
+        {
+          session_no: 9,
+          month: 3,
+          title: 'Kombinasi Serangan dan Overlap',
+          objective: 'Melatih kombinasi passing, wall pass, overlap, underlap, dan timing lari.',
+          warmup: '10 menit kombinasi passing 3 pemain.',
+          technique: '25 menit wall pass dan overlap di sisi lapangan.',
+          main_drill: '30 menit pattern play: build dari tengah ke sisi lalu crossing/cut back.',
+          game: '25 menit 6v6. Gol bernilai dua jika berasal dari kombinasi wall pass atau overlap.',
+          coaching_points: [
+            'Timing lari jangan terlalu cepat atau terlambat.',
+            'Passing harus mengundang teman bergerak.',
+            'Pemain tanpa bola harus aktif menciptakan opsi.',
+            'Cut back sering lebih aman daripada crossing asal.'
+          ],
+          evaluation: 'Catat kualitas kombinasi, timing overlap, dan keputusan di final third.',
+          equipment: 'Cone, bola, rompi, gawang.',
+          youtube_query: 'football overlap wall pass drills youth academy'
+        },
+        {
+          session_no: 10,
+          month: 3,
+          title: 'Prinsip Bentuk Tim dan Game Intelligence',
+          objective: 'Pemain memahami jarak antar lini, lebar, kedalaman, compactness, dan pengambilan keputusan.',
+          warmup: '10 menit positional rondo 5v2.',
+          technique: '20 menit latihan shape: melebar saat menyerang, merapat saat bertahan.',
+          main_drill: '30 menit 7v7 dengan zona. Coach freeze moment untuk koreksi posisi.',
+          game: '25 menit game bebas 7v7 dengan observasi posisi dan komunikasi.',
+          coaching_points: [
+            'Tim menyerang butuh lebar dan kedalaman.',
+            'Tim bertahan harus kompak dan saling cover.',
+            'Pemain harus tahu kapan melebar, kapan masuk half-space.',
+            'Komunikasi antar lini harus aktif.'
+          ],
+          evaluation: 'Nilai pemahaman posisi, jarak antar pemain, dan keputusan tanpa bola.',
+          equipment: 'Cone zona, rompi, bola, papan taktik.',
+          youtube_query: 'football positional play drills youth academy'
+        },
+        {
+          session_no: 11,
+          month: 3,
+          title: 'Simulasi Pertandingan dan Set Piece Dasar',
+          objective: 'Menerapkan teknik, taktik, transisi, dan set piece dalam simulasi pertandingan.',
+          warmup: '10 menit warm-up pertandingan: mobility, passing, rondo, shooting ringan.',
+          technique: '20 menit set piece dasar: kick off, corner sederhana, throw in, free kick pendek.',
+          main_drill: '25 menit tactical rehearsal: build up, pressing, transisi, dan rest defense.',
+          game: '35 menit internal game 8v8 atau sesuai jumlah pemain.',
+          coaching_points: [
+            'Pemain harus memahami tugas posisi masing-masing.',
+            'Set piece harus sederhana dan mudah diingat.',
+            'Coach jangan terlalu banyak menghentikan game.',
+            'Fokus pada keputusan nyata dalam pertandingan.'
+          ],
+          evaluation: 'Catat performa match, mental, disiplin posisi, dan komunikasi.',
+          equipment: 'Bola, rompi, cone, gawang, peluit.',
+          youtube_query: 'youth football match preparation set piece drills'
+        },
+        {
+          session_no: 12,
+          month: 3,
+          title: 'Evaluasi Akhir, Festival Game, dan Laporan Pemain',
+          objective: 'Menilai perkembangan 3 bulan dan memberi pengalaman bermain menyenangkan.',
+          warmup: '10 menit fun warm-up dengan bola.',
+          technique: '20 menit tes ulang: ball mastery, passing, dribble, shooting.',
+          main_drill: '25 menit challenge station: passing target, dribble time, shooting accuracy.',
+          game: '35 menit festival game atau mini tournament.',
+          coaching_points: [
+            'Bandingkan perkembangan dari pertemuan pertama.',
+            'Berikan feedback positif dan target personal.',
+            'Jangan hanya nilai skill, nilai disiplin dan sikap.',
+            'Akhiri program dengan suasana menyenangkan.'
+          ],
+          evaluation: 'Buat catatan raport: teknik, fisik, taktik, mental, disiplin, kehadiran.',
+          equipment: 'Cone, bola, rompi, stopwatch, lembar penilaian.',
+          youtube_query: 'youth football evaluation drills academy'
+        }
+      ];
+    }
+
+    function defaultProgramPayload() {
+      const sessions = defaultProgramSessions();
+
+      return {
+        nama: 'Program Latihan 3 Bulan - Foundation to Game Intelligence',
+        name: 'Program Latihan 3 Bulan - Foundation to Game Intelligence',
+        title: 'Program Latihan 3 Bulan - Foundation to Game Intelligence',
+        level: 'U-10 sampai U-15',
+        kelas: 'U-10 sampai U-15',
+        status: 'aktif',
+        durasi: '3 Bulan / 12 Pertemuan / Setiap Sabtu',
+        duration: '3 Bulan / 12 Pertemuan / Setiap Sabtu',
+        standar: 'Pendekatan akademi modern: teknik dasar, ball mastery, rondo, small-sided games, game intelligence, evaluasi berkala.',
+        deskripsi: 'Program bertahap 12 pertemuan untuk membangun teknik dasar, keberanian 1v1, passing-receiving, possession, defending, transisi, kombinasi serangan, dan kecerdasan bermain.',
+        description: 'Program bertahap 12 pertemuan untuk membangun teknik dasar, keberanian 1v1, passing-receiving, possession, defending, transisi, kombinasi serangan, dan kecerdasan bermain.',
+        sessions: sessions
+      };
+    }
+
+    function getProgramById(id) {
+      return state.programs.find((item) => item.id === id) || null;
+    }
+
+    function getSessionFromProgram(programId, sessionNo) {
+      const program = getProgramById(programId) || state.programs[0] || null;
+      const sessions = Array.isArray(program?.sessions) ? program.sessions : [];
+      return sessions.find((item) => Number(item.session_no) === Number(sessionNo)) || null;
+    }
+
+    function getScheduleById(id) {
+      return state.schedules.find((item) => item.id === id) || null;
+    }
+
+    function listenSchedules() {
+      if (state.unsubscribeSchedules) {
+        state.unsubscribeSchedules();
+        state.unsubscribeSchedules = null;
+      }
+
+      scheduleGrid.innerHTML = `
+        <div class="loading">
+          <div>
+            <div class="spinner"></div>
+            Memuat jadwal...
+          </div>
+        </div>
+      `;
+
+      state.unsubscribeSchedules = onSnapshot(
+        collection(firestoreDb, 'schedules'),
+        (snapshot) => {
+          const rows = [];
+
+          snapshot.forEach((item) => {
+            rows.push({ id: item.id, ...item.data() });
+          });
+
+          rows.sort((a, b) => String(a.tanggal || a.date || '').localeCompare(String(b.tanggal || b.date || '')));
+
+          state.schedules = rows;
+          applyFilter();
+          renderMonthGuides();
+        },
+        (error) => {
+          console.error(error);
+          scheduleGrid.innerHTML = `
+            <div class="error">
+              <div>
+                <i class="fa-solid fa-triangle-exclamation" style="font-size:44px;color:#ef4444;margin-bottom:12px;"></i>
+                <h2>Gagal Membaca Jadwal</h2>
+                <p>Pastikan Firestore Rules sudah benar.</p>
+              </div>
+            </div>
+          `;
+        }
+      );
+    }
+
+    function listenPrograms() {
+      if (state.unsubscribePrograms) {
+        state.unsubscribePrograms();
+        state.unsubscribePrograms = null;
+      }
+
+      programList.innerHTML = `
+        <div class="loading">
+          <div>
+            <div class="spinner"></div>
+            Memuat program...
+          </div>
+        </div>
+      `;
+
+      state.unsubscribePrograms = onSnapshot(
+        collection(firestoreDb, 'programs'),
+        (snapshot) => {
+          const rows = [];
+
+          snapshot.forEach((item) => {
+            rows.push({ id: item.id, ...item.data() });
+          });
+
+          rows.sort((a, b) => safe(a.nama || a.name || a.title, '').localeCompare(safe(b.nama || b.name || b.title, '')));
+
+          state.programs = rows;
+          renderPrograms();
+          renderMonthGuides();
+          applyFilter();
+        },
+        (error) => {
+          console.error(error);
+          programList.innerHTML = `
+            <div class="error">
+              <div>
+                <i class="fa-solid fa-triangle-exclamation" style="font-size:44px;color:#ef4444;margin-bottom:12px;"></i>
+                <h2>Gagal Membaca Program</h2>
+                <p>Pastikan Firestore Rules sudah benar.</p>
+              </div>
+            </div>
+          `;
+        }
+      );
+    }
+
+    function applyFilter() {
+      const q = searchInput.value.trim().toLowerCase();
+      const type = typeFilter.value;
+      const status = statusFilter.value;
+
+      state.filteredSchedules = state.schedules.filter((item) => {
+        const itemType = String(item.jenis || item.type || 'latihan').toLowerCase();
+        const itemStatus = normalizeStatus(item.status || 'aktif');
+
+        const haystack = [
+          item.nama,
+          item.name,
+          item.title,
+          item.lokasi,
+          item.location,
+          item.kelas,
+          item.level,
+          item.pelatih,
+          item.coach,
+          item.deskripsi,
+          item.description,
+          item.session_title
+        ].join(' ').toLowerCase();
+
+        const matchText = !q || haystack.includes(q);
+        const matchType = type === 'all' || itemType === type;
+        const matchStatus = status === 'all' || itemStatus === status;
+
+        return matchText && matchType && matchStatus;
+      });
+
+      renderSchedules();
+    }
+
+    function renderSchedules() {
+      if (!state.filteredSchedules.length) {
+        scheduleGrid.innerHTML = `
+          <div class="empty">
+            <div>
+              <i class="fa-solid fa-calendar-xmark" style="font-size:44px;color:#94a3b8;margin-bottom:12px;"></i>
+              <h2>Belum Ada Jadwal</h2>
+              <p>Jadwal belum tersedia atau tidak cocok dengan filter. Klik <b>Buat Program 3 Bulan</b>.</p>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      scheduleGrid.innerHTML = state.filteredSchedules.map((item) => {
+        const title = safe(item.nama || item.name || item.title, 'Jadwal Latihan');
+        const type = safe(item.jenis || item.type, 'latihan');
+        const date = safe(item.tanggal || item.date, '-');
+        const time = safe(item.jam || item.time, '-');
+        const location = safe(item.lokasi || item.location, '-');
+        const kelas = safe(item.kelas || item.level, 'Semua');
+        const coach = safe(item.pelatih || item.coach, '-');
+        const status = safe(item.status, 'aktif');
+        const desc = safe(item.deskripsi || item.description, 'Tidak ada deskripsi.');
+        const parts = formatDateParts(date);
+        const sessionNo = Number(item.session_no || item.pertemuan || 0);
+        const sessionTitle = safe(item.session_title, sessionNo ? `Pertemuan ${sessionNo}` : 'Manual');
+
+        return `
+          <article class="schedule-card">
+            <div class="schedule-head">
+              <div class="schedule-date">
+                <div>
+                  <strong>${escapeHTML(parts.day)}</strong>
+                  <small>${escapeHTML(parts.month)}</small>
+                </div>
+              </div>
+
+              <div style="flex:1;">
+                <h3>${escapeHTML(title)}</h3>
+                <p><i class="fa-solid fa-clock"></i> ${escapeHTML(formatFullDate(date))}  -  ${escapeHTML(time)}</p>
+              </div>
+            </div>
+
+            <p><i class="fa-solid fa-location-dot"></i> ${escapeHTML(location)}</p>
+            <p><i class="fa-solid fa-user-tie"></i> ${escapeHTML(coach)}</p>
+            <p>${escapeHTML(desc)}</p>
+
+            <div class="chips">
+              <span class="chip"><i class="fa-solid fa-layer-group"></i> ${escapeHTML(kelas)}</span>
+              <span class="chip"><i class="fa-solid fa-tag"></i> ${escapeHTML(type)}</span>
+              <span class="chip"><i class="fa-solid fa-circle-check"></i> ${escapeHTML(status)}</span>
+              <span class="chip"><i class="fa-solid fa-list-ol"></i> ${escapeHTML(sessionTitle)}</span>
+            </div>
+
+            <div class="card-actions">
+              ${sessionNo ? `
+                <button class="mini-btn mini-purple" data-action="guide-schedule" data-id="${escapeHTML(item.id)}">
+                  <i class="fa-solid fa-book-open"></i> Panduan
+                </button>
+              ` : ''}
+              ${isStaff() ? `
+                <button class="mini-btn mini-blue" data-action="edit-schedule" data-id="${escapeHTML(item.id)}">
+                  <i class="fa-solid fa-pen"></i> Edit
+                </button>
+                <button class="mini-btn mini-danger" data-action="delete-schedule" data-id="${escapeHTML(item.id)}">
+                  <i class="fa-solid fa-trash"></i> Hapus
+                </button>
+              ` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.querySelectorAll('[data-action="guide-schedule"]').forEach((button) => {
+        button.addEventListener('click', () => openScheduleGuide(button.getAttribute('data-id')));
+      });
+
+      document.querySelectorAll('[data-action="edit-schedule"]').forEach((button) => {
+        button.addEventListener('click', () => openScheduleModal(button.getAttribute('data-id')));
+      });
+
+      document.querySelectorAll('[data-action="delete-schedule"]').forEach((button) => {
+        button.addEventListener('click', () => deleteSchedule(button.getAttribute('data-id')));
+      });
+    }
+
+    function renderPrograms() {
+      if (!state.programs.length) {
+        programList.innerHTML = `
+          <div class="empty">
+            <div>
+              <i class="fa-solid fa-dumbbell" style="font-size:44px;color:#94a3b8;margin-bottom:12px;"></i>
+              <h2>Belum Ada Program</h2>
+              <p>Klik <b>Buat Program 3 Bulan</b> agar program otomatis terisi.</p>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      programList.innerHTML = state.programs.map((item) => {
+        const title = safe(item.nama || item.name || item.title, 'Program Akademi');
+        const level = safe(item.level || item.kelas, 'Akademi');
+        const status = safe(item.status, 'aktif');
+        const duration = safe(item.durasi || item.duration, '-');
+        const desc = safe(item.deskripsi || item.description, 'Tidak ada deskripsi.');
+        const totalSessions = Array.isArray(item.sessions) ? item.sessions.length : 0;
+
+        return `
+          <article class="program-card">
+            <h3>${escapeHTML(title)}</h3>
+            <p>${escapeHTML(desc)}</p>
+
+            <div class="chips">
+              <span class="chip"><i class="fa-solid fa-layer-group"></i> ${escapeHTML(level)}</span>
+              <span class="chip"><i class="fa-solid fa-clock"></i> ${escapeHTML(duration)}</span>
+              <span class="chip"><i class="fa-solid fa-list-ol"></i> ${totalSessions} Pertemuan</span>
+              <span class="chip"><i class="fa-solid fa-circle-check"></i> ${escapeHTML(status)}</span>
+            </div>
+
+            <div class="program-actions">
+              <button class="mini-btn mini-purple" data-action="view-program-guide" data-id="${escapeHTML(item.id)}">
+                <i class="fa-solid fa-book-open"></i> Lihat 12 Pertemuan
+              </button>
+              ${isStaff() ? `
+                <button class="mini-btn mini-blue" data-action="edit-program" data-id="${escapeHTML(item.id)}">
+                  <i class="fa-solid fa-pen"></i> Edit
+                </button>
+                <button class="mini-btn mini-danger" data-action="delete-program" data-id="${escapeHTML(item.id)}">
+                  <i class="fa-solid fa-trash"></i> Hapus
+                </button>
+              ` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.querySelectorAll('[data-action="view-program-guide"]').forEach((button) => {
+        button.addEventListener('click', () => openProgramGuide(button.getAttribute('data-id')));
+      });
+
+      document.querySelectorAll('[data-action="edit-program"]').forEach((button) => {
+        button.addEventListener('click', () => openProgramModal(button.getAttribute('data-id')));
+      });
+
+      document.querySelectorAll('[data-action="delete-program"]').forEach((button) => {
+        button.addEventListener('click', () => deleteProgram(button.getAttribute('data-id')));
+      });
+    }
+
+    function renderMonthGuides() {
+      const grouped = {};
+
+      state.schedules.forEach((item) => {
+        const key = monthKey(item.tanggal || item.date);
+        if (!grouped[key]) grouped[key] = [];
+        grouped[key].push(item);
+      });
+
+      const entries = Object.entries(grouped);
+
+      if (!entries.length) {
+        monthList.innerHTML = `
+          <div class="empty">
+            <div>
+              <i class="fa-solid fa-calendar" style="font-size:44px;color:#94a3b8;margin-bottom:12px;"></i>
+              Belum ada panduan bulanan.
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      monthList.innerHTML = entries.map(([key, rows]) => {
+        const sorted = rows.sort((a, b) => String(a.tanggal || a.date || '').localeCompare(String(b.tanggal || b.date || '')));
+        const sessionNumbers = sorted.map((item) => item.session_no || item.pertemuan).filter(Boolean).join(', ');
+
+        return `
+          <article class="month-card">
+            <h3>${escapeHTML(key)}</h3>
+            <p>${sorted.length} jadwal latihan. Pertemuan: ${escapeHTML(sessionNumbers || '-')}</p>
+            <div class="month-actions">
+              <button class="mini-btn mini-purple" data-action="guide-month" data-month="${escapeHTML(key)}">
+                <i class="fa-solid fa-book-open-reader"></i> Panduan Bulan Ini
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.querySelectorAll('[data-action="guide-month"]').forEach((button) => {
+        button.addEventListener('click', () => openMonthGuide(button.getAttribute('data-month')));
+      });
+    }
+
+    function guideBox(title, icon, content) {
+      return `
+        <div class="guide-box">
+          <h4><i class="fa-solid ${escapeHTML(icon)}"></i> ${escapeHTML(title)}</h4>
+          <p>${escapeHTML(content || '-')}</p>
+        </div>
+      `;
+    }
+
+    function pointsBox(points) {
+      const rows = Array.isArray(points) ? points : [];
+      return `
+        <div class="guide-box">
+          <h4><i class="fa-solid fa-bullseye"></i> Coaching Points</h4>
+          <ul>
+            ${rows.map((point) => `<li>${escapeHTML(point)}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+    }
+
+    function renderSessionGuide(session, schedule = null, program = null) {
+      if (!session) {
+        return `
+          <div class="empty">
+            <div>
+              <i class="fa-solid fa-triangle-exclamation" style="font-size:44px;color:#ef4444;margin-bottom:12px;"></i>
+              <h2>Panduan Tidak Ditemukan</h2>
+              <p>Program belum punya detail untuk pertemuan ini.</p>
+            </div>
+          </div>
+        `;
+      }
+
+      const youtubeUrl = youtubeSearchUrl(session.youtube_query);
+      const dateLine = schedule ? `${formatFullDate(schedule.tanggal || schedule.date)}  -  ${safe(schedule.jam || schedule.time, '-')}` : '';
+      const locationLine = schedule ? safe(schedule.lokasi || schedule.location, '-') : '';
+
+      return `
+        <div class="guide-title">
+          <h2>Pertemuan ${escapeHTML(session.session_no)} - ${escapeHTML(session.title)}</h2>
+          <p><i class="fa-solid fa-calendar"></i> ${escapeHTML(dateLine || 'Panduan program')}</p>
+          <p><i class="fa-solid fa-location-dot"></i> ${escapeHTML(locationLine || safe(program?.level || program?.kelas, 'Akademi'))}</p>
+        </div>
+
+        <div class="guide-grid">
+          ${guideBox('Tujuan Latihan', 'fa-flag-checkered', session.objective)}
+          ${guideBox('Pemanasan', 'fa-person-running', session.warmup)}
+          ${guideBox('Teknik Utama', 'fa-futbol', session.technique)}
+          ${guideBox('Drill Utama', 'fa-diagram-project', session.main_drill)}
+          ${guideBox('Game / Small-Sided Game', 'fa-people-group', session.game)}
+          ${guideBox('Evaluasi Coach', 'fa-clipboard-check', session.evaluation)}
+          ${guideBox('Perlengkapan', 'fa-toolbox', session.equipment)}
+          ${pointsBox(session.coaching_points)}
+        </div>
+
+        <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn btn-danger" href="${escapeHTML(youtubeUrl)}" target="_blank">
+            <i class="fa-brands fa-youtube"></i> Cari Video Latihan di YouTube
+          </a>
+          <button class="btn btn-dark" onclick="window.print()" type="button">
+            <i class="fa-solid fa-print"></i> Cetak Panduan
+          </button>
+        </div>
+      `;
+    }
+
+    function openGuide(title, html) {
+      guideModalTitle.textContent = title;
+      guideModalBody.innerHTML = html;
+      guideModal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeGuide() {
+      guideModal.classList.remove('active');
+      document.body.style.overflow = '';
+      guideModalBody.innerHTML = '';
+    }
+
+    function openScheduleGuide(scheduleId) {
+      const schedule = getScheduleById(scheduleId);
+
+      if (!schedule) {
+        showToast('Jadwal tidak ditemukan.', 'error');
+        return;
+      }
+
+      const programId = schedule.program_id || 'program_3_bulan_standar_akademi';
+      const program = getProgramById(programId) || state.programs[0] || null;
+      const session = getSessionFromProgram(program?.id || programId, schedule.session_no || schedule.pertemuan);
+
+      openGuide('Panduan Pertemuan', renderSessionGuide(session, schedule, program));
+    }
+
+    function openProgramGuide(programId) {
+      const program = getProgramById(programId);
+
+      if (!program) {
+        showToast('Program tidak ditemukan.', 'error');
+        return;
+      }
+
+      const sessions = Array.isArray(program.sessions) ? program.sessions : [];
+
+      const html = `
+        <div class="guide-title">
+          <h2>${escapeHTML(safe(program.nama || program.name || program.title, 'Program Akademi'))}</h2>
+          <p><i class="fa-solid fa-clock"></i> ${escapeHTML(safe(program.durasi || program.duration, '-'))}</p>
+          <p><i class="fa-solid fa-layer-group"></i> ${escapeHTML(safe(program.level || program.kelas, '-'))}</p>
+        </div>
+
+        <div class="session-stack">
+          ${sessions.map((session) => `
+            <div class="session-item">
+              <h4>Pertemuan ${escapeHTML(session.session_no)} - ${escapeHTML(session.title)}</h4>
+              <p><b>Tujuan:</b> ${escapeHTML(session.objective)}</p>
+              <p><b>Drill:</b> ${escapeHTML(session.main_drill)}</p>
+              <p><b>Game:</b> ${escapeHTML(session.game)}</p>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+                <button class="mini-btn mini-purple" data-action="single-session-guide" data-program="${escapeHTML(program.id)}" data-session="${escapeHTML(session.session_no)}">
+                  <i class="fa-solid fa-book-open"></i> Buka Detail
+                </button>
+                <a class="mini-btn mini-danger" href="${escapeHTML(youtubeSearchUrl(session.youtube_query))}" target="_blank">
+                  <i class="fa-brands fa-youtube"></i> Video
+                </a>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      openGuide('Panduan Program', html);
+
+      document.querySelectorAll('[data-action="single-session-guide"]').forEach((button) => {
+        button.addEventListener('click', () => {
+          const pId = button.getAttribute('data-program');
+          const sNo = button.getAttribute('data-session');
+          const p = getProgramById(pId);
+          const s = getSessionFromProgram(pId, sNo);
+          openGuide('Panduan Pertemuan', renderSessionGuide(s, null, p));
+        });
+      });
+    }
+
+    function openMonthGuide(monthName) {
+      const rows = state.schedules
+        .filter((item) => monthKey(item.tanggal || item.date) === monthName)
+        .sort((a, b) => String(a.tanggal || a.date || '').localeCompare(String(b.tanggal || b.date || '')));
+
+      if (!rows.length) {
+        showToast('Data bulan tidak ditemukan.', 'error');
+        return;
+      }
+
+      const html = `
+        <div class="guide-title">
+          <h2>Panduan Bulanan - ${escapeHTML(monthName)}</h2>
+          <p><i class="fa-solid fa-calendar-week"></i> ${rows.length} pertemuan latihan</p>
+          <p><i class="fa-solid fa-circle-info"></i> Coach bisa membuka detail tiap pertemuan dan mencari video pendukung.</p>
+        </div>
+
+        <div class="session-stack">
+          ${rows.map((schedule) => {
+            const programId = schedule.program_id || 'program_3_bulan_standar_akademi';
+            const program = getProgramById(programId) || state.programs[0] || null;
+            const session = getSessionFromProgram(program?.id || programId, schedule.session_no || schedule.pertemuan);
+
+            return `
+              <div class="session-item">
+                <h4>${escapeHTML(formatFullDate(schedule.tanggal || schedule.date))} - Pertemuan ${escapeHTML(schedule.session_no || '-')}</h4>
+                <p><b>Materi:</b> ${escapeHTML(session?.title || schedule.session_title || schedule.nama || '-')}</p>
+                <p><b>Tujuan:</b> ${escapeHTML(session?.objective || '-')}</p>
+                <p><b>Lokasi:</b> ${escapeHTML(safe(schedule.lokasi || schedule.location, '-'))}</p>
+                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+                  <button class="mini-btn mini-purple" data-action="month-session-guide" data-id="${escapeHTML(schedule.id)}">
+                    <i class="fa-solid fa-book-open"></i> Detail Panduan
+                  </button>
+                  ${session ? `
+                    <a class="mini-btn mini-danger" href="${escapeHTML(youtubeSearchUrl(session.youtube_query))}" target="_blank">
+                      <i class="fa-brands fa-youtube"></i> Video
+                    </a>
+                  ` : ''}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      openGuide('Panduan Bulanan', html);
+
+      document.querySelectorAll('[data-action="month-session-guide"]').forEach((button) => {
+        button.addEventListener('click', () => openScheduleGuide(button.getAttribute('data-id')));
+      });
+    }
+
+    function populateProgramSelect(selectedId = '') {
+      const select = document.getElementById('scheduleProgramId');
+
+      if (!select) return;
+
+      const options = [
+        `<option value="">Tanpa Program</option>`,
+        ...state.programs.map((program) => {
+          const name = safe(program.nama || program.name || program.title, program.id);
+          const selected = selectedId === program.id ? 'selected' : '';
+          return `<option value="${escapeHTML(program.id)}" ${selected}>${escapeHTML(name)}</option>`;
+        })
+      ];
+
+      select.innerHTML = options.join('');
+    }
+
+    function openScheduleModal(id = null) {
+      if (!isStaff()) {
+        showToast('Hanya admin/coach yang bisa mengelola jadwal.', 'error');
+        return;
+      }
+
+      state.scheduleEditingId = id;
+      scheduleModalTitle.textContent = id ? 'Edit Jadwal' : 'Tambah Jadwal';
+
+      const item = id ? state.schedules.find((row) => row.id === id) : null;
+
+      populateProgramSelect(item?.program_id || '');
+
+      document.getElementById('scheduleTitle').value = item?.nama || item?.name || item?.title || '';
+      document.getElementById('scheduleType').value = item?.jenis || item?.type || 'latihan';
+      document.getElementById('scheduleDate').value = item?.tanggal || item?.date || new Date().toISOString().slice(0, 10);
+      document.getElementById('scheduleTime').value = item?.jam || item?.time || '07:00';
+      document.getElementById('scheduleLocation').value = item?.lokasi || item?.location || '';
+      document.getElementById('scheduleClass').value = item?.kelas || item?.level || '';
+      document.getElementById('scheduleCoach').value = item?.pelatih || item?.coach || '';
+      document.getElementById('scheduleStatus').value = normalizeStatus(item?.status || 'aktif');
+      document.getElementById('scheduleProgramId').value = item?.program_id || '';
+      document.getElementById('scheduleSessionNo').value = item?.session_no || item?.pertemuan || 1;
+      document.getElementById('scheduleDesc').value = item?.deskripsi || item?.description || '';
+
+      scheduleModal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeScheduleModal() {
+      scheduleModal.classList.remove('active');
+      document.body.style.overflow = '';
+      state.scheduleEditingId = null;
+      document.getElementById('scheduleForm').reset();
+    }
+
+    async function saveSchedule() {
+      const title = document.getElementById('scheduleTitle').value.trim();
+
+      if (!title) {
+        showToast('Judul jadwal wajib diisi.', 'error');
+        return;
+      }
+
+      saveScheduleBtn.disabled = true;
+      const oldText = saveScheduleBtn.innerHTML;
+      saveScheduleBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...';
+
+      try {
+        const id = state.scheduleEditingId || makeId('schedule');
+        const programId = document.getElementById('scheduleProgramId').value;
+        const sessionNo = Number(document.getElementById('scheduleSessionNo').value) || 0;
+        const session = programId ? getSessionFromProgram(programId, sessionNo) : null;
+
+        const payload = {
+          nama: title,
+          name: title,
+          title: title,
+          jenis: document.getElementById('scheduleType').value,
+          type: document.getElementById('scheduleType').value,
+          tanggal: document.getElementById('scheduleDate').value,
+          date: document.getElementById('scheduleDate').value,
+          jam: document.getElementById('scheduleTime').value,
+          time: document.getElementById('scheduleTime').value,
+          lokasi: document.getElementById('scheduleLocation').value.trim(),
+          location: document.getElementById('scheduleLocation').value.trim(),
+          kelas: document.getElementById('scheduleClass').value.trim(),
+          level: document.getElementById('scheduleClass').value.trim(),
+          pelatih: document.getElementById('scheduleCoach').value.trim(),
+          coach: document.getElementById('scheduleCoach').value.trim(),
+          status: document.getElementById('scheduleStatus').value,
+          program_id: programId,
+          session_no: sessionNo,
+          pertemuan: sessionNo,
+          session_title: session?.title || '',
+          deskripsi: document.getElementById('scheduleDesc').value.trim(),
+          description: document.getElementById('scheduleDesc').value.trim(),
+          updated_by: state.user?.uid || '',
+          updated_by_email: state.user?.email || '',
+          updated_at: serverTimestamp()
+        };
+
+        if (!state.scheduleEditingId) {
+          payload.created_at = serverTimestamp();
+        }
+
+        await setDoc(doc(firestoreDb, 'schedules', id), payload, { merge: true });
+
+        closeScheduleModal();
+        showToast('Jadwal berhasil disimpan.');
+      } catch (error) {
+        console.error(error);
+        showToast('Gagal menyimpan jadwal. Pastikan rules Firestore benar.', 'error');
+      } finally {
+        saveScheduleBtn.disabled = false;
+        saveScheduleBtn.innerHTML = oldText;
+      }
+    }
+
+    async function deleteSchedule(id) {
+      const yakin = confirm('Hapus jadwal ini?');
+
+      if (!yakin) return;
+
+      try {
+        await deleteDoc(doc(firestoreDb, 'schedules', id));
+        showToast('Jadwal berhasil dihapus.');
+      } catch (error) {
+        console.error(error);
+        showToast('Gagal menghapus jadwal.', 'error');
+      }
+    }
+
+    function openProgramModal(id = null) {
+      if (!isStaff()) {
+        showToast('Hanya admin/coach yang bisa mengelola program.', 'error');
+        return;
+      }
+
+      state.programEditingId = id;
+      programModalTitle.textContent = id ? 'Edit Program' : 'Tambah Program';
+
+      const item = id ? state.programs.find((row) => row.id === id) : null;
+
+      document.getElementById('programTitle').value = item?.nama || item?.name || item?.title || '';
+      document.getElementById('programLevel').value = item?.level || item?.kelas || '';
+      document.getElementById('programStatus').value = normalizeStatus(item?.status || 'aktif');
+      document.getElementById('programDuration').value = item?.durasi || item?.duration || '';
+      document.getElementById('programDesc').value = item?.deskripsi || item?.description || '';
+      document.getElementById('programSessionsJson').value = item?.sessions ? JSON.stringify(item.sessions, null, 2) : '';
+
+      programModal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProgramModal() {
+      programModal.classList.remove('active');
+      document.body.style.overflow = '';
+      state.programEditingId = null;
+      document.getElementById('programForm').reset();
+    }
+
+    async function saveProgram() {
+      const title = document.getElementById('programTitle').value.trim();
+
+      if (!title) {
+        showToast('Nama program wajib diisi.', 'error');
+        return;
+      }
+
+      saveProgramBtn.disabled = true;
+      const oldText = saveProgramBtn.innerHTML;
+      saveProgramBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...';
+
+      try {
+        const id = state.programEditingId || makeId('program');
+        const sessionsText = document.getElementById('programSessionsJson').value.trim();
+        let sessions = [];
+
+        if (sessionsText) {
+          try {
+            sessions = JSON.parse(sessionsText);
+            if (!Array.isArray(sessions)) {
+              throw new Error('Detail pertemuan harus berupa array JSON.');
+            }
+          } catch (jsonError) {
+            showToast('Format JSON detail pertemuan salah. Periksa tanda koma/kurung.', 'error');
+            return;
+          }
+        }
+
+        const payload = {
+          nama: title,
+          name: title,
+          title: title,
+          level: document.getElementById('programLevel').value.trim(),
+          kelas: document.getElementById('programLevel').value.trim(),
+          status: document.getElementById('programStatus').value,
+          durasi: document.getElementById('programDuration').value.trim(),
+          duration: document.getElementById('programDuration').value.trim(),
+          deskripsi: document.getElementById('programDesc').value.trim(),
+          description: document.getElementById('programDesc').value.trim(),
+          sessions: sessions,
+          updated_by: state.user?.uid || '',
+          updated_by_email: state.user?.email || '',
+          updated_at: serverTimestamp()
+        };
+
+        if (!state.programEditingId) {
+          payload.created_at = serverTimestamp();
+        }
+
+        await setDoc(doc(firestoreDb, 'programs', id), payload, { merge: true });
+
+        closeProgramModal();
+        showToast('Program berhasil disimpan.');
+      } catch (error) {
+        console.error(error);
+        showToast('Gagal menyimpan program.', 'error');
+      } finally {
+        saveProgramBtn.disabled = false;
+        saveProgramBtn.innerHTML = oldText;
+      }
+    }
+
+    async function deleteProgram(id) {
+      const yakin = confirm('Hapus program ini? Jadwal yang sudah dibuat tidak ikut terhapus.');
+
+      if (!yakin) return;
+
+      try {
+        await deleteDoc(doc(firestoreDb, 'programs', id));
+        showToast('Program berhasil dihapus.');
+      } catch (error) {
+        console.error(error);
+        showToast('Gagal menghapus program.', 'error');
+      }
+    }
+
+    async function seedThreeMonthProgram() {
+      if (!isStaff()) {
+        showToast('Hanya admin/coach yang bisa membuat data otomatis.', 'error');
+        return;
+      }
+
+      const yakin = confirm('Buat program 3 bulan otomatis dan 12 jadwal hari Sabtu? Data lama dengan ID program yang sama akan diperbarui.');
+
+      if (!yakin) return;
+
+      seedBtn.disabled = true;
+      const oldText = seedBtn.innerHTML;
+      seedBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Membuat...';
+
+      try {
+        const programId = 'program_3_bulan_standar_akademi';
+        const programPayload = defaultProgramPayload();
+
+        await setDoc(doc(firestoreDb, 'programs', programId), {
+          ...programPayload,
+          created_at: serverTimestamp(),
+          updated_at: serverTimestamp(),
+          updated_by: state.user?.uid || '',
+          updated_by_email: state.user?.email || ''
+        }, { merge: true });
+
+        const start = getNextSaturday();
+        const sessions = defaultProgramSessions();
+
+        const writes = sessions.map((session, index) => {
+          const date = addDays(start, index * 7);
+          const dateId = toDateInput(date);
+          const scheduleId = `sabtu_3bulan_pertemuan_${String(session.session_no).padStart(2, '0')}`;
+
+          const payload = {
+            nama: `Pertemuan ${session.session_no} - ${session.title}`,
+            name: `Pertemuan ${session.session_no} - ${session.title}`,
+            title: `Pertemuan ${session.session_no} - ${session.title}`,
+            jenis: 'latihan',
+            type: 'latihan',
+            tanggal: dateId,
+            date: dateId,
+            jam: '07:00',
+            time: '07:00',
+            lokasi: 'Lapangan Utama',
+            location: 'Lapangan Utama',
+            kelas: 'Semua Kelompok / Sesuaikan Usia',
+            level: 'Semua Kelompok / Sesuaikan Usia',
+            pelatih: 'Tim Pelatih SSB',
+            coach: 'Tim Pelatih SSB',
+            status: 'aktif',
+            program_id: programId,
+            session_no: session.session_no,
+            pertemuan: session.session_no,
+            session_title: session.title,
+            deskripsi: session.objective,
+            description: session.objective,
+            created_at: serverTimestamp(),
+            updated_at: serverTimestamp(),
+            updated_by: state.user?.uid || '',
+            updated_by_email: state.user?.email || ''
+          };
+
+          return setDoc(doc(firestoreDb, 'schedules', scheduleId), payload, { merge: true });
+        });
+
+        await Promise.all(writes);
+
+        showToast('Program 3 bulan dan 12 jadwal Sabtu berhasil dibuat.');
+      } catch (error) {
+        console.error(error);
+        showToast('Gagal membuat program otomatis. Pastikan rules Firestore benar.', 'error');
+      } finally {
+        seedBtn.disabled = false;
+        seedBtn.innerHTML = oldText;
+      }
+    }
+
+    async function startApp() {
+      if (!state.user) {
+        scheduleGrid.innerHTML = `
+          <div class="error">
+            <div>
+              <i class="fa-solid fa-lock" style="font-size:44px;color:#ef4444;margin-bottom:12px;"></i>
+              <h2>Belum Login</h2>
+              <p>Silakan login terlebih dahulu.</p>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      try {
+        await checkRole();
+        updateStaffButtons();
+        listenPrograms();
+        listenSchedules();
+      } catch (error) {
+        console.error(error);
+        scheduleGrid.innerHTML = `
+          <div class="error">
+            <div>
+              <i class="fa-solid fa-triangle-exclamation" style="font-size:44px;color:#ef4444;margin-bottom:12px;"></i>
+              <h2>Gagal Membuka Jadwal</h2>
+              <p>Pastikan Firestore Rules sudah benar dan akun sudah login.</p>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    searchInput.addEventListener('input', applyFilter);
+    typeFilter.addEventListener('change', applyFilter);
+    statusFilter.addEventListener('change', applyFilter);
+
+    refreshBtn.addEventListener('click', () => {
+      listenPrograms();
+      listenSchedules();
+    });
+
+    printBtn.addEventListener('click', () => window.print());
+
+    addScheduleBtn.addEventListener('click', () => openScheduleModal());
+    closeScheduleModalBtn.addEventListener('click', closeScheduleModal);
+    cancelScheduleBtn.addEventListener('click', closeScheduleModal);
+    saveScheduleBtn.addEventListener('click', saveSchedule);
+
+    addProgramBtn.addEventListener('click', () => openProgramModal());
+    closeProgramModalBtn.addEventListener('click', closeProgramModal);
+    cancelProgramBtn.addEventListener('click', closeProgramModal);
+    saveProgramBtn.addEventListener('click', saveProgram);
+
+    seedBtn.addEventListener('click', seedThreeMonthProgram);
+
+    closeGuideModalBtn.addEventListener('click', closeGuide);
+    closeGuideFooterBtn.addEventListener('click', closeGuide);
+
+    scheduleModal.addEventListener('click', (event) => {
+      if (event.target === scheduleModal) {
+        closeScheduleModal();
+      }
+    });
+
+    programModal.addEventListener('click', (event) => {
+      if (event.target === programModal) {
+        closeProgramModal();
+      }
+    });
+
+    guideModal.addEventListener('click', (event) => {
+      if (event.target === guideModal) {
+        closeGuide();
+      }
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      state.user = user || null;
+      startApp();
+    });
+
+    window.addEventListener('beforeunload', () => {
+      if (state.unsubscribeSchedules) state.unsubscribeSchedules();
+      if (state.unsubscribePrograms) state.unsubscribePrograms();
+    });
+  </script>
+</body>
+</html>
+
+

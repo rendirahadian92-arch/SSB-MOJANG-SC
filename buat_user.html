@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buat User Manual - SSB TRFL</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary:#00a65a;
+      --primary-dark:#005c35;
+      --gold:#ffd166;
+      --dark:#07130d;
+      --muted:#64748b;
+      --line:#d8eadf;
+      --card:rgba(255,255,255,.94);
+      --danger:#ef4444;
+      --shadow:0 18px 50px rgba(2,44,25,.14);
+    }
+
+    * { box-sizing:border-box; }
+
+    body {
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      min-height:100vh;
+      color:#10251a;
+      background:
+        radial-gradient(circle at top left, rgba(0,166,90,.18), transparent 34%),
+        linear-gradient(135deg, #e6fff1, #f7fbef);
+    }
+
+    .topbar {
+      padding:24px clamp(16px, 4vw, 42px);
+      background:linear-gradient(135deg, #05351f, #00a65a);
+      color:#fff;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+    }
+
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:14px;
+      min-width:0;
+    }
+
+    .brand-icon {
+      width:58px;
+      height:58px;
+      border-radius:16px;
+      background:rgba(255,255,255,.14);
+      display:grid;
+      place-items:center;
+      color:var(--gold);
+      font-size:26px;
+      flex:0 0 auto;
+    }
+
+    h1 {
+      margin:0;
+      font-size:clamp(26px, 4vw, 42px);
+      line-height:1.04;
+      font-weight:1000;
+    }
+
+    .brand p {
+      margin:6px 0 0;
+      color:rgba(255,255,255,.82);
+      font-weight:800;
+    }
+
+    .btn {
+      border:0;
+      border-radius:16px;
+      padding:12px 16px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:9px;
+      font-weight:1000;
+      cursor:pointer;
+      text-decoration:none;
+      transition:.18s ease;
+      min-height:46px;
+    }
+
+    .btn:hover { transform:translateY(-1px); }
+    .btn-green { background:var(--primary); color:#fff; }
+    .btn-dark { background:#082318; color:#fff; }
+    .btn-white { background:#fff; color:#06351f; }
+    .btn-gold { background:linear-gradient(135deg, var(--gold), #f59e0b); color:#322000; }
+    .btn:disabled { opacity:.55; cursor:not-allowed; transform:none; }
+
+    .page {
+      width:min(1120px, 94vw);
+      margin:28px auto 60px;
+      display:grid;
+      grid-template-columns:1fr 360px;
+      gap:22px;
+      align-items:start;
+    }
+
+    .panel {
+      background:var(--card);
+      border:1px solid rgba(0,92,53,.12);
+      border-radius:26px;
+      padding:22px;
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(14px);
+    }
+
+    .panel h2 {
+      margin:0 0 18px;
+      font-size:22px;
+      font-weight:1000;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .notice {
+      border:1px solid rgba(245,158,11,.35);
+      background:#fffbeb;
+      border-radius:18px;
+      padding:14px;
+      color:#664400;
+      font-weight:800;
+      line-height:1.5;
+      margin-bottom:18px;
+    }
+
+    .form-grid {
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:14px;
+    }
+
+    .form-group {
+      display:grid;
+      gap:8px;
+    }
+
+    .form-group.full { grid-column:1 / -1; }
+
+    label {
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:.5px;
+      color:#315442;
+      font-weight:1000;
+    }
+
+    input,
+    select,
+    textarea {
+      width:100%;
+      border:1px solid var(--line);
+      border-radius:15px;
+      padding:12px 13px;
+      font-size:15px;
+      font-weight:800;
+      outline:none;
+      background:#fff;
+      color:#10251a;
+    }
+
+    textarea {
+      min-height:92px;
+      resize:vertical;
+      font-weight:700;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color:var(--primary);
+      box-shadow:0 0 0 4px rgba(0,166,90,.1);
+    }
+
+    .role-preview {
+      display:grid;
+      gap:12px;
+    }
+
+    .role-card {
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:14px;
+      background:#fff;
+    }
+
+    .role-card strong {
+      display:flex;
+      align-items:center;
+      gap:8px;
+      font-weight:1000;
+      color:#06351f;
+      margin-bottom:6px;
+    }
+
+    .role-card p {
+      margin:0;
+      color:var(--muted);
+      font-weight:750;
+      line-height:1.45;
+      font-size:13px;
+    }
+
+    .toast {
+      position:fixed;
+      top:18px;
+      right:18px;
+      z-index:999;
+      max-width:410px;
+      background:#fff;
+      border-left:6px solid var(--primary);
+      border-radius:18px;
+      padding:14px 16px;
+      box-shadow:0 20px 50px rgba(0,0,0,.18);
+      display:none;
+      font-weight:850;
+      line-height:1.45;
+    }
+
+    .toast.active { display:block; }
+    .toast.error { border-left-color:var(--danger); }
+    .toast.warning { border-left-color:var(--gold); }
+
+    @media (max-width: 900px) {
+      .topbar { flex-direction:column; align-items:stretch; }
+      .page { grid-template-columns:1fr; }
+    }
+
+    @media (max-width: 620px) {
+      .form-grid { grid-template-columns:1fr; }
+    }
+  </style>
+  <link rel="stylesheet" href="mobile_production.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon"><i class="fa-solid fa-user-shield"></i></div>
+      <div>
+        <h1>Buat User Manual</h1>
+        <p>Khusus admin untuk membuat akun admin, coach, atau siswa.</p>
+      </div>
+    </div>
+
+    <a href="dashboard.html" class="btn btn-white">
+      <i class="fa-solid fa-arrow-left"></i> Dashboard
+    </a>
+  </header>
+
+  <main class="page">
+    <section class="panel">
+      <h2><i class="fa-solid fa-user-plus"></i> Data Akun Baru</h2>
+
+      <div class="notice">
+        Halaman ini hanya untuk admin. Pendaftaran publik tetap dibuat sebagai siswa/atlet, jadi role coach/admin tidak bisa dibuat sembarangan dari halaman register.
+      </div>
+
+      <form id="createUserForm" autocomplete="off">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="role">Role Akun</label>
+            <select id="role" required>
+              <option value="player">Siswa / Atlet</option>
+              <option value="coach">Coach / Pelatih</option>
+              <option value="admin">Admin</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="status">Status</label>
+            <select id="status" required>
+              <option value="aktif">Aktif</option>
+              <option value="pending">Pending</option>
+              <option value="nonaktif">Nonaktif</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="nama">Nama Lengkap</label>
+            <input id="nama" type="text" required placeholder="Nama user">
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Login</label>
+            <input id="email" type="email" required placeholder="nama@email.com">
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password Awal</label>
+            <input id="password" type="password" minlength="6" required placeholder="Minimal 6 karakter">
+          </div>
+
+          <div class="form-group">
+            <label for="phone">No. WhatsApp</label>
+            <input id="phone" type="tel" placeholder="08xxxxxxxxxx">
+          </div>
+
+          <div class="form-group" id="positionGroup">
+            <label for="posisi">Posisi / Jabatan</label>
+            <input id="posisi" type="text" placeholder="Kiper / Pelatih Kepala / Admin">
+          </div>
+
+          <div class="form-group" id="classGroup">
+            <label for="kelas">Kelas / Kelompok</label>
+            <input id="kelas" type="text" placeholder="Akademi / U-12 / Senior">
+          </div>
+
+          <div class="form-group full">
+            <label for="catatan">Catatan</label>
+            <textarea id="catatan" placeholder="Opsional, misalnya tugas admin atau keterangan siswa."></textarea>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:18px;">
+          <button class="btn btn-green" id="submitBtn" type="submit">
+            <i class="fa-solid fa-floppy-disk"></i> Buat Akun
+          </button>
+          <button class="btn btn-dark" id="resetBtn" type="reset">
+            <i class="fa-solid fa-rotate-left"></i> Reset
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <aside class="panel">
+      <h2><i class="fa-solid fa-lock"></i> Aturan Role</h2>
+      <div class="role-preview">
+        <div class="role-card">
+          <strong><i class="fa-solid fa-user"></i> Siswa / Atlet</strong>
+          <p>Masuk ke koleksi <b>users</b> dan <b>players</b>. Dipakai untuk profil, absensi, SPP, raport, dan galeri.</p>
+        </div>
+        <div class="role-card">
+          <strong><i class="fa-solid fa-user-tie"></i> Coach / Pelatih</strong>
+          <p>Masuk ke koleksi <b>users</b> dan <b>coaches</b>. Bisa mengelola kegiatan, absensi, raport, SPP, dan QR sesuai rules.</p>
+        </div>
+        <div class="role-card">
+          <strong><i class="fa-solid fa-user-shield"></i> Admin</strong>
+          <p>Masuk ke koleksi <b>users</b>. Role ini hanya dibuat dari halaman ini oleh admin aktif.</p>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+    import {
+      auth,
+      firestoreDb,
+      doc,
+      getDoc,
+      setDoc,
+      serverTimestamp,
+      onAuthStateChanged
+    } from './firebase_config.js';
+
+    import {
+      initializeApp
+    } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
+
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      updateProfile,
+      signOut
+    } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDmg3RlxkYdYDHc0juKfbaZZ6uXNHlsI0Q",
+      authDomain: "sdn-rbt-03-rendi-rahadian.firebaseapp.com",
+      databaseURL: "https://sdn-rbt-03-rendi-rahadian-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "sdn-rbt-03-rendi-rahadian",
+      storageBucket: "sdn-rbt-03-rendi-rahadian.firebasestorage.app",
+      messagingSenderId: "290304092172",
+      appId: "1:290304092172:web:4ad0938710b5b41713a629"
+    };
+
+    const form = document.getElementById('createUserForm');
+    const roleInput = document.getElementById('role');
+    const statusInput = document.getElementById('status');
+    const submitBtn = document.getElementById('submitBtn');
+    const toast = document.getElementById('toast');
+    const positionGroup = document.getElementById('positionGroup');
+    const classGroup = document.getElementById('classGroup');
+
+    const state = {
+      user: null,
+      role: 'guest'
+    };
+
+    function showToast(message, type = 'info') {
+      toast.textContent = message;
+      toast.className = `toast active ${type}`;
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => {
+        toast.className = 'toast';
+      }, 5200);
+    }
+
+    function value(id) {
+      return String(document.getElementById(id)?.value || '').trim();
+    }
+
+    function cleanPhone(text) {
+      return String(text || '').replace(/[^\d+]/g, '');
+    }
+
+    function normalizeRole(role) {
+      const text = String(role || '').toLowerCase();
+      if (['admin', 'superadmin', 'owner'].includes(text)) return 'admin';
+      if (['coach', 'pelatih'].includes(text)) return 'coach';
+      return 'player';
+    }
+
+    function isAdminRole(role) {
+      return ['admin', 'superadmin', 'owner'].includes(String(role || '').toLowerCase());
+    }
+
+    function updateRoleFields() {
+      const role = normalizeRole(roleInput.value);
+      positionGroup.querySelector('label').textContent = role === 'coach' ? 'Jabatan Pelatih' : role === 'admin' ? 'Jabatan Admin' : 'Posisi Atlet';
+      classGroup.style.display = role === 'admin' ? 'none' : 'grid';
+    }
+
+    async function requireAdmin(user) {
+      if (!user) {
+        showToast('Silakan login sebagai admin terlebih dahulu.', 'error');
+        setTimeout(() => window.location.href = 'index.html', 900);
+        return false;
+      }
+
+      const snap = await getDoc(doc(firestoreDb, 'users', user.uid));
+      const profile = snap.exists() ? snap.data() : {};
+
+      if (!isAdminRole(profile.role)) {
+        showToast('Halaman ini hanya untuk admin.', 'error');
+        setTimeout(() => window.location.href = 'dashboard.html', 900);
+        return false;
+      }
+
+      state.user = user;
+      state.role = 'admin';
+      return true;
+    }
+
+    async function createAuthUser(email, password, name) {
+      const secondaryApp = initializeApp(firebaseConfig, `create-user-${Date.now()}`);
+      const secondaryAuth = getAuth(secondaryApp);
+      const credential = await createUserWithEmailAndPassword(secondaryAuth, email, password);
+
+      try {
+        await updateProfile(credential.user, { displayName: name });
+      } catch (error) {
+        console.warn(error);
+      }
+
+      await signOut(secondaryAuth);
+      return credential.user;
+    }
+
+    async function saveUserDocuments(uid, email, role) {
+      const name = value('nama');
+      const status = statusInput.value || 'aktif';
+      const phone = cleanPhone(value('phone'));
+      const posisi = value('posisi');
+      const kelas = value('kelas');
+      const catatan = value('catatan');
+
+      const baseUser = {
+        uid,
+        email,
+        nama: name,
+        name,
+        role,
+        status,
+        phone,
+        no_hp: phone,
+        jabatan: posisi,
+        catatan,
+        created_by: state.user.uid,
+        created_by_email: state.user.email || '',
+        created_at: serverTimestamp(),
+        updated_at: serverTimestamp()
+      };
+
+      await setDoc(doc(firestoreDb, 'users', uid), baseUser, { merge: true });
+
+      if (role === 'coach') {
+        await setDoc(doc(firestoreDb, 'coaches', uid), {
+          ...baseUser,
+          role: 'coach',
+          posisi: posisi || 'Pelatih',
+          jabatan: posisi || 'Pelatih'
+        }, { merge: true });
+      }
+
+      if (role === 'player') {
+        await setDoc(doc(firestoreDb, 'players', uid), {
+          ...baseUser,
+          role: 'player',
+          posisi: posisi || 'Pemain',
+          kelas: kelas || 'Akademi',
+          kelompok: kelas || 'Akademi',
+          status_spp: 'pending',
+          registration_status: 'dibuat_admin',
+          account_type: 'athlete'
+        }, { merge: true });
+      }
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      if (state.role !== 'admin') {
+        showToast('Hanya admin yang bisa membuat akun.', 'error');
+        return;
+      }
+
+      const name = value('nama');
+      const email = value('email').toLowerCase();
+      const password = value('password');
+      const role = normalizeRole(roleInput.value);
+
+      if (!name || !email.includes('@') || password.length < 6) {
+        showToast('Nama, email valid, dan password minimal 6 karakter wajib diisi.', 'error');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      const oldText = submitBtn.innerHTML;
+      submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Membuat...';
+
+      try {
+        const newUser = await createAuthUser(email, password, name);
+        await saveUserDocuments(newUser.uid, email, role);
+
+        showToast(`Akun ${role.toUpperCase()} berhasil dibuat untuk ${name}.`);
+        form.reset();
+        updateRoleFields();
+      } catch (error) {
+        console.error(error);
+
+        let message = 'Gagal membuat akun.';
+        if (error.code === 'auth/email-already-in-use') message = 'Email sudah terdaftar.';
+        if (error.code === 'auth/invalid-email') message = 'Format email tidak valid.';
+        if (error.code === 'auth/weak-password') message = 'Password terlalu lemah.';
+        if (error.code === 'permission-denied') message = 'Firestore Rules belum mengizinkan admin membuat user.';
+
+        showToast(message, 'error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = oldText;
+      }
+    });
+
+    roleInput.addEventListener('change', updateRoleFields);
+
+    onAuthStateChanged(auth, async (user) => {
+      await requireAdmin(user);
+    });
+
+    updateRoleFields();
+  </script>
+</body>
+</html>

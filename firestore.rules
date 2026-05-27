@@ -1,0 +1,233 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function userDoc(uid) {
+      return /databases/$(database)/documents/users/$(uid);
+    }
+
+    function hasUserDoc() {
+      return signedIn() && exists(userDoc(request.auth.uid));
+    }
+
+    function myRole() {
+      return hasUserDoc()
+        ? get(userDoc(request.auth.uid)).data.role
+        : "guest";
+    }
+
+    function isAdmin() {
+      return signedIn() && myRole() in ["admin", "superadmin", "owner"];
+    }
+
+    function isCoach() {
+      return signedIn() && myRole() in ["coach", "pelatih"];
+    }
+
+    function isStaff() {
+      return isAdmin() || isCoach();
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function playerRoleOnly() {
+      return !("role" in request.resource.data) ||
+        request.resource.data.role in ["player", "atlet", "siswa"];
+    }
+
+    function ownerUserSafeUpdate() {
+      return !request.resource.data.diff(resource.data).affectedKeys()
+        .hasAny(["role", "status", "is_admin", "is_staff", "approved", "permissions"]);
+    }
+
+    function ownerPlayerSafeUpdate() {
+      return !request.resource.data.diff(resource.data).affectedKeys()
+        .hasAny(["role", "status", "is_admin", "is_staff", "approved", "permissions"]);
+    }
+
+    function pendingOrBelum() {
+      return request.resource.data.status in ["pending", "belum_lunas", "belum"];
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (isOwner(uid) || isStaff());
+
+      allow create: if signedIn() && (
+        isAdmin() ||
+        (isOwner(uid) && playerRoleOnly())
+      );
+
+      allow update: if signedIn() && (
+        isAdmin() ||
+        (isOwner(uid) && ownerUserSafeUpdate())
+      );
+
+      allow delete: if isAdmin();
+    }
+
+    match /players/{uid} {
+      allow read: if signedIn();
+
+      allow create: if signedIn() && (
+        isStaff() ||
+        (isOwner(uid) && playerRoleOnly())
+      );
+
+      allow update: if signedIn() && (
+        isStaff() ||
+        (isOwner(uid) && ownerPlayerSafeUpdate())
+      );
+
+      allow delete: if isAdmin();
+    }
+
+    match /coaches/{uid} {
+      allow read: if signedIn();
+      allow create: if isAdmin();
+      allow update: if signedIn() && (isOwner(uid) || isAdmin());
+      allow delete: if isAdmin();
+    }
+
+    match /tactic_boards/{boardId} {
+      allow read: if signedIn();
+      allow create, update: if isStaff();
+      allow delete: if isAdmin();
+    }
+
+    match /event_lineups/{lineupId} {
+      allow read: if signedIn();
+      allow create, update, delete: if isStaff();
+    }
+
+    match /athlete_awards/{awardId} {
+      allow read: if signedIn();
+      allow create, update, delete: if isStaff();
+    }
+
+    match /schedules/{scheduleId} {
+      allow read: if signedIn();
+      allow create, update, delete: if isStaff();
+    }
+
+    match /programs/{programId} {
+      allow read: if signedIn();
+      allow create, update, delete: if isStaff();
+    }
+
+    match /attendance/{dateId} {
+      allow read: if signedIn();
+      allow create, update, delete: if isStaff();
+
+      match /records/{uid} {
+        allow read: if signedIn();
+        allow create, update, delete: if isStaff();
+      }
+    }
+
+    match /spp_payments/{yearId} {
+      allow read: if signedIn();
+      allow create, update: if isStaff();
+      allow delete: if isAdmin();
+
+      match /months/{monthId} {
+        allow read: if signedIn();
+        allow create, update: if isStaff();
+        allow delete: if isAdmin();
+
+        match /records/{uid} {
+          allow read: if isOwner(uid) || isStaff();
+          allow create, update: if isStaff() || (isOwner(uid) && pendingOrBelum());
+          allow delete: if isAdmin();
+        }
+      }
+    }
+
+    match /payment_requests/{yearId} {
+      allow read: if isStaff();
+      allow create: if signedIn();
+      allow update: if isStaff();
+      allow delete: if isAdmin();
+
+      match /months/{monthId} {
+        allow read: if isStaff();
+        allow create: if signedIn();
+        allow update: if isStaff();
+        allow delete: if isAdmin();
+
+        match /records/{uid} {
+          allow read: if isOwner(uid) || isStaff();
+          allow create: if isOwner(uid) || isStaff();
+          allow update: if isStaff();
+          allow delete: if isAdmin();
+        }
+      }
+    }
+
+    match /reports/{uid} {
+      allow read: if isOwner(uid) || isStaff();
+      allow create, update, delete: if isStaff();
+
+      match /items/{reportId} {
+        allow read: if isOwner(uid) || isStaff();
+        allow create, update, delete: if isStaff();
+      }
+    }
+
+    match /raport_siswa/{docId} {
+      allow read: if signedIn();
+      allow create, update, delete: if isStaff();
+    }
+
+    match /system_settings/{settingId} {
+      allow read: if signedIn();
+      allow create, update: if isStaff();
+      allow delete: if isAdmin();
+    }
+
+    match /notifications/{notifId} {
+      allow read: if signedIn();
+      allow create: if signedIn();
+      allow update: if isStaff();
+      allow delete: if isAdmin();
+    }
+
+    match /logs/{logId} {
+      allow read: if isAdmin();
+      allow create: if signedIn();
+      allow update, delete: if isAdmin();
+    }
+
+    match /qr_cards/{docId} {
+      allow read: if signedIn();
+      allow create, update, delete: if isStaff();
+    }
+
+    match /barcodes/{docId} {
+      allow read: if signedIn();
+      allow create, update, delete: if isStaff();
+    }
+
+    match /evaluations/{docId} {
+      allow read: if signedIn();
+      allow create, update, delete: if isStaff();
+    }
+
+    match /app_data/{docId} {
+      allow read: if signedIn();
+      allow create, update: if isStaff();
+      allow delete: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read: if signedIn();
+      allow create, update, delete: if false;
+    }
+  }
+}

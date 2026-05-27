@@ -1,0 +1,2224 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Dashboard Premium - SSB TRFL</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #00a65a;
+      --primary-dark: #005c35;
+      --primary-soft: #e8fff1;
+      --gold: #ffd166;
+      --gold-2: #f59e0b;
+      --gold-soft: #fff4c2;
+      --danger: #ef4444;
+      --blue: #2563eb;
+      --purple: #7c3aed;
+      --orange: #f59e0b;
+      --dark: #07130d;
+      --dark-2: #10251a;
+      --muted: #64748b;
+      --line: #dbeade;
+      --card: rgba(255,255,255,.94);
+      --shadow: 0 22px 60px rgba(0,73,35,.14);
+      --radius: 28px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--dark);
+      background:
+        radial-gradient(circle at 8% 12%, rgba(255,209,102,.18), transparent 30%),
+        radial-gradient(circle at 92% 16%, rgba(0,166,90,.18), transparent 28%),
+        linear-gradient(135deg, #f9fff7, #edf8f0);
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select {
+      font-family: inherit;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 292px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      background:
+        radial-gradient(circle at 80% 8%, rgba(255,209,102,.26), transparent 30%),
+        linear-gradient(180deg, #052c1a 0%, #081f16 48%, #07130d 100%);
+      color: #fff;
+      padding: 24px 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      box-shadow: 16px 0 46px rgba(0,40,20,.22);
+      z-index: 40;
+    }
+
+    .brand {
+      display: grid;
+      grid-template-columns: 102px minmax(0, 1fr);
+      align-items: center;
+      gap: 12px;
+      padding: 0 4px 24px;
+      border-bottom: 1px solid rgba(255,209,102,.20);
+      box-shadow: 0 1px 0 rgba(255,255,255,.08);
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .brand::after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: -1px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,209,102,.74), transparent);
+    }
+
+    .brand-logo {
+      width: 102px;
+      height: 128px;
+      border-radius: 0;
+      background: transparent;
+      border: 0;
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-size: 27px;
+      flex: 0 0 auto;
+      filter: drop-shadow(0 16px 22px rgba(0,0,0,.34));
+      margin-top: -24px;
+      transform: translateY(-6px);
+      overflow: visible;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-text {
+      min-width: 0;
+      padding-top: 2px;
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 1000;
+      line-height: .98;
+      letter-spacing: 0;
+      text-transform: uppercase;
+      text-wrap: balance;
+    }
+
+    .brand-text p {
+      margin: 8px 0 0;
+      color: rgba(255,255,255,.78);
+      font-size: 11px;
+      font-weight: 900;
+      line-height: 1.35;
+      text-transform: uppercase;
+      letter-spacing: .35px;
+    }
+
+    .brand-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 7px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(255,209,102,.14);
+      border: 1px solid rgba(255,209,102,.28);
+      color: var(--gold);
+      font-size: 9px;
+      font-weight: 1000;
+      text-transform: uppercase;
+      letter-spacing: .65px;
+      white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-kicker::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 14px rgba(255,209,102,.9);
+    }
+
+    .brand-name-line {
+      display: block;
+    }
+
+    .brand-name-line.gold {
+      margin-top: 2px;
+      color: var(--gold);
+      font-size: 15px;
+    }
+
+    .profile-mini {
+      padding: 14px;
+      border-radius: 22px;
+      background:
+        linear-gradient(135deg, rgba(255,209,102,.18), rgba(255,255,255,.09));
+      border: 1px solid rgba(255,209,102,.22);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .profile-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--primary), var(--gold));
+      box-shadow: 0 12px 24px rgba(0,0,0,.18), inset 0 0 0 1px rgba(255,255,255,.28);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 1000;
+      overflow: hidden;
+      flex: 0 0 auto;
+    }
+
+    .profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-mini strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 1000;
+      line-height: 1.2;
+    }
+
+    .profile-mini small {
+      display: block;
+      margin-top: 4px;
+      color: rgba(255,255,255,.68);
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    .nav-title {
+      padding: 12px 12px 7px;
+      color: rgba(255,209,102,.72);
+      font-size: 11px;
+      font-weight: 1000;
+      letter-spacing: .9px;
+      text-transform: uppercase;
+    }
+
+    .nav {
+      display: grid;
+      gap: 8px;
+    }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 13px;
+      border-radius: 16px;
+      color: rgba(255,255,255,.82);
+      font-weight: 800;
+      transition: .2s ease;
+      border: 1px solid transparent;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      background:
+        linear-gradient(135deg, rgba(255,209,102,.18), rgba(255,255,255,.10));
+      border-color: rgba(255,209,102,.26);
+      color: #fff;
+      transform: translateX(3px);
+      box-shadow: inset 3px 0 0 var(--gold), 0 10px 24px rgba(0,0,0,.12);
+    }
+
+    .nav-link i {
+      width: 20px;
+      color: var(--gold);
+      text-align: center;
+      filter: drop-shadow(0 1px 5px rgba(255,209,102,.22));
+    }
+
+    .logout-btn {
+      width: 100%;
+      margin-top: 18px;
+      border: 0;
+      cursor: pointer;
+      border-radius: 16px;
+      padding: 13px;
+      font-weight: 1000;
+      background: rgba(239,68,68,.16);
+      color: #fecaca;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+    }
+
+    .main {
+      min-width: 0;
+      padding: 24px;
+    }
+
+    .mobile-header {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .mobile-menu-btn {
+      border: 0;
+      cursor: pointer;
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #082318, #03150d);
+      color: var(--gold);
+      border: 1px solid rgba(255,209,102,.28);
+      font-size: 18px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 34px;
+      padding: 34px;
+      color: #fff;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.10), transparent 36%),
+        radial-gradient(circle at 85% 18%, rgba(255,209,102,.34), transparent 25%),
+        linear-gradient(135deg, #03150d, #063b22 42%, #00a65a);
+      border: 1px solid rgba(255,209,102,.20);
+      box-shadow: 0 28px 76px rgba(0,73,35,.20);
+      margin-bottom: 22px;
+    }
+
+    .hero::after {
+      content: "TRFL";
+      position: absolute;
+      right: 24px;
+      bottom: -24px;
+      font-size: clamp(86px, 12vw, 170px);
+      font-weight: 1000;
+      color: rgba(255,255,255,.07);
+      letter-spacing: -7px;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 26px;
+    }
+
+    .hero h2 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 52px);
+      font-weight: 1000;
+      line-height: 1;
+      letter-spacing: -1.5px;
+    }
+
+    .hero p {
+      margin: 12px 0 0;
+      max-width: 740px;
+      color: rgba(255,255,255,.86);
+      line-height: 1.6;
+      font-weight: 700;
+    }
+
+    .hero-badge {
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(255,209,102,.20), rgba(255,255,255,.12));
+      border: 1px solid rgba(255,209,102,.28);
+      padding: 18px;
+      min-width: 232px;
+      backdrop-filter: blur(12px);
+    }
+
+    .hero-badge small {
+      color: rgba(255,255,255,.72);
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+      font-weight: 1000;
+      margin-bottom: 8px;
+    }
+
+    .hero-badge strong {
+      font-size: 28px;
+      font-weight: 1000;
+      color: var(--gold);
+      display: block;
+    }
+
+    .hero-actions {
+      position: relative;
+      z-index: 2;
+      margin-top: 20px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 0;
+      cursor: pointer;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      text-decoration: none;
+      transition: .2s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-white {
+      background: linear-gradient(135deg, #fff, #fff8dc);
+      color: var(--primary-dark);
+      border: 1px solid rgba(255,209,102,.34);
+    }
+
+    .btn-green {
+      background: linear-gradient(135deg, #005c35, var(--primary));
+      color: #fff;
+      box-shadow: 0 12px 24px rgba(0,166,90,.18);
+      border: 1px solid rgba(255,209,102,.24);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #f59e0b);
+      color: #322000;
+    }
+
+    .btn-dark {
+      background: linear-gradient(135deg, #10251a, #03150d);
+      color: #fff;
+      border: 1px solid rgba(255,209,102,.24);
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .btn-purple {
+      background: var(--purple);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.98), rgba(255,252,238,.90));
+      border: 1px solid rgba(255,209,102,.28);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::after {
+      content: "";
+      position: absolute;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,209,102,.20), rgba(0,166,90,.07));
+      right: -22px;
+      bottom: -28px;
+    }
+
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: linear-gradient(135deg, var(--gold), var(--primary));
+      color: #062116;
+      box-shadow: 0 12px 24px rgba(245,158,11,.18);
+      margin-bottom: 14px;
+      font-size: 20px;
+    }
+
+    .stat-card small {
+      display: block;
+      color: var(--muted);
+      font-weight: 1000;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      font-size: 12px;
+    }
+
+    .stat-card strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 28px;
+      font-weight: 1000;
+      color: #0b2d1c;
+      letter-spacing: -.7px;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1.16fr .84fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .panel {
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.98), rgba(249,255,250,.91));
+      border: 1px solid rgba(255,209,102,.22);
+      border-radius: 26px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .panel::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 4px;
+      background: linear-gradient(90deg, var(--gold), var(--primary), var(--gold-soft));
+    }
+
+    .panel-title {
+      margin: 0 0 16px;
+      font-size: 22px;
+      font-weight: 1000;
+      color: #0b2d1c;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .panel-title span {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .panel-title i {
+      color: var(--gold-2);
+      text-shadow: 0 1px 8px rgba(245,158,11,.20);
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .quick-card {
+      background:
+        linear-gradient(145deg, #fff, #fffdf3);
+      border: 1px solid rgba(255,209,102,.28);
+      border-radius: 22px;
+      padding: 18px;
+      display: grid;
+      gap: 10px;
+      transition: .2s ease;
+      position: relative;
+      overflow: hidden;
+      min-height: 142px;
+    }
+
+    .quick-card::after {
+      content: "";
+      position: absolute;
+      right: -22px;
+      top: -22px;
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,209,102,.26), rgba(0,166,90,.07));
+    }
+
+    .quick-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background: linear-gradient(180deg, var(--gold), var(--primary));
+      opacity: .85;
+    }
+
+    .quick-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 42px rgba(120,74,0,.12);
+      border-color: rgba(245,158,11,.42);
+    }
+
+    .quick-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      color: #062116;
+      background: linear-gradient(135deg, var(--gold), var(--primary));
+      position: relative;
+      z-index: 1;
+      font-size: 20px;
+    }
+
+    .quick-card strong {
+      position: relative;
+      z-index: 1;
+      color: #0b2d1c;
+      font-weight: 1000;
+      font-size: 17px;
+    }
+
+    .quick-card small {
+      position: relative;
+      z-index: 1;
+      color: var(--muted);
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .list-stack {
+      display: grid;
+      gap: 12px;
+    }
+
+    .list-item {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px;
+      align-items: center;
+      background: linear-gradient(135deg, #fff, #fffdf5);
+      border: 1px solid rgba(255,209,102,.24);
+      border-radius: 18px;
+      padding: 13px;
+    }
+
+    .list-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--gold), var(--primary));
+      color: #062116;
+      display: grid;
+      place-items: center;
+      font-weight: 1000;
+      overflow: hidden;
+    }
+
+    .list-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .list-item strong {
+      display: block;
+      color: #0b2d1c;
+      font-weight: 1000;
+      line-height: 1.2;
+    }
+
+    .list-item small {
+      display: block;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    .list-badge {
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #854d0e;
+      font-size: 12px;
+      font-weight: 1000;
+      white-space: nowrap;
+    }
+
+    .badge-danger {
+      background: #fee2e2;
+      border-color: #fecaca;
+      color: #991b1b;
+    }
+
+    .badge-gold {
+      background: #fef3c7;
+      border-color: #fde68a;
+      color: #92400e;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .empty {
+      border: 1px dashed rgba(245,158,11,.42);
+      border-radius: 20px;
+      padding: 28px;
+      text-align: center;
+      color: var(--muted);
+      font-weight: 800;
+      background: linear-gradient(135deg, rgba(255,255,255,.74), rgba(255,251,235,.62));
+    }
+
+    .empty i {
+      display: block;
+      font-size: 34px;
+      color: var(--gold-2);
+      margin-bottom: 10px;
+    }
+
+    .locked {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .locked-card {
+      width: min(560px, 94vw);
+      background: linear-gradient(145deg, #fff, #fffdf3);
+      border: 1px solid rgba(255,209,102,.30);
+      border-radius: 28px;
+      padding: 28px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .locked-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 24px;
+      margin: 0 auto 16px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: linear-gradient(135deg, var(--danger), #b91c1c);
+      font-size: 28px;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      top: 18px;
+      z-index: 999;
+      max-width: 430px;
+      display: none;
+      background: linear-gradient(145deg, #fff, #fffdf3);
+      border-left: 6px solid var(--gold-2);
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: 0 18px 44px rgba(0,0,0,.18);
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .toast.active {
+      display: block;
+    }
+
+    .toast.error {
+      border-left-color: var(--danger);
+    }
+
+    .loading-screen {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .spinner {
+      width: 56px;
+      height: 56px;
+      border: 5px solid #dff2e6;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin .85s linear infinite;
+      margin: 0 auto 16px;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.48);
+      z-index: 35;
+    }
+
+    @media (max-width: 1320px) {
+      .stats-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .quick-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: fixed;
+        left: -310px;
+        width: 292px;
+        transition: .25s ease;
+      }
+
+      .sidebar.open {
+        left: 0;
+      }
+
+      .sidebar-backdrop.show {
+        display: block;
+      }
+
+      .main {
+        padding: 16px;
+      }
+
+      .mobile-header {
+        display: flex;
+      }
+
+      .hero-content {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero-badge {
+        width: 100%;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .stats-grid,
+      .quick-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero,
+      .panel {
+        border-radius: 22px;
+        padding: 18px;
+      }
+
+      .list-item {
+        grid-template-columns: auto 1fr;
+      }
+
+      .list-badge {
+        grid-column: 1 / -1;
+        justify-self: start;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="mobile_production.css">
+</head>
+
+<body>
+  <div id="root">
+    <div class="loading-screen">
+      <div>
+        <div class="spinner"></div>
+        <h2>Memuat Dashboard...</h2>
+        <p>Sedang menyiapkan data akademi.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+    import {
+      auth,
+      firestoreDb,
+      collection,
+      doc,
+      getDoc,
+      getDocs,
+      setDoc,
+      onSnapshot,
+      signOut,
+      onAuthStateChanged,
+      serverTimestamp
+    } from './firebase_config.js';
+
+    const root = document.getElementById('root');
+    const toast = document.getElementById('toast');
+
+    const monthNames = [
+      'januari', 'februari', 'maret', 'april', 'mei', 'juni',
+      'juli', 'agustus', 'september', 'oktober', 'november', 'desember'
+    ];
+
+    const state = {
+      user: null,
+      profile: null,
+      role: 'guest',
+      players: [],
+      coaches: [],
+      users: [],
+      programs: [],
+      schedules: [],
+      lineups: [],
+      awards: [],
+      todayAttendance: [],
+      monthPayments: {},
+      paymentRequests: {},
+      settings: {},
+      unsubscribeList: [],
+      rendered: false
+    };
+
+    function escapeHTML(value) {
+      return String(value ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+
+    function safe(value, fallback = '-') {
+      const text = String(value ?? '').trim();
+      return text || fallback;
+    }
+
+    function escapeRegExp(value) {
+      return String(value || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function compactText(value, fallback, maxLength = 44) {
+      const text = safe(value, fallback).replace(/\s+/g, ' ');
+      if (text.length <= maxLength) return text;
+      return `${text.slice(0, maxLength - 1).trim()}...`;
+    }
+
+    function getBrandData() {
+      const settings = state.settings || {};
+      const clubName = safe(settings.club_name, 'SSB TRFL MOJANG TANGSEL SC');
+      const shortName = safe(settings.short_name, clubName.split(/\s+/).slice(0, 2).join(' '));
+      const appName = safe(settings.app_name, 'Dashboard Premium');
+      const logo = safe(settings.logo_base64, 'logo.png');
+      const tagline = compactText(settings.academy_description, 'Akademi sepak bola berlisensi');
+
+      const shortPattern = new RegExp(`^${escapeRegExp(shortName)}\\s*`, 'i');
+      const clubRemainder = clubName.replace(shortPattern, '').trim();
+
+      return {
+        appName,
+        clubName,
+        shortName,
+        clubRemainder: clubRemainder || clubName,
+        logo,
+        tagline
+      };
+    }
+
+    function normalizeRole(value) {
+      const role = String(value || '').toLowerCase();
+
+      if (['admin', 'superadmin', 'owner'].includes(role)) return 'admin';
+      if (['coach', 'pelatih'].includes(role)) return 'coach';
+      if (['player', 'siswa', 'pemain', 'atlet'].includes(role)) return 'player';
+
+      return 'player';
+    }
+
+    function normalizeStatus(value) {
+      const status = String(value || 'aktif').toLowerCase();
+
+      if (['aktif', 'active'].includes(status)) return 'aktif';
+      if (['pending'].includes(status)) return 'pending';
+      if (['nonaktif', 'inactive', 'blocked'].includes(status)) return 'nonaktif';
+
+      return 'aktif';
+    }
+
+    function normalizePaymentStatus(value) {
+      const status = String(value || '').toLowerCase().trim();
+
+      if (['lunas', 'paid', 'terbayar', 'approved'].includes(status)) return 'lunas';
+      if (['pending', 'menunggu', 'proses', 'diproses'].includes(status)) return 'pending';
+
+      return 'belum_lunas';
+    }
+
+    function isStaff() {
+      return ['admin', 'coach'].includes(state.role);
+    }
+
+    function todayId() {
+      const d = new Date();
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    function currentMonth() {
+      return monthNames[new Date().getMonth()];
+    }
+
+    function currentYear() {
+      return String(new Date().getFullYear());
+    }
+
+    function money(value) {
+      const number = Number(value) || 0;
+      return new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        maximumFractionDigits: 0
+      }).format(number);
+    }
+
+    function showToast(message, type = 'info') {
+      toast.textContent = message;
+      toast.className = `toast active ${type}`;
+
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => {
+        toast.className = 'toast';
+      }, 4200);
+    }
+
+    function initials(name) {
+      const words = safe(name, 'User').split(/\s+/).filter(Boolean);
+      const first = words[0]?.[0] || 'U';
+      const second = words[1]?.[0] || '';
+      return (first + second).toUpperCase();
+    }
+
+    function getAvatarHTML(profile) {
+      const photo = String(profile?.foto || profile?.photo || profile?.logo || '').trim();
+      const name = safe(profile?.nama || profile?.name || profile?.email, 'User');
+
+      if (photo.startsWith('http') || photo.startsWith('data:image')) {
+        return `<img src="${escapeHTML(photo)}" alt="${escapeHTML(name)}">`;
+      }
+
+      return escapeHTML(initials(name));
+    }
+
+    function unsubscribeAll() {
+      state.unsubscribeList.forEach((unsub) => {
+        if (typeof unsub === 'function') {
+          unsub();
+        }
+      });
+
+      state.unsubscribeList = [];
+    }
+
+    async function safeGetDoc(pathDoc) {
+      try {
+        const snap = await getDoc(pathDoc);
+        return snap.exists() ? { id: snap.id, ...snap.data() } : null;
+      } catch (error) {
+        console.warn('Gagal getDoc:', error);
+        return null;
+      }
+    }
+
+    async function safeGetCollection(collectionName) {
+      try {
+        const snap = await getDocs(collection(firestoreDb, collectionName));
+        const rows = [];
+
+        snap.forEach((item) => {
+          rows.push({ id: item.id, ...item.data() });
+        });
+
+        return rows;
+      } catch (error) {
+        console.warn(`Gagal membaca collection ${collectionName}:`, error);
+        return [];
+      }
+    }
+
+    async function ensureUserProfile(user) {
+      const uid = user.uid;
+      const email = String(user.email || '').toLowerCase();
+
+      const userDoc = await safeGetDoc(doc(firestoreDb, 'users', uid));
+
+      if (userDoc) return userDoc;
+
+      const playerDoc = await safeGetDoc(doc(firestoreDb, 'players', uid));
+
+      if (playerDoc) {
+        const profile = {
+          uid,
+          email: playerDoc.email || email,
+          nama: playerDoc.nama || playerDoc.name || email || 'Pemain',
+          name: playerDoc.name || playerDoc.nama || email || 'Pemain',
+          role: 'player',
+          status: playerDoc.status || 'aktif',
+          updated_at: serverTimestamp()
+        };
+
+        try {
+          await setDoc(doc(firestoreDb, 'users', uid), profile, { merge: true });
+        } catch (error) {
+          console.warn('Gagal membuat users dari players:', error);
+        }
+
+        return { id: uid, ...profile, ...playerDoc, role: 'player' };
+      }
+
+      const coachDoc = await safeGetDoc(doc(firestoreDb, 'coaches', uid));
+
+      if (coachDoc) {
+        const profile = {
+          uid,
+          email: coachDoc.email || email,
+          nama: coachDoc.nama || coachDoc.name || email || 'Coach',
+          name: coachDoc.name || coachDoc.nama || email || 'Coach',
+          role: 'coach',
+          status: coachDoc.status || 'aktif',
+          updated_at: serverTimestamp()
+        };
+
+        try {
+          await setDoc(doc(firestoreDb, 'users', uid), profile, { merge: true });
+        } catch (error) {
+          console.warn('Gagal membuat users dari coaches:', error);
+        }
+
+        return { id: uid, ...profile, ...coachDoc, role: 'coach' };
+      }
+
+      const fallbackName = email ? email.split('@')[0].replace(/[._-]+/g, ' ') : 'Pengguna';
+
+      const fallbackProfile = {
+        uid,
+        email,
+        nama: fallbackName,
+        name: fallbackName,
+        role: localStorage.getItem('role') || 'player',
+        status: 'aktif',
+        created_at: serverTimestamp(),
+        updated_at: serverTimestamp()
+      };
+
+      try {
+        await setDoc(doc(firestoreDb, 'users', uid), fallbackProfile, { merge: true });
+      } catch (error) {
+        console.warn('Gagal membuat profil fallback:', error);
+      }
+
+      return { id: uid, ...fallbackProfile };
+    }
+
+    async function loadDashboardData() {
+      const [
+        players,
+        coaches,
+        users,
+        programs,
+        schedules,
+        lineups,
+        awards,
+        settings
+      ] = await Promise.all([
+        safeGetCollection('players'),
+        safeGetCollection('coaches'),
+        safeGetCollection('users'),
+        safeGetCollection('programs'),
+        safeGetCollection('schedules'),
+        safeGetCollection('event_lineups'),
+        safeGetCollection('athlete_awards'),
+        safeGetDoc(doc(firestoreDb, 'system_settings', 'app'))
+      ]);
+
+      state.players = players;
+      state.coaches = coaches;
+      state.users = users;
+      state.programs = programs;
+      state.schedules = schedules;
+      state.lineups = lineups;
+      state.awards = awards;
+      state.settings = settings || {};
+
+      if (isStaff()) {
+        await loadMonthFinanceOnce();
+        await loadTodayAttendanceOnce();
+      }
+    }
+
+    async function loadTodayAttendanceOnce() {
+      try {
+        const snap = await getDocs(collection(firestoreDb, 'attendance', todayId(), 'records'));
+        const rows = [];
+
+        snap.forEach((item) => {
+          rows.push({ id: item.id, ...item.data() });
+        });
+
+        state.todayAttendance = rows;
+      } catch (error) {
+        state.todayAttendance = [];
+      }
+    }
+
+    async function loadMonthFinanceOnce() {
+      const year = currentYear();
+      const month = currentMonth();
+
+      try {
+        const snap = await getDocs(collection(firestoreDb, 'spp_payments', year, 'months', month, 'records'));
+        const payments = {};
+
+        snap.forEach((item) => {
+          payments[item.id] = { id: item.id, ...item.data() };
+        });
+
+        state.monthPayments = payments;
+      } catch (error) {
+        state.monthPayments = {};
+      }
+
+      try {
+        const snap = await getDocs(collection(firestoreDb, 'payment_requests', year, 'months', month, 'records'));
+        const requests = {};
+
+        snap.forEach((item) => {
+          requests[item.id] = { id: item.id, ...item.data() };
+        });
+
+        state.paymentRequests = requests;
+      } catch (error) {
+        state.paymentRequests = {};
+      }
+    }
+
+    function startRealtimeDashboardListeners() {
+      unsubscribeAll();
+
+      const attach = (name, onRows) => {
+        try {
+          const unsub = onSnapshot(
+            collection(firestoreDb, name),
+            (snapshot) => {
+              const rows = [];
+
+              snapshot.forEach((item) => {
+                rows.push({ id: item.id, ...item.data() });
+              });
+
+              onRows(rows);
+              updateDashboardPieces();
+            },
+            (error) => {
+              console.warn(`Realtime ${name} gagal:`, error);
+            }
+          );
+
+          state.unsubscribeList.push(unsub);
+        } catch (error) {
+          console.warn(`Gagal pasang realtime ${name}:`, error);
+        }
+      };
+
+      attach('players', (rows) => { state.players = rows; });
+      attach('coaches', (rows) => { state.coaches = rows; });
+      attach('users', (rows) => { state.users = rows; });
+      attach('programs', (rows) => { state.programs = rows; });
+      attach('schedules', (rows) => { state.schedules = rows; });
+      attach('event_lineups', (rows) => { state.lineups = rows; });
+      attach('athlete_awards', (rows) => { state.awards = rows; });
+
+      if (isStaff()) {
+        try {
+          const unsubAttendance = onSnapshot(
+            collection(firestoreDb, 'attendance', todayId(), 'records'),
+            (snapshot) => {
+              const rows = [];
+
+              snapshot.forEach((item) => {
+                rows.push({ id: item.id, ...item.data() });
+              });
+
+              state.todayAttendance = rows;
+              updateDashboardPieces();
+            },
+            () => {}
+          );
+
+          state.unsubscribeList.push(unsubAttendance);
+        } catch (error) {}
+
+        const year = currentYear();
+        const month = currentMonth();
+
+        try {
+          const unsubPayments = onSnapshot(
+            collection(firestoreDb, 'spp_payments', year, 'months', month, 'records'),
+            (snapshot) => {
+              const records = {};
+
+              snapshot.forEach((item) => {
+                records[item.id] = { id: item.id, ...item.data() };
+              });
+
+              state.monthPayments = records;
+              updateDashboardPieces();
+            },
+            () => {}
+          );
+
+          state.unsubscribeList.push(unsubPayments);
+        } catch (error) {}
+
+        try {
+          const unsubRequests = onSnapshot(
+            collection(firestoreDb, 'payment_requests', year, 'months', month, 'records'),
+            (snapshot) => {
+              const records = {};
+
+              snapshot.forEach((item) => {
+                records[item.id] = { id: item.id, ...item.data() };
+              });
+
+              state.paymentRequests = records;
+              updateDashboardPieces();
+            },
+            () => {}
+          );
+
+          state.unsubscribeList.push(unsubRequests);
+        } catch (error) {}
+      }
+    }
+
+    function buildMenu() {
+      const groups = [
+        {
+          title: 'Dashboard',
+          items: [
+            { label: 'Beranda', icon: 'fa-house', href: 'dashboard.html', roles: ['admin', 'coach', 'player'] },
+            { label: 'Profil Pemain', icon: 'fa-id-card', href: 'profil_pemain.html', roles: ['admin', 'coach', 'player'] },
+            { label: 'Profil Pelatih', icon: 'fa-user-tie', href: 'profil_coach.html', roles: ['admin', 'coach', 'player'] }
+          ]
+        },
+        {
+          title: 'Akademi',
+          items: [
+            { label: 'Board Taktik', icon: 'fa-chalkboard-user', href: 'board_tactik.html', roles: ['admin', 'coach', 'player'] },
+            { label: 'Lineup & Apresiasi', icon: 'fa-users-line', href: 'lineup_event.html', roles: ['admin', 'coach', 'player'] },
+            { label: 'Absensi', icon: 'fa-clipboard-check', href: 'absensi.html', roles: ['admin', 'coach'] },
+            { label: 'Scanner QR', icon: 'fa-qrcode', href: 'scanner.html', roles: ['admin', 'coach'] },
+            { label: 'Kartu QR Atlet', icon: 'fa-address-card', href: 'generate_qr_nama.html', roles: ['admin', 'coach'] },
+            { label: 'Raport Siswa', icon: 'fa-chart-column', href: 'raport_siswa.html', roles: ['admin', 'coach', 'player'] },
+            { label: 'Jadwal Latihan', icon: 'fa-calendar-days', href: 'jadwal_ssb.html', roles: ['admin', 'coach', 'player'] },
+            { label: 'Kegiatan', icon: 'fa-images', href: 'kegiatan.html', roles: ['admin', 'coach', 'player'] },
+            { label: 'Galeri Foto', icon: 'fa-photo-film', href: 'galeri_foto.html', roles: ['admin', 'coach', 'player'] }
+          ]
+        },
+        {
+          title: 'Keuangan',
+          items: [
+            { label: 'Manajemen SPP', icon: 'fa-coins', href: 'spp.html', roles: ['admin', 'coach'] },
+            { label: 'Pembayaran Siswa', icon: 'fa-wallet', href: 'pembayaran_siswa.html', roles: ['admin', 'coach', 'player'] }
+          ]
+        },
+        {
+          title: 'Admin',
+          items: [
+            { label: 'Kelola Data', icon: 'fa-user-shield', href: 'admin.html', roles: ['admin'] },
+            { label: 'Buat User Manual', icon: 'fa-user-plus', href: 'buat_user.html', roles: ['admin'] },
+            { label: 'Pengaturan Sistem', icon: 'fa-gear', href: 'pengaturan_sistem.html', roles: ['admin'] },
+            { label: 'Migrasi Data', icon: 'fa-database', href: 'migrate_realtime_to_firestore.html', roles: ['admin'] }
+          ]
+        }
+      ];
+
+      return groups.map((group) => {
+        const items = group.items
+          .filter((item) => item.roles.includes(state.role))
+          .map((item) => {
+            const active = location.pathname.endsWith(item.href) ? 'active' : '';
+
+            return `
+              <a class="nav-link ${active}" href="${escapeHTML(item.href)}">
+                <i class="fa-solid ${escapeHTML(item.icon)}"></i>
+                <span>${escapeHTML(item.label)}</span>
+              </a>
+            `;
+          })
+          .join('');
+
+        if (!items) return '';
+
+        return `
+          <div class="nav-title">${escapeHTML(group.title)}</div>
+          <nav class="nav">${items}</nav>
+        `;
+      }).join('');
+    }
+
+    function getRoleLabel() {
+      if (state.role === 'admin') return 'Administrator';
+      if (state.role === 'coach') return 'Coach / Pelatih';
+      if (state.role === 'player') return 'Player / Siswa';
+      return 'Guest';
+    }
+
+    function getHeroText() {
+      if (state.role === 'admin') {
+        return 'Kelola pemain, pelatih, absensi, pembayaran, raport, jadwal, lineup event, apresiasi atlet, dan board taktik dari satu dashboard premium.';
+      }
+
+      if (state.role === 'coach') {
+        return 'Pantau pemain, jadwal latihan, absensi, program latihan, lineup event, apresiasi atlet, dan gunakan board taktik realtime.';
+      }
+
+      return 'Lihat profil, jadwal latihan, raport, pembayaran SPP, lineup event, apresiasi atlet, dan board taktik dari akun atlet.';
+    }
+
+    function getIncomeMonth() {
+      return Object.values(state.monthPayments).reduce((total, item) => {
+        if (normalizePaymentStatus(item.status) === 'lunas') {
+          return total + Number(item.nominal || item.amount || 0);
+        }
+
+        return total;
+      }, 0);
+    }
+
+    function getPendingAccCount() {
+      return Object.values(state.paymentRequests).filter((item) => {
+        return normalizePaymentStatus(item.status) === 'pending' || String(item.status || '').toLowerCase() === 'pending';
+      }).length;
+    }
+
+    function buildStats() {
+      const activePlayers = state.players.filter((item) => normalizeStatus(item.status) === 'aktif').length;
+      const activeCoaches = state.coaches.filter((item) => normalizeStatus(item.status) === 'aktif').length;
+      const totalSchedules = state.schedules.length;
+      const totalPrograms = state.programs.length;
+      const totalLineups = state.lineups.length;
+      const totalAwards = state.awards.length;
+      const attendanceToday = state.todayAttendance.length;
+      const pendingAcc = getPendingAccCount();
+      const income = getIncomeMonth();
+
+      const stats = [
+        { label: 'Pemain Aktif', value: activePlayers, icon: 'fa-users', show: true },
+        { label: 'Pelatih', value: activeCoaches, icon: 'fa-user-tie', show: true },
+        { label: 'Jadwal', value: totalSchedules, icon: 'fa-calendar-days', show: true },
+        { label: 'Program', value: totalPrograms, icon: 'fa-dumbbell', show: true },
+        { label: 'Lineup Event', value: totalLineups, icon: 'fa-users-line', show: true },
+        { label: 'Apresiasi', value: totalAwards, icon: 'fa-trophy', show: true },
+        { label: 'Absensi Hari Ini', value: attendanceToday, icon: 'fa-clipboard-check', show: isStaff() },
+        { label: 'Menunggu ACC', value: pendingAcc, icon: 'fa-bell', show: isStaff() },
+        { label: 'SPP Bulan Ini', value: money(income), icon: 'fa-coins', show: isStaff() }
+      ].filter((item) => item.show);
+
+      return stats.map((item) => `
+        <article class="stat-card">
+          <div class="stat-icon">
+            <i class="fa-solid ${escapeHTML(item.icon)}"></i>
+          </div>
+          <small>${escapeHTML(item.label)}</small>
+          <strong>${escapeHTML(item.value)}</strong>
+        </article>
+      `).join('');
+    }
+
+    function quickMenus() {
+      const items = [
+        { title: 'Board Taktik Live', desc: 'Papan taktik realtime untuk 11v11 dan 7v7.', icon: 'fa-chalkboard-user', href: 'board_tactik.html', roles: ['admin', 'coach', 'player'] },
+        { title: 'Lineup & Apresiasi', desc: 'Lineup event, pemain inti, cadangan, dan pemain terbaik.', icon: 'fa-users-line', href: 'lineup_event.html', roles: ['admin', 'coach', 'player'] },
+        { title: 'Profil Pemain', desc: 'Data atlet, identitas, posisi, dan status.', icon: 'fa-id-card', href: 'profil_pemain.html', roles: ['admin', 'coach', 'player'] },
+        { title: 'Jadwal Latihan', desc: 'Program latihan dan agenda akademi.', icon: 'fa-calendar-days', href: 'jadwal_ssb.html', roles: ['admin', 'coach', 'player'] },
+        { title: 'Kegiatan', desc: 'Dokumentasi latihan, sparing, dan kompetisi per tanggal.', icon: 'fa-images', href: 'kegiatan.html', roles: ['admin', 'coach', 'player'] },
+        { title: 'Galeri Foto', desc: 'Lihat dan download semua foto kegiatan seperti galeri HP.', icon: 'fa-photo-film', href: 'galeri_foto.html', roles: ['admin', 'coach', 'player'] },
+        { title: 'Absensi QR', desc: 'Input dan pantau absensi pemain.', icon: 'fa-clipboard-check', href: 'absensi.html', roles: ['admin', 'coach'] },
+        { title: 'Manajemen SPP', desc: 'ACC pembayaran, QRIS, dan rekap pendapatan.', icon: 'fa-coins', href: 'spp.html', roles: ['admin', 'coach'] },
+        { title: 'Pembayaran Siswa', desc: 'Status SPP dan upload bukti pembayaran.', icon: 'fa-wallet', href: 'pembayaran_siswa.html', roles: ['admin', 'coach', 'player'] },
+        { title: 'Raport Siswa', desc: 'Penilaian perkembangan atlet.', icon: 'fa-chart-column', href: 'raport_siswa.html', roles: ['admin', 'coach', 'player'] },
+        { title: 'Kartu QR Atlet', desc: 'Cetak kartu QR/Barcode atlet.', icon: 'fa-address-card', href: 'generate_qr_nama.html', roles: ['admin', 'coach'] },
+        { title: 'Buat User Manual', desc: 'Admin membuat akun admin, coach, atau siswa secara aman.', icon: 'fa-user-plus', href: 'buat_user.html', roles: ['admin'] },
+        { title: 'Pengaturan Sistem', desc: 'Logo, QRIS, rekening, dan nominal SPP.', icon: 'fa-gear', href: 'pengaturan_sistem.html', roles: ['admin'] }
+      ];
+
+      return items
+        .filter((item) => item.roles.includes(state.role))
+        .map((item) => `
+          <a href="${escapeHTML(item.href)}" class="quick-card">
+            <div class="quick-icon">
+              <i class="fa-solid ${escapeHTML(item.icon)}"></i>
+            </div>
+            <strong>${escapeHTML(item.title)}</strong>
+            <small>${escapeHTML(item.desc)}</small>
+          </a>
+        `)
+        .join('');
+    }
+
+    function buildPlayers() {
+      const rows = [...state.players]
+        .sort((a, b) => safe(a.nama || a.name, '').localeCompare(safe(b.nama || b.name, '')))
+        .slice(0, 7);
+
+      if (!rows.length) {
+        return `
+          <div class="empty">
+            <i class="fa-solid fa-users-slash"></i>
+            Belum ada data pemain.
+          </div>
+        `;
+      }
+
+      return rows.map((row) => {
+        const name = safe(row.nama || row.name, row.email || 'Pemain');
+        const meta = `${safe(row.kelas || row.kelompok, 'Kelas -')} - ${safe(row.posisi || row.position, 'Posisi -')}`;
+        const status = normalizeStatus(row.status || 'aktif');
+        const badgeClass = status === 'aktif' ? '' : status === 'pending' ? 'badge-gold' : 'badge-danger';
+
+        return `
+          <div class="list-item">
+            <div class="list-icon">${getAvatarHTML(row)}</div>
+            <div>
+              <strong>${escapeHTML(name)}</strong>
+              <small>${escapeHTML(meta)}</small>
+            </div>
+            <span class="list-badge ${badgeClass}">${escapeHTML(status)}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function buildCoaches() {
+      const rows = [...state.coaches]
+        .sort((a, b) => safe(a.nama || a.name, '').localeCompare(safe(b.nama || b.name, '')))
+        .slice(0, 5);
+
+      if (!rows.length) {
+        return `
+          <div class="empty">
+            <i class="fa-solid fa-user-tie"></i>
+            Belum ada data pelatih.
+          </div>
+        `;
+      }
+
+      return rows.map((row) => {
+        const name = safe(row.nama || row.name, row.email || 'Coach');
+        const meta = `${safe(row.jabatan || row.posisi || row.position, 'Pelatih')} - ${safe(row.email, '-')}`;
+
+        return `
+          <div class="list-item">
+            <div class="list-icon">${getAvatarHTML(row)}</div>
+            <div>
+              <strong>${escapeHTML(name)}</strong>
+              <small>${escapeHTML(meta)}</small>
+            </div>
+            <span class="list-badge">${escapeHTML(safe(row.status, 'aktif'))}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function buildPrograms() {
+      const rows = [...state.programs].slice(0, 6);
+
+      if (!rows.length) {
+        return `
+          <div class="empty">
+            <i class="fa-solid fa-dumbbell"></i>
+            Belum ada program latihan.
+          </div>
+        `;
+      }
+
+      return rows.map((row) => {
+        const title = safe(row.nama || row.name || row.title, 'Program Latihan');
+        const desc = safe(row.deskripsi || row.description, 'Program akademi.');
+        const level = safe(row.level || row.kelas, 'Akademi');
+
+        return `
+          <div class="list-item">
+            <div class="list-icon">
+              <i class="fa-solid fa-dumbbell"></i>
+            </div>
+            <div>
+              <strong>${escapeHTML(title)}</strong>
+              <small>${escapeHTML(desc)}</small>
+            </div>
+            <span class="list-badge">${escapeHTML(level)}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function buildSchedules() {
+      const rows = [...state.schedules]
+        .sort((a, b) => String(a.tanggal || a.date || '').localeCompare(String(b.tanggal || b.date || '')))
+        .slice(0, 7);
+
+      if (!rows.length) {
+        return `
+          <div class="empty">
+            <i class="fa-solid fa-calendar-days"></i>
+            Belum ada jadwal latihan.
+          </div>
+        `;
+      }
+
+      return rows.map((row) => {
+        const title = safe(row.nama || row.name || row.title, 'Jadwal Latihan');
+        const date = safe(row.tanggal || row.date, '-');
+        const time = safe(row.jam || row.time, '-');
+        const location = safe(row.lokasi || row.location, '-');
+
+        return `
+          <div class="list-item">
+            <div class="list-icon">
+              <i class="fa-solid fa-calendar"></i>
+            </div>
+            <div>
+              <strong>${escapeHTML(title)}</strong>
+              <small>${escapeHTML(date)} - ${escapeHTML(time)} - ${escapeHTML(location)}</small>
+            </div>
+            <span class="list-badge">${escapeHTML(safe(row.status, 'aktif'))}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function buildLineups() {
+      const uid = state.user?.uid || '';
+
+      const rows = [...state.lineups]
+        .sort((a, b) => String(b.tanggal || '').localeCompare(String(a.tanggal || '')))
+        .slice(0, 6);
+
+      if (!rows.length) {
+        return `
+          <div class="empty">
+            <i class="fa-solid fa-users-line"></i>
+            Belum ada lineup event.
+          </div>
+        `;
+      }
+
+      return rows.map((row) => {
+        const title = safe(row.title, 'Lineup Event');
+        const date = safe(row.tanggal, '-');
+        const team = safe(row.team, 'Tim');
+        const starterUids = Array.isArray(row.starter_uids) ? row.starter_uids : [];
+        const reserveUids = Array.isArray(row.reserve_uids) ? row.reserve_uids : [];
+
+        let status = 'Lihat';
+        let badgeClass = '';
+
+        if (starterUids.includes(uid)) {
+          status = 'Inti';
+        } else if (reserveUids.includes(uid)) {
+          status = 'Cadangan';
+          badgeClass = 'badge-gold';
+        }
+
+        return `
+          <div class="list-item">
+            <div class="list-icon">
+              <i class="fa-solid fa-users-line"></i>
+            </div>
+            <div>
+              <strong>${escapeHTML(title)}</strong>
+              <small>${escapeHTML(date)} - ${escapeHTML(team)} - ${escapeHTML(safe(row.formation, '-'))}</small>
+            </div>
+            <a class="list-badge ${badgeClass}" href="lineup_event.html">${escapeHTML(status)}</a>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function buildAwards() {
+      const rows = [...state.awards]
+        .sort((a, b) => String(b.tanggal || '').localeCompare(String(a.tanggal || '')))
+        .slice(0, 6);
+
+      if (!rows.length) {
+        return `
+          <div class="empty">
+            <i class="fa-solid fa-trophy"></i>
+            Belum ada apresiasi atlet.
+          </div>
+        `;
+      }
+
+      return rows.map((row) => {
+        const name = safe(row.nama || row.name, 'Atlet');
+        const title = safe(row.title || row.type_label, 'Apresiasi Atlet');
+        const date = safe(row.tanggal, '-');
+
+        return `
+          <div class="list-item">
+            <div class="list-icon">
+              <i class="fa-solid fa-trophy"></i>
+            </div>
+            <div>
+              <strong>${escapeHTML(name)}</strong>
+              <small>${escapeHTML(title)} - ${escapeHTML(date)}</small>
+            </div>
+            <a class="list-badge badge-gold" href="lineup_event.html">Lihat</a>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function buildAttendance() {
+      if (!isStaff()) {
+        return `
+          <div class="empty">
+            <i class="fa-solid fa-lock"></i>
+            Absensi hanya ditampilkan untuk admin dan coach.
+          </div>
+        `;
+      }
+
+      const rows = [...state.todayAttendance].slice(0, 8);
+
+      if (!rows.length) {
+        return `
+          <div class="empty">
+            <i class="fa-solid fa-clipboard"></i>
+            Belum ada absensi hari ini.
+          </div>
+        `;
+      }
+
+      return rows.map((row) => {
+        const name = safe(row.nama || row.name, row.uid || 'Pemain');
+        const status = safe(row.status, 'hadir');
+        const kelas = safe(row.kelas || row.kelompok, '-');
+
+        return `
+          <div class="list-item">
+            <div class="list-icon">${escapeHTML(initials(name))}</div>
+            <div>
+              <strong>${escapeHTML(name)}</strong>
+              <small>${escapeHTML(kelas)} - ${escapeHTML(row.uid || '-')}</small>
+            </div>
+            <span class="list-badge">${escapeHTML(status)}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function buildPaymentRequests() {
+      if (!isStaff()) {
+        return `
+          <div class="empty">
+            <i class="fa-solid fa-lock"></i>
+            Pemberitahuan pembayaran hanya untuk admin dan coach.
+          </div>
+        `;
+      }
+
+      const rows = Object.values(state.paymentRequests)
+        .filter((item) => normalizePaymentStatus(item.status) === 'pending' || String(item.status || '').toLowerCase() === 'pending')
+        .slice(0, 8);
+
+      if (!rows.length) {
+        return `
+          <div class="empty">
+            <i class="fa-solid fa-bell-slash"></i>
+            Belum ada bukti pembayaran menunggu ACC.
+          </div>
+        `;
+      }
+
+      return rows.map((row) => {
+        const name = safe(row.nama || row.name, row.uid || 'Siswa');
+        const month = safe(row.bulan, currentMonth());
+        const nominal = money(row.nominal || row.amount || 0);
+
+        return `
+          <div class="list-item">
+            <div class="list-icon">
+              <i class="fa-solid fa-receipt"></i>
+            </div>
+            <div>
+              <strong>${escapeHTML(name)}</strong>
+              <small>${escapeHTML(month)} - ${escapeHTML(nominal)} - ${escapeHTML(row.metode || row.method || '-')}</small>
+            </div>
+            <a class="list-badge badge-gold" href="spp.html">ACC</a>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function getMyPaymentSummary() {
+      const uid = state.user?.uid || '';
+      const payment = state.monthPayments[uid] || null;
+      const status = normalizePaymentStatus(payment?.status);
+
+      const nominal = Number(
+        payment?.nominal ||
+        payment?.amount ||
+        state.profile?.spp_nominal ||
+        state.profile?.nominal_spp ||
+        state.settings?.spp_nominal ||
+        0
+      );
+
+      return `
+        <div class="list-item">
+          <div class="list-icon">
+            <i class="fa-solid fa-wallet"></i>
+          </div>
+          <div>
+            <strong>SPP ${escapeHTML(currentMonth())} ${escapeHTML(currentYear())}</strong>
+            <small>${escapeHTML(money(nominal))} - Status: ${escapeHTML(status.replace('_', ' '))}</small>
+          </div>
+          <a class="list-badge" href="pembayaran_siswa.html">Lihat</a>
+        </div>
+      `;
+    }
+
+    function renderLayout() {
+      const profileName = safe(state.profile?.nama || state.profile?.name || state.user?.email, 'User');
+      const brand = getBrandData();
+
+      const today = new Date().toLocaleDateString('id-ID', {
+        weekday: 'long',
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric'
+      });
+
+      document.title = `${brand.appName} - ${brand.clubName}`;
+
+      root.innerHTML = `
+        <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+        <div class="layout">
+          <aside class="sidebar" id="sidebar">
+            <div class="brand">
+              <div class="brand-logo">
+                <img src="${escapeHTML(brand.logo)}" alt="${escapeHTML(brand.clubName)}" onerror="this.style.display='none'; this.parentElement.innerHTML='<i class=&quot;fa-solid fa-shield-halved&quot;></i>';">
+              </div>
+              <div class="brand-text">
+                <span class="brand-kicker">${escapeHTML(brand.appName)}</span>
+                <h1>
+                  <span class="brand-name-line">${escapeHTML(brand.shortName)}</span>
+                  <span class="brand-name-line gold">${escapeHTML(brand.clubRemainder)}</span>
+                </h1>
+                <p>${escapeHTML(brand.tagline)}</p>
+              </div>
+            </div>
+
+            <div class="profile-mini">
+              <div class="profile-avatar">${getAvatarHTML(state.profile)}</div>
+              <div>
+                <strong>${escapeHTML(profileName)}</strong>
+                <small>${escapeHTML(getRoleLabel())}</small>
+              </div>
+            </div>
+
+            ${buildMenu()}
+
+            <button class="logout-btn" id="logoutBtn" type="button">
+              <i class="fa-solid fa-right-from-bracket"></i> Logout
+            </button>
+          </aside>
+
+          <main class="main">
+            <div class="mobile-header">
+              <button class="mobile-menu-btn" id="openSidebarBtn" type="button">
+                <i class="fa-solid fa-bars"></i>
+              </button>
+              <a href="dashboard.html" class="btn btn-green">
+                <i class="fa-solid fa-house"></i> Dashboard
+              </a>
+            </div>
+
+            <section class="hero">
+              <div class="hero-content">
+                <div>
+                  <h2>Selamat Datang, ${escapeHTML(profileName)}</h2>
+                  <p>${escapeHTML(getHeroText())}</p>
+                </div>
+                <div class="hero-badge">
+                  <small>Hari Ini</small>
+                  <strong>${escapeHTML(today)}</strong>
+                </div>
+              </div>
+
+              <div class="hero-actions">
+                <a href="board_tactik.html" class="btn btn-gold">
+                  <i class="fa-solid fa-chalkboard-user"></i> Board Taktik Live
+                </a>
+                <a href="lineup_event.html" class="btn btn-white">
+                  <i class="fa-solid fa-users-line"></i> Lineup & Apresiasi
+                </a>
+                ${isStaff() ? `
+                  <a href="spp.html" class="btn btn-dark">
+                    <i class="fa-solid fa-coins"></i> Kelola SPP
+                  </a>
+                ` : `
+                  <a href="pembayaran_siswa.html" class="btn btn-dark">
+                    <i class="fa-solid fa-wallet"></i> Pembayaran Saya
+                  </a>
+                `}
+              </div>
+            </section>
+
+            <section class="stats-grid" id="statsGrid">
+              ${buildStats()}
+            </section>
+
+            <section class="content-grid">
+              <div>
+                <section class="panel">
+                  <h2 class="panel-title">
+                    <span><i class="fa-solid fa-table-cells-large"></i> Menu Cepat</span>
+                  </h2>
+                  <div class="quick-grid">
+                    ${quickMenus()}
+                  </div>
+                </section>
+
+                <section class="panel">
+                  <h2 class="panel-title">
+                    <span><i class="fa-solid fa-calendar-days"></i> Jadwal Terdekat</span>
+                    <a class="list-badge" href="jadwal_ssb.html">Lihat Semua</a>
+                  </h2>
+                  <div class="list-stack" id="scheduleList">
+                    ${buildSchedules()}
+                  </div>
+                </section>
+
+                <section class="two-col">
+                  <section class="panel">
+                    <h2 class="panel-title">
+                      <span><i class="fa-solid fa-users-line"></i> Lineup Event</span>
+                      <a class="list-badge" href="lineup_event.html">Lihat</a>
+                    </h2>
+                    <div class="list-stack" id="lineupList">
+                      ${buildLineups()}
+                    </div>
+                  </section>
+
+                  <section class="panel">
+                    <h2 class="panel-title">
+                      <span><i class="fa-solid fa-trophy"></i> Apresiasi Atlet</span>
+                      <a class="list-badge badge-gold" href="lineup_event.html">Hall</a>
+                    </h2>
+                    <div class="list-stack" id="awardList">
+                      ${buildAwards()}
+                    </div>
+                  </section>
+                </section>
+
+                <section class="two-col">
+                  <section class="panel">
+                    <h2 class="panel-title">
+                      <span><i class="fa-solid fa-dumbbell"></i> Program Latihan</span>
+                    </h2>
+                    <div class="list-stack" id="programList">
+                      ${buildPrograms()}
+                    </div>
+                  </section>
+
+                  <section class="panel">
+                    <h2 class="panel-title">
+                      <span><i class="fa-solid fa-user-tie"></i> Tim Pelatih</span>
+                    </h2>
+                    <div class="list-stack" id="coachList">
+                      ${buildCoaches()}
+                    </div>
+                  </section>
+                </section>
+              </div>
+
+              <aside>
+                ${isStaff() ? `
+                  <section class="panel">
+                    <h2 class="panel-title">
+                      <span><i class="fa-solid fa-bell"></i> Notifikasi Pembayaran</span>
+                      <a class="list-badge badge-gold" href="spp.html">ACC</a>
+                    </h2>
+                    <div class="list-stack" id="requestList">
+                      ${buildPaymentRequests()}
+                    </div>
+                  </section>
+
+                  <section class="panel">
+                    <h2 class="panel-title">
+                      <span><i class="fa-solid fa-clipboard-check"></i> Absensi Hari Ini</span>
+                      <a class="list-badge" href="absensi.html">Kelola</a>
+                    </h2>
+                    <div class="list-stack" id="attendanceList">
+                      ${buildAttendance()}
+                    </div>
+                  </section>
+                ` : `
+                  <section class="panel">
+                    <h2 class="panel-title">
+                      <span><i class="fa-solid fa-wallet"></i> Pembayaran Saya</span>
+                    </h2>
+                    <div class="list-stack">
+                      ${getMyPaymentSummary()}
+                    </div>
+                  </section>
+                `}
+
+                <section class="panel">
+                  <h2 class="panel-title">
+                    <span><i class="fa-solid fa-users"></i> Data Pemain</span>
+                    <a class="list-badge" href="profil_pemain.html">Lihat</a>
+                  </h2>
+                  <div class="list-stack" id="playerList">
+                    ${buildPlayers()}
+                  </div>
+                </section>
+              </aside>
+            </section>
+          </main>
+        </div>
+      `;
+
+      state.rendered = true;
+      bindLayoutEvents();
+    }
+
+    function bindLayoutEvents() {
+      const logoutBtn = document.getElementById('logoutBtn');
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      const openSidebarBtn = document.getElementById('openSidebarBtn');
+
+      logoutBtn?.addEventListener('click', logout);
+
+      openSidebarBtn?.addEventListener('click', () => {
+        sidebar?.classList.add('open');
+        backdrop?.classList.add('show');
+      });
+
+      backdrop?.addEventListener('click', () => {
+        sidebar?.classList.remove('open');
+        backdrop?.classList.remove('show');
+      });
+    }
+
+    function updateDashboardPieces() {
+      if (!state.rendered) return;
+
+      const statsGrid = document.getElementById('statsGrid');
+      const scheduleList = document.getElementById('scheduleList');
+      const programList = document.getElementById('programList');
+      const coachList = document.getElementById('coachList');
+      const attendanceList = document.getElementById('attendanceList');
+      const requestList = document.getElementById('requestList');
+      const playerList = document.getElementById('playerList');
+      const lineupList = document.getElementById('lineupList');
+      const awardList = document.getElementById('awardList');
+
+      if (statsGrid) statsGrid.innerHTML = buildStats();
+      if (scheduleList) scheduleList.innerHTML = buildSchedules();
+      if (programList) programList.innerHTML = buildPrograms();
+      if (coachList) coachList.innerHTML = buildCoaches();
+      if (attendanceList) attendanceList.innerHTML = buildAttendance();
+      if (requestList) requestList.innerHTML = buildPaymentRequests();
+      if (playerList) playerList.innerHTML = buildPlayers();
+      if (lineupList) lineupList.innerHTML = buildLineups();
+      if (awardList) awardList.innerHTML = buildAwards();
+    }
+
+    async function logout() {
+      try {
+        await signOut(auth);
+      } catch (error) {
+        console.error(error);
+      } finally {
+        localStorage.removeItem('uid');
+        localStorage.removeItem('role');
+        localStorage.removeItem('userRole');
+        localStorage.removeItem('userData');
+        localStorage.removeItem('userEmail');
+        window.location.href = 'index.html';
+      }
+    }
+
+    function showLocked(title, message) {
+      root.innerHTML = `
+        <div class="locked">
+          <div class="locked-card">
+            <div class="locked-icon">
+              <i class="fa-solid fa-lock"></i>
+            </div>
+            <h2>${escapeHTML(title)}</h2>
+            <p>${escapeHTML(message)}</p>
+            <a href="index.html" class="btn btn-green">
+              <i class="fa-solid fa-right-to-bracket"></i> Login
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    async function startApp(user) {
+      state.user = user || null;
+
+      if (!state.user) {
+        showLocked('Belum Login', 'Silakan login terlebih dahulu untuk membuka dashboard.');
+        return;
+      }
+
+      try {
+        const profile = await ensureUserProfile(state.user);
+        const status = normalizeStatus(profile.status);
+
+        if (status === 'nonaktif') {
+          showLocked('Akun Nonaktif', 'Akun ini berstatus nonaktif. Hubungi admin.');
+          return;
+        }
+
+        state.profile = profile;
+        state.role = normalizeRole(profile.role || localStorage.getItem('role') || 'player');
+
+        localStorage.setItem('uid', state.user.uid);
+        localStorage.setItem('userEmail', state.user.email || '');
+        localStorage.setItem('role', state.role);
+        localStorage.setItem('userRole', state.role);
+        localStorage.setItem('userData', JSON.stringify({
+          uid: state.user.uid,
+          email: state.user.email || '',
+          role: state.role,
+          ...profile
+        }));
+
+        await loadDashboardData();
+        renderLayout();
+        startRealtimeDashboardListeners();
+      } catch (error) {
+        console.error(error);
+        showLocked(
+          'Gagal Membuka Dashboard',
+          'Pastikan konfigurasi sistem benar dan akun punya akses membaca data.'
+        );
+      }
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      startApp(user || null);
+    });
+
+    window.addEventListener('beforeunload', unsubscribeAll);
+  </script>
+</body>
+</html>
+
+

@@ -1,0 +1,2011 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <title>Board Taktik Live - SSB TRFL</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #00a65a;
+      --primary-dark: #005c35;
+      --gold: #ffd166;
+      --danger: #ef4444;
+      --blue: #2563eb;
+      --purple: #7c3aed;
+      --dark: #07130d;
+      --muted: #64748b;
+      --line: #dbeade;
+      --card: rgba(255,255,255,.94);
+      --shadow: 0 22px 60px rgba(0, 73, 35, .14);
+      --home: #00a65a;
+      --away: #2563eb;
+      --ball: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--dark);
+      background:
+        radial-gradient(circle at 8% 12%, rgba(0,166,90,.15), transparent 30%),
+        radial-gradient(circle at 90% 16%, rgba(255,209,102,.24), transparent 28%),
+        linear-gradient(135deg, #f8fff9, #edf8f0);
+      overflow-x: hidden;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+    }
+
+    .topbar {
+      padding: 22px 30px;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 12px 34px rgba(0, 92, 53, .25);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.28);
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-size: 26px;
+      flex: 0 0 auto;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 1000;
+      letter-spacing: -.8px;
+      line-height: 1.1;
+    }
+
+    .brand p {
+      margin: 5px 0 0;
+      opacity: .86;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      border: 0;
+      cursor: pointer;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      text-decoration: none;
+      transition: .2s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-white {
+      background: #fff;
+      color: var(--primary-dark);
+    }
+
+    .btn-green {
+      background: linear-gradient(135deg, var(--primary), #0bbd6a);
+      color: #fff;
+      box-shadow: 0 12px 24px rgba(0,166,90,.18);
+    }
+
+    .btn-dark {
+      background: #10251a;
+      color: #fff;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #f59e0b);
+      color: #322000;
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-purple {
+      background: var(--purple);
+      color: #fff;
+    }
+
+    .btn:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .page {
+      width: min(1620px, 96vw);
+      margin: 26px auto 70px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 32px;
+      padding: 28px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(255,209,102,.30), transparent 26%),
+        linear-gradient(135deg, #063b22, #00a65a);
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .hero::after {
+      content: "TACTIC";
+      position: absolute;
+      right: 18px;
+      bottom: -24px;
+      font-size: clamp(74px, 12vw, 150px);
+      font-weight: 1000;
+      color: rgba(255,255,255,.07);
+      letter-spacing: -7px;
+      pointer-events: none;
+    }
+
+    .hero h2 {
+      position: relative;
+      z-index: 2;
+      margin: 0;
+      font-size: clamp(30px, 4vw, 54px);
+      font-weight: 1000;
+      letter-spacing: -1.8px;
+      line-height: 1;
+    }
+
+    .hero p {
+      position: relative;
+      z-index: 2;
+      margin: 12px 0 0;
+      max-width: 920px;
+      color: rgba(255,255,255,.86);
+      line-height: 1.6;
+      font-weight: 700;
+    }
+
+    .status-pill {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.16);
+      border: 1px solid rgba(255,255,255,.22);
+      font-size: 13px;
+      font-weight: 1000;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr 360px;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid rgba(0,92,53,.12);
+      border-radius: 26px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      margin-bottom: 22px;
+    }
+
+    .panel-title {
+      margin: 0 0 16px;
+      font-size: 21px;
+      font-weight: 1000;
+      color: #0b2d1c;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .panel-title i {
+      color: var(--primary);
+    }
+
+    .form-group {
+      display: grid;
+      gap: 7px;
+      margin-bottom: 13px;
+    }
+
+    label {
+      font-weight: 900;
+      color: #315442;
+      font-size: 12px;
+      letter-spacing: .45px;
+      text-transform: uppercase;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 13px;
+      background: #fff;
+      color: var(--dark);
+      outline: none;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(0,166,90,.1);
+    }
+
+    .mode-card {
+      display: grid;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .mode-card strong {
+      color: #0b2d1c;
+      font-weight: 1000;
+    }
+
+    .mode-card small {
+      color: var(--muted);
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .control-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .field-shell {
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.95), rgba(240,255,245,.95));
+      border: 1px solid rgba(0,92,53,.12);
+      border-radius: 34px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 112px;
+    }
+
+    .scorebar {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding: 12px;
+      border-radius: 22px;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+
+    .team-name-box {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 1000;
+      color: #0b2d1c;
+    }
+
+    .team-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      box-shadow: 0 6px 18px rgba(0,0,0,.18);
+      flex: 0 0 auto;
+    }
+
+    .team-dot.home {
+      background: linear-gradient(135deg, var(--home), var(--gold));
+    }
+
+    .team-dot.away {
+      background: linear-gradient(135deg, var(--away), #38bdf8);
+    }
+
+    .live-center {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #f1fff5;
+      border: 1px solid #d4eadb;
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 1000;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .pitch-wrap {
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .pitch {
+      position: relative;
+      width: min(100%, 760px);
+      aspect-ratio: 68 / 105;
+      border-radius: 30px;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255,255,255,.035) 0,
+          rgba(255,255,255,.035) 32px,
+          transparent 32px,
+          transparent 64px
+        ),
+        linear-gradient(90deg, rgba(255,255,255,.08), transparent 16%, transparent 84%, rgba(255,255,255,.08)),
+        linear-gradient(180deg, #006b38, #00984f 50%, #006b38);
+      border: 8px solid #08351e;
+      box-shadow:
+        inset 0 0 0 3px rgba(255,255,255,.12),
+        inset 0 0 70px rgba(0,0,0,.18),
+        0 28px 70px rgba(0,73,35,.22);
+    }
+
+    .pitch::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border: 3px solid rgba(255,255,255,.78);
+      border-radius: 18px;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .field-line {
+      position: absolute;
+      z-index: 2;
+      pointer-events: none;
+      border-color: rgba(255,255,255,.78);
+    }
+
+    .half-line {
+      left: 14px;
+      right: 14px;
+      top: 50%;
+      height: 3px;
+      background: rgba(255,255,255,.78);
+      transform: translateY(-50%);
+    }
+
+    .center-circle {
+      width: 28%;
+      aspect-ratio: 1;
+      border: 3px solid rgba(255,255,255,.78);
+      border-radius: 50%;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .center-dot,
+    .penalty-dot {
+      width: 8px;
+      height: 8px;
+      background: #fff;
+      border-radius: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .center-dot {
+      top: 50%;
+    }
+
+    .penalty-dot.top {
+      top: 14.8%;
+    }
+
+    .penalty-dot.bottom {
+      top: 85.2%;
+    }
+
+    .box {
+      left: 22%;
+      width: 56%;
+      height: 16%;
+      border: 3px solid rgba(255,255,255,.78);
+    }
+
+    .box.top {
+      top: 14px;
+      border-top: 0;
+    }
+
+    .box.bottom {
+      bottom: 14px;
+      border-bottom: 0;
+    }
+
+    .goal-box {
+      left: 35%;
+      width: 30%;
+      height: 7.8%;
+      border: 3px solid rgba(255,255,255,.78);
+    }
+
+    .goal-box.top {
+      top: 14px;
+      border-top: 0;
+    }
+
+    .goal-box.bottom {
+      bottom: 14px;
+      border-bottom: 0;
+    }
+
+    .goal {
+      position: absolute;
+      left: 41%;
+      width: 18%;
+      height: 10px;
+      background: rgba(255,255,255,.92);
+      border-radius: 0 0 8px 8px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .goal.top {
+      top: 0;
+    }
+
+    .goal.bottom {
+      bottom: 0;
+      border-radius: 8px 8px 0 0;
+    }
+
+    .piece {
+      position: absolute;
+      z-index: 10;
+      left: 50%;
+      top: 50%;
+      width: clamp(38px, 4.2vw, 56px);
+      height: clamp(38px, 4.2vw, 56px);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      display: grid;
+      place-items: center;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      border: 3px solid rgba(255,255,255,.94);
+      box-shadow:
+        0 14px 25px rgba(0,0,0,.22),
+        inset 0 -8px 14px rgba(0,0,0,.18),
+        inset 0 8px 14px rgba(255,255,255,.20);
+      color: #fff;
+      font-weight: 1000;
+      letter-spacing: -.4px;
+      transition: box-shadow .16s ease, transform .08s ease;
+    }
+
+    .piece:active {
+      cursor: grabbing;
+      transform: translate(-50%, -50%) scale(1.08);
+      z-index: 40;
+    }
+
+    .piece.selected {
+      box-shadow:
+        0 0 0 5px rgba(255,209,102,.48),
+        0 18px 32px rgba(0,0,0,.28),
+        inset 0 -8px 14px rgba(0,0,0,.18);
+    }
+
+    .piece.home {
+      background:
+        radial-gradient(circle at 28% 22%, rgba(255,255,255,.45), transparent 24%),
+        linear-gradient(135deg, #00b96b, #005c35);
+    }
+
+    .piece.away {
+      background:
+        radial-gradient(circle at 28% 22%, rgba(255,255,255,.45), transparent 24%),
+        linear-gradient(135deg, #38bdf8, #1d4ed8);
+    }
+
+    .piece .number {
+      display: block;
+      font-size: clamp(14px, 1.7vw, 20px);
+      line-height: 1;
+    }
+
+    .piece .token-meta {
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      margin-top: 5px;
+      display: grid;
+      justify-items: center;
+      gap: 3px;
+      pointer-events: none;
+      width: max-content;
+      max-width: 118px;
+    }
+
+    .piece .label,
+    .piece .player-name {
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(7,19,13,.80);
+      color: #fff;
+      font-size: 10px;
+      white-space: nowrap;
+      max-width: 118px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      box-shadow: 0 8px 18px rgba(0,0,0,.18);
+    }
+
+    .piece .player-name {
+      background: rgba(255,255,255,.94);
+      color: #073b23;
+      border: 1px solid rgba(255,209,102,.8);
+      font-size: 9px;
+      font-weight: 1000;
+      text-transform: none;
+    }
+
+    .ball {
+      position: absolute;
+      z-index: 20;
+      left: 50%;
+      top: 50%;
+      width: clamp(30px, 3.4vw, 44px);
+      height: clamp(30px, 3.4vw, 44px);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      background:
+        radial-gradient(circle at 34% 28%, rgba(255,255,255,.95) 0 16%, transparent 17%),
+        radial-gradient(circle at 50% 50%, #111827 0 16%, transparent 17%),
+        radial-gradient(circle at 21% 30%, #111827 0 10%, transparent 11%),
+        radial-gradient(circle at 78% 31%, #111827 0 10%, transparent 11%),
+        radial-gradient(circle at 30% 75%, #111827 0 10%, transparent 11%),
+        radial-gradient(circle at 72% 75%, #111827 0 10%, transparent 11%),
+        conic-gradient(from 18deg, #f8fafc 0 16%, #d1d5db 16% 20%, #ffffff 20% 36%, #e5e7eb 36% 40%, #ffffff 40% 56%, #d1d5db 56% 60%, #ffffff 60% 76%, #e5e7eb 76% 80%, #ffffff 80% 100%);
+      border: 2px solid rgba(255,255,255,.95);
+      box-shadow:
+        0 14px 22px rgba(0,0,0,.30),
+        inset -7px -9px 12px rgba(15,23,42,.22),
+        inset 5px 5px 10px rgba(255,255,255,.72);
+      overflow: hidden;
+    }
+
+    .ball::before,
+    .ball::after {
+      content: "";
+      position: absolute;
+      inset: 18%;
+      border-radius: 50%;
+      border: 1.5px solid rgba(17,24,39,.44);
+      pointer-events: none;
+    }
+
+    .ball::after {
+      inset: 5%;
+      border-color: rgba(255,255,255,.46);
+      box-shadow: inset 0 0 10px rgba(255,255,255,.24);
+    }
+
+    .ball.selected {
+      box-shadow:
+        0 0 0 5px rgba(255,209,102,.55),
+        0 16px 26px rgba(0,0,0,.28),
+        inset -7px -9px 12px rgba(15,23,42,.22),
+        inset 5px 5px 10px rgba(255,255,255,.72);
+    }
+
+    .viewer-lock {
+      padding: 13px 14px;
+      border-radius: 18px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #9a3412;
+      font-weight: 900;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .mini-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .mini-item {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 13px;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .mini-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 1000;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    }
+
+    .mini-item strong {
+      display: block;
+      color: #0b2d1c;
+      font-weight: 1000;
+    }
+
+    .mini-item small {
+      display: block;
+      color: var(--muted);
+      font-weight: 800;
+      margin-top: 3px;
+      line-height: 1.35;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      top: 18px;
+      z-index: 999;
+      max-width: 430px;
+      display: none;
+      background: #fff;
+      border-left: 6px solid var(--primary);
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: 0 18px 44px rgba(0,0,0,.18);
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .toast.active {
+      display: block;
+    }
+
+    .toast.error {
+      border-left-color: var(--danger);
+    }
+
+    .loading-screen,
+    .locked-screen {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .locked-card {
+      width: min(560px, 94vw);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .locked-card i {
+      font-size: 48px;
+      color: var(--danger);
+      margin-bottom: 12px;
+    }
+
+    .spinner {
+      width: 56px;
+      height: 56px;
+      border: 5px solid #dff2e6;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin .85s linear infinite;
+      margin: 0 auto 16px;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (max-width: 1320px) {
+      .main-grid {
+        grid-template-columns: 330px 1fr;
+      }
+
+      .right-panel {
+        grid-column: 1 / -1;
+      }
+
+      .field-shell {
+        top: 100px;
+      }
+    }
+
+    @media (max-width: 980px) {
+      .topbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .top-actions .btn {
+        width: 100%;
+      }
+
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field-shell {
+        position: relative;
+        top: 0;
+      }
+
+      .pitch {
+        width: min(100%, 560px);
+      }
+
+      .control-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .page {
+        width: 96vw;
+        margin-top: 16px;
+      }
+
+      .topbar {
+        padding: 18px;
+      }
+
+      .brand h1 {
+        font-size: 22px;
+      }
+
+      .hero,
+      .panel,
+      .field-shell {
+        border-radius: 22px;
+        padding: 16px;
+      }
+
+      .scorebar {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .team-name-box {
+        justify-content: center;
+      }
+
+      .pitch {
+        border-width: 5px;
+        border-radius: 22px;
+      }
+
+      .piece .token-meta {
+        max-width: 82px;
+      }
+
+      .piece .label,
+      .piece .player-name {
+        font-size: 9px;
+        max-width: 82px;
+        padding: 2px 6px;
+      }
+
+      .piece .player-name {
+        font-size: 8px;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="mobile_production.css">
+</head>
+
+<body>
+  <div id="app">
+    <div class="loading-screen">
+      <div>
+        <div class="spinner"></div>
+        <h2>Memuat Board Taktik...</h2>
+        <p>Sedang membaca akun dan papan taktik realtime.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+    import {
+      auth,
+      firestoreDb,
+      doc,
+      getDoc,
+      setDoc,
+      onSnapshot,
+      serverTimestamp,
+      onAuthStateChanged
+    } from './firebase_config.js';
+
+    const app = document.getElementById('app');
+    const toast = document.getElementById('toast');
+
+    const BOARD_COLLECTION = 'tactic_boards';
+    const BOARD_ID = 'active_board';
+
+    const FORMATIONS_11 = {
+      '4-3-3': [4, 3, 3],
+      '4-4-2': [4, 4, 2],
+      '4-2-3-1': [4, 2, 3, 1],
+      '3-5-2': [3, 5, 2],
+      '3-4-3': [3, 4, 3],
+      '5-3-2': [5, 3, 2],
+      '5-4-1': [5, 4, 1],
+      '4-1-4-1': [4, 1, 4, 1],
+      '4-3-1-2': [4, 3, 1, 2],
+      '4-5-1': [4, 5, 1]
+    };
+
+    const FORMATIONS_7 = {
+      '2-3-1': [2, 3, 1],
+      '3-2-1': [3, 2, 1],
+      '2-2-2': [2, 2, 2],
+      '1-3-2': [1, 3, 2],
+      '3-1-2': [3, 1, 2],
+      '2-1-3': [2, 1, 3],
+      '1-4-1': [1, 4, 1]
+    };
+
+    const state = {
+      user: null,
+      profile: null,
+      role: 'guest',
+      canEdit: false,
+      board: null,
+      selectedId: '',
+      selectedKind: '',
+      unsubscribeBoard: null,
+      dragging: null,
+      ignoreRemoteWhileDragging: false,
+      writeTimer: null,
+      pendingWrite: false,
+      notesTimer: null,
+      lastWriteAt: 0,
+      rendered: false
+    };
+
+    function escapeHTML(value) {
+      return String(value ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+
+    function safe(value, fallback = '-') {
+      const text = String(value ?? '').trim();
+      return text || fallback;
+    }
+
+    function normalizeRole(value) {
+      const role = String(value || '').toLowerCase();
+
+      if (['admin', 'superadmin', 'owner'].includes(role)) return 'admin';
+      if (['coach', 'pelatih'].includes(role)) return 'coach';
+      if (['player', 'siswa', 'pemain', 'atlet'].includes(role)) return 'player';
+
+      return 'guest';
+    }
+
+    function showToast(message, type = 'info') {
+      toast.textContent = message;
+      toast.className = `toast active ${type}`;
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => {
+        toast.className = 'toast';
+      }, 4200);
+    }
+
+    function clamp(value, min, max) {
+      return Math.max(min, Math.min(max, value));
+    }
+
+    function getFormationMap() {
+      return state.board?.match_type === 'mini7' ? FORMATIONS_7 : FORMATIONS_11;
+    }
+
+    function getDefaultFormation() {
+      return state.board?.match_type === 'mini7' ? '2-3-1' : '4-3-3';
+    }
+
+    function getFormationOptions(matchType, selected) {
+      const map = matchType === 'mini7' ? FORMATIONS_7 : FORMATIONS_11;
+
+      return Object.keys(map).map((key) => {
+        return `<option value="${escapeHTML(key)}" ${key === selected ? 'selected' : ''}>${escapeHTML(key)}</option>`;
+      }).join('');
+    }
+
+    function spreadX(count) {
+      if (count <= 1) return [50];
+
+      const min = 18;
+      const max = 82;
+      const step = (max - min) / (count - 1);
+
+      return Array.from({ length: count }, (_, index) => min + (step * index));
+    }
+
+    function lineYValues(lineCount, team) {
+      let values = [];
+
+      if (lineCount === 3) {
+        values = [78, 56, 30];
+      } else if (lineCount === 4) {
+        values = [80, 63, 45, 27];
+      } else {
+        values = [78, 58, 38];
+      }
+
+      if (team === 'away') {
+        return values.map((y) => 100 - y);
+      }
+
+      return values;
+    }
+
+    function roleName(lineIndex, totalLines, positionIndex, lineCount) {
+      if (lineIndex === 0) {
+        if (lineCount === 3) return ['LCB', 'CB', 'RCB'][positionIndex] || 'DEF';
+        if (lineCount === 4) return ['LB', 'LCB', 'RCB', 'RB'][positionIndex] || 'DEF';
+        if (lineCount === 5) return ['LWB', 'LCB', 'CB', 'RCB', 'RWB'][positionIndex] || 'DEF';
+        return 'DEF';
+      }
+
+      if (lineIndex === totalLines - 1) {
+        if (lineCount === 1) return 'ST';
+        if (lineCount === 2) return ['LS', 'RS'][positionIndex] || 'ST';
+        if (lineCount === 3) return ['LW', 'ST', 'RW'][positionIndex] || 'FW';
+        return 'FW';
+      }
+
+      if (lineCount === 1) return 'DM';
+      if (lineCount === 2) return ['LCM', 'RCM'][positionIndex] || 'CM';
+      if (lineCount === 3) return ['LM', 'CM', 'RM'][positionIndex] || 'CM';
+      if (lineCount === 4) return ['LM', 'LCM', 'RCM', 'RM'][positionIndex] || 'MID';
+      if (lineCount === 5) return ['LWM', 'LCM', 'CM', 'RCM', 'RWM'][positionIndex] || 'MID';
+
+      return 'MID';
+    }
+
+    function createTeamPlayers(matchType, formationKey, team) {
+      const formationMap = matchType === 'mini7' ? FORMATIONS_7 : FORMATIONS_11;
+      const shape = formationMap[formationKey] || formationMap[matchType === 'mini7' ? '2-3-1' : '4-3-3'];
+      const players = [];
+
+      const keeperY = team === 'home' ? 92 : 8;
+
+      players.push({
+        id: `${team}_1`,
+        team,
+        number: 1,
+        label: 'GK',
+        name: team === 'home' ? 'Kiper Home' : 'Kiper Away',
+        x: 50,
+        y: keeperY
+      });
+
+      const yValues = lineYValues(shape.length, team);
+      let number = 2;
+
+      shape.forEach((lineCount, lineIndex) => {
+        const xValues = spreadX(lineCount);
+        const y = yValues[lineIndex];
+
+        xValues.forEach((x, positionIndex) => {
+          players.push({
+            id: `${team}_${number}`,
+            team,
+            number,
+            label: roleName(lineIndex, shape.length, positionIndex, lineCount),
+            name: `${team === 'home' ? 'Home' : 'Away'} ${number}`,
+            x,
+            y
+          });
+
+          number++;
+        });
+      });
+
+      return players;
+    }
+
+    function buildDefaultBoard(matchType = 'football11') {
+      const homeFormation = matchType === 'mini7' ? '2-3-1' : '4-3-3';
+      const awayFormation = matchType === 'mini7' ? '3-2-1' : '4-4-2';
+
+      return {
+        match_type: matchType,
+        home_name: 'SSB TRFL',
+        away_name: 'Lawan',
+        home_formation: homeFormation,
+        away_formation: awayFormation,
+        players: [
+          ...createTeamPlayers(matchType, homeFormation, 'home'),
+          ...createTeamPlayers(matchType, awayFormation, 'away')
+        ],
+        ball: {
+          x: 50,
+          y: 50
+        },
+        notes: 'Catatan taktik:\n- Bangun serangan dari bawah.\n- Pemain sayap melebar saat menyerang.\n- Saat kehilangan bola, tekan lawan 5 detik pertama.\n- Jaga jarak antar lini tetap kompak.',
+        updated_at_text: new Date().toLocaleString('id-ID')
+      };
+    }
+
+    async function getUserProfile(uid) {
+      const snap = await getDoc(doc(firestoreDb, 'users', uid));
+
+      if (snap.exists()) {
+        return { id: snap.id, ...snap.data() };
+      }
+
+      const playerSnap = await getDoc(doc(firestoreDb, 'players', uid));
+
+      if (playerSnap.exists()) {
+        return { id: playerSnap.id, role: 'player', ...playerSnap.data() };
+      }
+
+      return null;
+    }
+
+    function getRoleLabel() {
+      if (state.role === 'admin') return 'Admin';
+      if (state.role === 'coach') return 'Pelatih';
+      if (state.role === 'player') return 'Atlet / View Only';
+      return 'Guest';
+    }
+
+    function renderApp() {
+      const board = state.board || buildDefaultBoard();
+
+      app.innerHTML = `
+        <header class="topbar">
+          <div class="brand">
+            <div class="brand-icon">
+              <i class="fa-solid fa-chalkboard-user"></i>
+            </div>
+            <div>
+              <h1>Board Taktik Live</h1>
+              <p>Sepak bola 11v11 dan minisoccer 7v7 realtime</p>
+            </div>
+          </div>
+
+          <div class="top-actions">
+            <button class="btn btn-gold" id="saveBoardBtn" type="button" ${state.canEdit ? '' : 'disabled'}>
+              <i class="fa-solid fa-floppy-disk"></i> Simpan
+            </button>
+            <a href="dashboard.html" class="btn btn-white">
+              <i class="fa-solid fa-arrow-left"></i> Dashboard
+            </a>
+          </div>
+        </header>
+
+        <main class="page">
+          <section class="hero">
+            <h2>Papan Taktik Premium Realtime</h2>
+            <p>
+              Admin dan pelatih bisa menggeser pemain atau bola secara langsung.
+              Atlet hanya melihat gerakan realtime tanpa bisa mengubah posisi.
+            </p>
+            <div class="status-pill" id="liveStatus">
+              <i class="fa-solid fa-signal"></i>
+              ${state.canEdit ? 'Mode edit aktif' : 'Mode lihat saja'} - ${escapeHTML(getRoleLabel())}
+            </div>
+          </section>
+
+          <section class="main-grid">
+            <aside>
+              <section class="panel">
+                <h2 class="panel-title"><i class="fa-solid fa-sliders"></i> Kontrol Board</h2>
+
+                ${state.canEdit ? '' : `
+                  <div class="viewer-lock">
+                    <i class="fa-solid fa-lock"></i>
+                    Akun ini hanya bisa melihat. Admin dan pelatih yang bisa menggeser pemain.
+                  </div>
+                `}
+
+                <div class="form-group">
+                  <label for="matchTypeInput">Jenis Lapangan</label>
+                  <select id="matchTypeInput" ${state.canEdit ? '' : 'disabled'}>
+                    <option value="football11" ${board.match_type === 'football11' ? 'selected' : ''}>Sepak Bola 11 vs 11</option>
+                    <option value="mini7" ${board.match_type === 'mini7' ? 'selected' : ''}>Minisoccer 7 vs 7</option>
+                  </select>
+                </div>
+
+                <div class="control-row">
+                  <div class="form-group">
+                    <label for="homeNameInput">Nama Tim Home</label>
+                    <input id="homeNameInput" type="text" value="${escapeHTML(board.home_name || 'SSB TRFL')}" ${state.canEdit ? '' : 'disabled'}>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="awayNameInput">Nama Tim Away</label>
+                    <input id="awayNameInput" type="text" value="${escapeHTML(board.away_name || 'Lawan')}" ${state.canEdit ? '' : 'disabled'}>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="homeFormationInput">Formasi Home</label>
+                  <select id="homeFormationInput" ${state.canEdit ? '' : 'disabled'}>
+                    ${getFormationOptions(board.match_type, board.home_formation)}
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="awayFormationInput">Formasi Away</label>
+                  <select id="awayFormationInput" ${state.canEdit ? '' : 'disabled'}>
+                    ${getFormationOptions(board.match_type, board.away_formation)}
+                  </select>
+                </div>
+
+                <div class="control-row">
+                  <button class="btn btn-green" id="applyFormationBtn" type="button" ${state.canEdit ? '' : 'disabled'}>
+                    <i class="fa-solid fa-users-gear"></i> Terapkan Formasi
+                  </button>
+
+                  <button class="btn btn-blue" id="resetBallBtn" type="button" ${state.canEdit ? '' : 'disabled'}>
+                    <i class="fa-solid fa-futbol"></i> Reset Bola
+                  </button>
+                </div>
+
+                <div class="control-row">
+                  <button class="btn btn-purple" id="resetBoardBtn" type="button" ${state.canEdit ? '' : 'disabled'}>
+                    <i class="fa-solid fa-rotate-left"></i> Reset Board
+                  </button>
+
+                  <button class="btn btn-dark" id="refreshBtn" type="button">
+                    <i class="fa-solid fa-rotate"></i> Refresh
+                  </button>
+                </div>
+              </section>
+
+              <section class="panel">
+                <h2 class="panel-title"><i class="fa-solid fa-circle-info"></i> Cara Pakai</h2>
+
+                <div class="mini-list">
+                  <div class="mini-item">
+                    <div class="mini-dot">1</div>
+                    <div>
+                      <strong>Pilih jenis board</strong>
+                      <small>Gunakan 11v11 untuk sepak bola normal atau 7v7 untuk minisoccer.</small>
+                    </div>
+                  </div>
+
+                  <div class="mini-item">
+                    <div class="mini-dot">2</div>
+                    <div>
+                      <strong>Geser buletan pemain</strong>
+                      <small>Admin/pelatih bisa drag pemain dan bola. Atlet langsung melihat perubahan.</small>
+                    </div>
+                  </div>
+
+                  <div class="mini-item">
+                    <div class="mini-dot">3</div>
+                    <div>
+                      <strong>Pilih token</strong>
+                      <small>Klik pemain untuk mengubah nama, nomor, dan posisi.</small>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </aside>
+
+            <section class="field-shell">
+              <div class="scorebar">
+                <div class="team-name-box">
+                  <span class="team-dot home"></span>
+                  <span id="homeNameDisplay">${escapeHTML(board.home_name || 'SSB TRFL')}</span>
+                </div>
+
+                <div class="live-center" id="boardInfoDisplay">
+                  ${board.match_type === 'mini7' ? 'MINISOCCER 7v7' : 'FOOTBALL 11v11'}
+                </div>
+
+                <div class="team-name-box" style="justify-content:flex-end;">
+                  <span id="awayNameDisplay">${escapeHTML(board.away_name || 'Lawan')}</span>
+                  <span class="team-dot away"></span>
+                </div>
+              </div>
+
+              <div class="pitch-wrap">
+                <div class="pitch" id="pitch">
+                  <div class="field-line half-line"></div>
+                  <div class="field-line center-circle"></div>
+                  <div class="field-line center-dot"></div>
+
+                  <div class="field-line box top"></div>
+                  <div class="field-line box bottom"></div>
+                  <div class="field-line goal-box top"></div>
+                  <div class="field-line goal-box bottom"></div>
+                  <div class="field-line penalty-dot top"></div>
+                  <div class="field-line penalty-dot bottom"></div>
+                  <div class="goal top"></div>
+                  <div class="goal bottom"></div>
+
+                  <div class="ball" id="ballToken" data-kind="ball" data-id="ball" aria-label="Bola"></div>
+                  <div id="piecesLayer"></div>
+                </div>
+              </div>
+            </section>
+
+            <aside class="right-panel">
+              <section class="panel">
+                <h2 class="panel-title"><i class="fa-solid fa-user-pen"></i> Detail Token</h2>
+
+                <div class="form-group">
+                  <label>Token Dipilih</label>
+                  <input id="selectedInfoInput" type="text" value="Belum ada token dipilih" disabled>
+                </div>
+
+                <div class="control-row">
+                  <div class="form-group">
+                    <label for="tokenNumberInput">Nomor</label>
+                    <input id="tokenNumberInput" type="number" min="1" max="99" ${state.canEdit ? '' : 'disabled'}>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="tokenLabelInput">Posisi</label>
+                    <input id="tokenLabelInput" type="text" placeholder="CM / ST / GK" ${state.canEdit ? '' : 'disabled'}>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="tokenNameInput">Nama Pemain</label>
+                  <input id="tokenNameInput" type="text" placeholder="Nama pemain" ${state.canEdit ? '' : 'disabled'}>
+                </div>
+
+                <button class="btn btn-green" id="saveTokenBtn" type="button" ${state.canEdit ? '' : 'disabled'}>
+                  <i class="fa-solid fa-floppy-disk"></i> Simpan Token
+                </button>
+              </section>
+
+              <section class="panel">
+                <h2 class="panel-title"><i class="fa-solid fa-clipboard-list"></i> Catatan Taktik Live</h2>
+
+                <textarea id="notesInput" ${state.canEdit ? '' : 'disabled'}>${escapeHTML(board.notes || '')}</textarea>
+
+                <button class="btn btn-green" id="saveNotesBtn" type="button" style="margin-top:12px;" ${state.canEdit ? '' : 'disabled'}>
+                  <i class="fa-solid fa-floppy-disk"></i> Simpan Catatan
+                </button>
+              </section>
+
+              <section class="panel">
+                <h2 class="panel-title"><i class="fa-solid fa-clock"></i> Info Realtime</h2>
+
+                <div class="mini-list">
+                  <div class="mini-item">
+                    <div class="mini-dot"><i class="fa-solid fa-user"></i></div>
+                    <div>
+                      <strong>Role</strong>
+                      <small>${escapeHTML(getRoleLabel())}</small>
+                    </div>
+                  </div>
+
+                  <div class="mini-item">
+                    <div class="mini-dot"><i class="fa-solid fa-rotate"></i></div>
+                    <div>
+                      <strong>Update Terakhir</strong>
+                      <small id="updatedAtDisplay">${escapeHTML(board.updated_at_text || '-')}</small>
+                    </div>
+                  </div>
+
+                  <div class="mini-item">
+                    <div class="mini-dot"><i class="fa-solid fa-wifi"></i></div>
+                    <div>
+                      <strong>Status</strong>
+                      <small id="syncTextDisplay">Terhubung ke Firestore realtime.</small>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </aside>
+          </section>
+        </main>
+      `;
+
+      bindEvents();
+      renderBoardPieces();
+      updateBoardInfo();
+      state.rendered = true;
+    }
+
+    function bindEvents() {
+      const matchTypeInput = document.getElementById('matchTypeInput');
+      const homeNameInput = document.getElementById('homeNameInput');
+      const awayNameInput = document.getElementById('awayNameInput');
+      const homeFormationInput = document.getElementById('homeFormationInput');
+      const awayFormationInput = document.getElementById('awayFormationInput');
+      const applyFormationBtn = document.getElementById('applyFormationBtn');
+      const resetBoardBtn = document.getElementById('resetBoardBtn');
+      const resetBallBtn = document.getElementById('resetBallBtn');
+      const saveBoardBtn = document.getElementById('saveBoardBtn');
+      const refreshBtn = document.getElementById('refreshBtn');
+      const saveTokenBtn = document.getElementById('saveTokenBtn');
+      const notesInput = document.getElementById('notesInput');
+      const saveNotesBtn = document.getElementById('saveNotesBtn');
+
+      matchTypeInput?.addEventListener('change', () => {
+        if (!state.canEdit) return;
+
+        const nextType = matchTypeInput.value;
+        const nextBoard = buildDefaultBoard(nextType);
+
+        nextBoard.home_name = document.getElementById('homeNameInput')?.value.trim() || 'SSB TRFL';
+        nextBoard.away_name = document.getElementById('awayNameInput')?.value.trim() || 'Lawan';
+        nextBoard.notes = state.board?.notes || nextBoard.notes;
+
+        state.board = nextBoard;
+        renderApp();
+        saveBoardNow();
+      });
+
+      homeNameInput?.addEventListener('input', () => {
+        if (!state.canEdit) return;
+
+        state.board.home_name = homeNameInput.value.trim() || 'SSB TRFL';
+        updateBoardInfo();
+        scheduleWrite();
+      });
+
+      awayNameInput?.addEventListener('input', () => {
+        if (!state.canEdit) return;
+
+        state.board.away_name = awayNameInput.value.trim() || 'Lawan';
+        updateBoardInfo();
+        scheduleWrite();
+      });
+
+      applyFormationBtn?.addEventListener('click', () => {
+        if (!state.canEdit) return;
+
+        const matchType = matchTypeInput.value;
+        const homeFormation = homeFormationInput.value;
+        const awayFormation = awayFormationInput.value;
+
+        state.board.match_type = matchType;
+        state.board.home_formation = homeFormation;
+        state.board.away_formation = awayFormation;
+        state.board.players = [
+          ...createTeamPlayers(matchType, homeFormation, 'home'),
+          ...createTeamPlayers(matchType, awayFormation, 'away')
+        ];
+
+        state.selectedId = '';
+        state.selectedKind = '';
+        renderBoardPieces();
+        updateSelectedPanel();
+        updateBoardInfo();
+        saveBoardNow();
+        showToast('Formasi berhasil diterapkan.');
+      });
+
+      resetBoardBtn?.addEventListener('click', () => {
+        if (!state.canEdit) return;
+
+        const yakin = confirm('Reset seluruh board sesuai formasi default?');
+
+        if (!yakin) return;
+
+        state.board = buildDefaultBoard(matchTypeInput.value || 'football11');
+        renderApp();
+        saveBoardNow();
+      });
+
+      resetBallBtn?.addEventListener('click', () => {
+        if (!state.canEdit) return;
+
+        state.board.ball = { x: 50, y: 50 };
+        renderBall();
+        saveBoardNow();
+      });
+
+      saveBoardBtn?.addEventListener('click', saveBoardNow);
+      refreshBtn?.addEventListener('click', () => location.reload());
+      saveTokenBtn?.addEventListener('click', saveSelectedToken);
+
+      document.getElementById('tokenNumberInput')?.addEventListener('change', (event) => {
+        if (!state.canEdit) return;
+        selectPlayerByNumber(event.target.value);
+      });
+
+      notesInput?.addEventListener('input', () => {
+        if (!state.canEdit) return;
+
+        state.board.notes = notesInput.value;
+
+        clearTimeout(state.notesTimer);
+        state.notesTimer = setTimeout(() => {
+          saveBoardNow(false);
+        }, 650);
+      });
+
+      saveNotesBtn?.addEventListener('click', () => {
+        if (!state.canEdit) return;
+
+        state.board.notes = notesInput?.value || '';
+        saveBoardNow();
+      });
+    }
+
+    function updateBoardInfo() {
+      const board = state.board;
+      if (!board) return;
+
+      const homeNameDisplay = document.getElementById('homeNameDisplay');
+      const awayNameDisplay = document.getElementById('awayNameDisplay');
+      const boardInfoDisplay = document.getElementById('boardInfoDisplay');
+      const updatedAtDisplay = document.getElementById('updatedAtDisplay');
+
+      if (homeNameDisplay) homeNameDisplay.textContent = board.home_name || 'SSB TRFL';
+      if (awayNameDisplay) awayNameDisplay.textContent = board.away_name || 'Lawan';
+
+      if (boardInfoDisplay) {
+        const typeText = board.match_type === 'mini7' ? 'MINISOCCER 7v7' : 'FOOTBALL 11v11';
+        boardInfoDisplay.textContent = `${typeText} - ${board.home_formation || '-'} vs ${board.away_formation || '-'}`;
+      }
+
+      if (updatedAtDisplay) {
+        updatedAtDisplay.textContent = board.updated_at_text || '-';
+      }
+    }
+
+    function renderBoardPieces() {
+      const piecesLayer = document.getElementById('piecesLayer');
+      if (!piecesLayer || !state.board) return;
+
+      piecesLayer.innerHTML = state.board.players.map((player) => {
+        const selectedClass = state.selectedKind === 'player' && state.selectedId === player.id ? 'selected' : '';
+
+        return `
+          <div
+            class="piece ${escapeHTML(player.team)} ${selectedClass}"
+            data-kind="player"
+            data-id="${escapeHTML(player.id)}"
+            style="left:${Number(player.x) || 50}%; top:${Number(player.y) || 50}%;">
+            <span class="number">${escapeHTML(player.number || '')}</span>
+            <span class="token-meta">
+              <span class="label">${escapeHTML(player.label || '-')}</span>
+              <span class="player-name">${escapeHTML(player.name || 'Tanpa Nama')}</span>
+            </span>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.piece').forEach((piece) => {
+        piece.addEventListener('pointerdown', onPointerDown);
+      });
+
+      renderBall();
+    }
+
+    function renderBall() {
+      const ball = document.getElementById('ballToken');
+      if (!ball || !state.board) return;
+
+      const selectedClass = state.selectedKind === 'ball' ? 'selected' : '';
+      ball.className = `ball ${selectedClass}`;
+      ball.style.left = `${Number(state.board.ball?.x) || 50}%`;
+      ball.style.top = `${Number(state.board.ball?.y) || 50}%`;
+      ball.addEventListener('pointerdown', onPointerDown);
+    }
+
+    function getPitchRelativePosition(event) {
+      const pitch = document.getElementById('pitch');
+      const rect = pitch.getBoundingClientRect();
+
+      const x = clamp(((event.clientX - rect.left) / rect.width) * 100, 2, 98);
+      const y = clamp(((event.clientY - rect.top) / rect.height) * 100, 2, 98);
+
+      return { x, y };
+    }
+
+    function onPointerDown(event) {
+      const target = event.currentTarget;
+      const kind = target.getAttribute('data-kind');
+      const id = target.getAttribute('data-id');
+
+      state.selectedKind = kind;
+      state.selectedId = id;
+      updateSelectedPanel();
+
+      document.querySelectorAll('.piece, .ball').forEach((item) => item.classList.remove('selected'));
+      target.classList.add('selected');
+
+      if (!state.canEdit) return;
+
+      event.preventDefault();
+
+      target.setPointerCapture(event.pointerId);
+
+      const point = getPitchRelativePosition(event);
+
+      state.dragging = {
+        kind,
+        id,
+        pointerId: event.pointerId,
+        element: target,
+        startX: point.x,
+        startY: point.y
+      };
+
+      state.ignoreRemoteWhileDragging = true;
+
+      window.addEventListener('pointermove', onPointerMove, { passive: false });
+      window.addEventListener('pointerup', onPointerUp, { passive: false });
+      window.addEventListener('pointercancel', onPointerUp, { passive: false });
+    }
+
+    function onPointerMove(event) {
+      if (!state.dragging || !state.canEdit) return;
+
+      event.preventDefault();
+
+      const point = getPitchRelativePosition(event);
+      moveToken(state.dragging.kind, state.dragging.id, point.x, point.y);
+      scheduleWrite();
+    }
+
+    function onPointerUp(event) {
+      if (!state.dragging) return;
+
+      try {
+        state.dragging.element.releasePointerCapture(state.dragging.pointerId);
+      } catch (error) {}
+
+      state.dragging = null;
+      state.ignoreRemoteWhileDragging = false;
+
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('pointercancel', onPointerUp);
+
+      saveBoardNow(false);
+    }
+
+    function moveToken(kind, id, x, y) {
+      if (kind === 'ball') {
+        state.board.ball = { x, y };
+
+        const ball = document.getElementById('ballToken');
+        if (ball) {
+          ball.style.left = `${x}%`;
+          ball.style.top = `${y}%`;
+        }
+
+        return;
+      }
+
+      const player = state.board.players.find((item) => item.id === id);
+
+      if (!player) return;
+
+      player.x = x;
+      player.y = y;
+
+      const element = document.querySelector(`[data-kind="player"][data-id="${CSS.escape(id)}"]`);
+
+      if (element) {
+        element.style.left = `${x}%`;
+        element.style.top = `${y}%`;
+      }
+    }
+
+    function getSelectedPlayer() {
+      if (state.selectedKind !== 'player') return null;
+      return state.board?.players?.find((item) => item.id === state.selectedId) || null;
+    }
+
+    function markSelectedToken(kind, id) {
+      state.selectedKind = kind || '';
+      state.selectedId = id || '';
+
+      document.querySelectorAll('.piece, .ball').forEach((item) => item.classList.remove('selected'));
+
+      if (kind && id) {
+        const element = document.querySelector(`[data-kind="${CSS.escape(kind)}"][data-id="${CSS.escape(id)}"]`);
+        if (element) element.classList.add('selected');
+      }
+
+      updateSelectedPanel();
+    }
+
+    function findPlayerByNumber(numberValue) {
+      const number = String(numberValue || '').trim();
+      if (!number || !Array.isArray(state.board?.players)) return null;
+
+      const players = state.board.players.filter((item) => String(item.number || '').trim() === number);
+      return players.find((item) => item.team === 'home') || players[0] || null;
+    }
+
+    function selectPlayerByNumber(numberValue) {
+      const player = findPlayerByNumber(numberValue);
+      if (!player) return null;
+
+      markSelectedToken('player', player.id);
+      return player;
+    }
+
+    function updateSelectedPanel() {
+      const selectedInfoInput = document.getElementById('selectedInfoInput');
+      const tokenNumberInput = document.getElementById('tokenNumberInput');
+      const tokenLabelInput = document.getElementById('tokenLabelInput');
+      const tokenNameInput = document.getElementById('tokenNameInput');
+
+      if (!selectedInfoInput) return;
+
+      if (state.selectedKind === 'ball') {
+        selectedInfoInput.value = 'Bola';
+        if (tokenNumberInput) tokenNumberInput.value = '';
+        if (tokenLabelInput) tokenLabelInput.value = 'BALL';
+        if (tokenNameInput) tokenNameInput.value = 'Bola';
+        return;
+      }
+
+      const player = getSelectedPlayer();
+
+      if (!player) {
+        selectedInfoInput.value = 'Belum ada token dipilih';
+        if (tokenNumberInput) tokenNumberInput.value = '';
+        if (tokenLabelInput) tokenLabelInput.value = '';
+        if (tokenNameInput) tokenNameInput.value = '';
+        return;
+      }
+
+      selectedInfoInput.value = `${player.team === 'home' ? 'Home' : 'Away'} - ${player.label || '-'} - Nomor ${player.number || '-'}`;
+
+      if (tokenNumberInput) tokenNumberInput.value = player.number || '';
+      if (tokenLabelInput) tokenLabelInput.value = player.label || '';
+      if (tokenNameInput) tokenNameInput.value = player.name || '';
+    }
+
+    function saveSelectedToken() {
+      if (!state.canEdit) return;
+
+      const tokenNumberInput = document.getElementById('tokenNumberInput');
+      const tokenLabelInput = document.getElementById('tokenLabelInput');
+      const tokenNameInput = document.getElementById('tokenNameInput');
+      let player = getSelectedPlayer();
+
+      if (!player) {
+        player = findPlayerByNumber(tokenNumberInput?.value);
+        if (player) {
+          state.selectedKind = 'player';
+          state.selectedId = player.id;
+        }
+      }
+
+      if (!player) {
+        showToast('Klik token di lapangan atau isi nomor token yang tersedia.', 'error');
+        return;
+      }
+
+      player.number = Number(tokenNumberInput?.value || player.number || 0);
+      player.label = tokenLabelInput?.value.trim() || player.label || '';
+      player.name = tokenNameInput?.value.trim() || player.name || '';
+
+      renderBoardPieces();
+      updateSelectedPanel();
+      saveBoardNow();
+      showToast('Detail pemain berhasil disimpan.');
+    }
+
+    function getBoardPayload() {
+      const board = state.board || buildDefaultBoard();
+
+      return {
+        match_type: board.match_type || 'football11',
+        home_name: board.home_name || 'SSB TRFL',
+        away_name: board.away_name || 'Lawan',
+        home_formation: board.home_formation || getDefaultFormation(),
+        away_formation: board.away_formation || getDefaultFormation(),
+        players: Array.isArray(board.players) ? board.players : [],
+        ball: board.ball || { x: 50, y: 50 },
+        notes: board.notes || '',
+        updated_at_text: new Date().toLocaleString('id-ID'),
+        updated_by: state.user?.uid || '',
+        updated_by_email: state.user?.email || '',
+        updated_at: serverTimestamp()
+      };
+    }
+
+    function scheduleWrite() {
+      if (!state.canEdit) return;
+
+      const now = Date.now();
+      const gap = now - state.lastWriteAt;
+
+      state.pendingWrite = true;
+
+      if (gap > 120) {
+        state.lastWriteAt = now;
+        saveBoardNow(false);
+        return;
+      }
+
+      clearTimeout(state.writeTimer);
+      state.writeTimer = setTimeout(() => {
+        state.lastWriteAt = Date.now();
+        saveBoardNow(false);
+      }, 140);
+    }
+
+    async function saveBoardNow(showSuccess = true) {
+      if (!state.canEdit) return;
+
+      try {
+        state.pendingWrite = false;
+
+        const payload = getBoardPayload();
+
+        await setDoc(doc(firestoreDb, BOARD_COLLECTION, BOARD_ID), payload, { merge: true });
+
+        state.board.updated_at_text = payload.updated_at_text;
+        updateBoardInfo();
+
+        if (showSuccess) {
+          showToast('Board taktik berhasil disimpan.');
+        }
+      } catch (error) {
+        console.error(error);
+        showToast('Gagal menyimpan board. Pastikan Firestore Rules mengizinkan admin/coach menulis tactic_boards.', 'error');
+      }
+    }
+
+    function applyRemoteBoard(data) {
+      if (!data) return;
+
+      const fallback = buildDefaultBoard(data.match_type || 'football11');
+
+      state.board = {
+        ...fallback,
+        ...data,
+        players: Array.isArray(data.players) && data.players.length ? data.players : fallback.players,
+        ball: data.ball || fallback.ball
+      };
+
+      if (!state.rendered) {
+        renderApp();
+        return;
+      }
+
+      if (state.ignoreRemoteWhileDragging) {
+        return;
+      }
+
+      const notesInput = document.getElementById('notesInput');
+
+      if (notesInput && document.activeElement !== notesInput) {
+        notesInput.value = state.board.notes || '';
+      }
+
+      const homeNameInput = document.getElementById('homeNameInput');
+      const awayNameInput = document.getElementById('awayNameInput');
+
+      if (homeNameInput && document.activeElement !== homeNameInput) {
+        homeNameInput.value = state.board.home_name || 'SSB TRFL';
+      }
+
+      if (awayNameInput && document.activeElement !== awayNameInput) {
+        awayNameInput.value = state.board.away_name || 'Lawan';
+      }
+
+      updateBoardInfo();
+      renderBoardPieces();
+      updateSelectedPanel();
+    }
+
+    function listenBoard() {
+      if (state.unsubscribeBoard) {
+        state.unsubscribeBoard();
+        state.unsubscribeBoard = null;
+      }
+
+      state.unsubscribeBoard = onSnapshot(
+        doc(firestoreDb, BOARD_COLLECTION, BOARD_ID),
+        async (snapshot) => {
+          const syncText = document.getElementById('syncTextDisplay');
+
+          if (syncText) {
+            syncText.textContent = 'Realtime aktif. Perubahan akan tampil otomatis.';
+          }
+
+          if (!snapshot.exists()) {
+            const board = buildDefaultBoard('football11');
+            state.board = board;
+
+            if (!state.rendered) {
+              renderApp();
+            } else {
+              applyRemoteBoard(board);
+            }
+
+            if (state.canEdit) {
+              await saveBoardNow(false);
+            }
+
+            return;
+          }
+
+          applyRemoteBoard(snapshot.data());
+        },
+        (error) => {
+          console.error(error);
+          showToast('Gagal membaca board realtime. Cek Firestore Rules.', 'error');
+
+          const syncText = document.getElementById('syncTextDisplay');
+          if (syncText) {
+            syncText.textContent = 'Realtime gagal. Periksa koneksi/rules.';
+          }
+
+          if (!state.rendered) {
+            state.board = buildDefaultBoard('football11');
+            renderApp();
+          }
+        }
+      );
+    }
+
+    function showLocked(title, message) {
+      app.innerHTML = `
+        <div class="locked-screen">
+          <div class="locked-card">
+            <i class="fa-solid fa-lock"></i>
+            <h2>${escapeHTML(title)}</h2>
+            <p>${escapeHTML(message)}</p>
+            <a class="btn btn-green" href="index.html">
+              <i class="fa-solid fa-right-to-bracket"></i> Login
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    async function startApp(user) {
+      state.user = user || null;
+
+      if (!state.user) {
+        showLocked('Belum Login', 'Silakan login terlebih dahulu untuk membuka board taktik.');
+        return;
+      }
+
+      try {
+        const profile = await getUserProfile(state.user.uid);
+
+        state.profile = profile || {
+          uid: state.user.uid,
+          email: state.user.email,
+          role: 'player'
+        };
+
+        state.role = normalizeRole(state.profile.role || localStorage.getItem('role') || 'player');
+        state.canEdit = ['admin', 'coach'].includes(state.role);
+
+        listenBoard();
+      } catch (error) {
+        console.error(error);
+        state.role = 'player';
+        state.canEdit = false;
+        state.board = buildDefaultBoard('football11');
+        renderApp();
+        showToast('Profil belum lengkap. Board dibuka sebagai mode lihat.', 'error');
+      }
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      startApp(user);
+    });
+
+    window.addEventListener('beforeunload', () => {
+      if (state.unsubscribeBoard) {
+        state.unsubscribeBoard();
+      }
+    });
+  </script>
+</body>
+</html>
+

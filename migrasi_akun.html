@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Migrasi Akun Atlet - SSB TRFL</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --primary:#00a65a;
+      --primary-dark:#005c35;
+      --gold:#ffd166;
+      --dark:#07130d;
+      --muted:#64748b;
+      --line:#d8eadf;
+      --card:rgba(255,255,255,.94);
+      --danger:#ef4444;
+      --blue:#2563eb;
+      --shadow:0 22px 60px rgba(2,44,25,.15);
+    }
+
+    * { box-sizing:border-box; }
+
+    body {
+      margin:0;
+      min-height:100vh;
+      font-family:Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color:var(--dark);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(0,166,90,.18), transparent 32%),
+        radial-gradient(circle at 90% 14%, rgba(255,209,102,.24), transparent 28%),
+        linear-gradient(135deg, #f8fff9, #edf8f0);
+    }
+
+    .topbar {
+      padding:24px clamp(16px, 4vw, 42px);
+      background:linear-gradient(135deg, #05351f, #00a65a);
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    .brand-icon {
+      width:58px;
+      height:58px;
+      border-radius:16px;
+      background:rgba(255,255,255,.14);
+      display:grid;
+      place-items:center;
+      color:var(--gold);
+      font-size:26px;
+    }
+
+    h1 {
+      margin:0;
+      font-size:clamp(26px, 4vw, 42px);
+      line-height:1.05;
+      font-weight:1000;
+    }
+
+    .brand p {
+      margin:6px 0 0;
+      color:rgba(255,255,255,.84);
+      font-weight:800;
+    }
+
+    .btn {
+      border:0;
+      border-radius:16px;
+      padding:12px 16px;
+      min-height:46px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:9px;
+      font-weight:1000;
+      text-decoration:none;
+      cursor:pointer;
+      transition:.18s ease;
+      white-space:nowrap;
+    }
+
+    .btn:hover { transform:translateY(-1px); }
+    .btn-white { background:#fff; color:#06351f; }
+    .btn-green { background:linear-gradient(135deg, var(--primary), #0bbd6a); color:#fff; }
+    .btn-dark { background:#082318; color:#fff; }
+    .btn-gold { background:linear-gradient(135deg, var(--gold), #f59e0b); color:#322000; }
+    .btn:disabled { opacity:.55; cursor:not-allowed; transform:none; }
+
+    .page {
+      width:min(1120px, 94vw);
+      margin:28px auto 60px;
+      display:grid;
+      grid-template-columns:1fr 380px;
+      gap:22px;
+      align-items:start;
+    }
+
+    .panel {
+      background:var(--card);
+      border:1px solid rgba(0,92,53,.12);
+      border-radius:26px;
+      padding:22px;
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(14px);
+    }
+
+    .panel h2 {
+      margin:0 0 14px;
+      font-size:24px;
+      font-weight:1000;
+    }
+
+    .panel p {
+      margin:0 0 18px;
+      color:var(--muted);
+      line-height:1.6;
+      font-weight:750;
+    }
+
+    .grid {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+    }
+
+    .form-group {
+      display:grid;
+      gap:8px;
+    }
+
+    .form-group.full { grid-column:1 / -1; }
+
+    label {
+      font-size:13px;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      color:#365744;
+      font-weight:1000;
+    }
+
+    input {
+      width:100%;
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:14px 16px;
+      font:inherit;
+      font-weight:800;
+      outline:none;
+      background:#fff;
+    }
+
+    input:focus {
+      border-color:rgba(0,166,90,.55);
+      box-shadow:0 0 0 4px rgba(0,166,90,.1);
+    }
+
+    .check {
+      grid-column:1 / -1;
+      display:flex;
+      gap:10px;
+      align-items:flex-start;
+      padding:14px;
+      border:1px solid rgba(245,158,11,.28);
+      background:#fff8df;
+      border-radius:18px;
+      color:#624500;
+      font-weight:850;
+      line-height:1.45;
+    }
+
+    .check input {
+      width:18px;
+      height:18px;
+      margin-top:2px;
+      accent-color:var(--primary);
+    }
+
+    .actions {
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:18px;
+    }
+
+    .list {
+      display:grid;
+      gap:10px;
+      margin-top:14px;
+    }
+
+    .item {
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:16px;
+      padding:12px 14px;
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      font-weight:900;
+    }
+
+    .item small {
+      color:var(--muted);
+      font-weight:800;
+    }
+
+    .ok { color:#047857; }
+    .warn { color:#b45309; }
+    .bad { color:#dc2626; }
+
+    .log {
+      max-height:440px;
+      overflow:auto;
+      display:grid;
+      gap:8px;
+      padding-right:4px;
+    }
+
+    .log div {
+      border-radius:14px;
+      padding:10px 12px;
+      background:#f8fafc;
+      border:1px solid #e2e8f0;
+      font-size:13px;
+      font-weight:850;
+      line-height:1.45;
+    }
+
+    .toast {
+      position:fixed;
+      left:50%;
+      bottom:22px;
+      transform:translateX(-50%) translateY(20px);
+      opacity:0;
+      pointer-events:none;
+      background:#07130d;
+      color:#fff;
+      padding:13px 16px;
+      border-radius:16px;
+      box-shadow:0 18px 50px rgba(0,0,0,.25);
+      font-weight:900;
+      z-index:50;
+      transition:.22s ease;
+      max-width:min(620px, 92vw);
+    }
+
+    .toast.active {
+      opacity:1;
+      transform:translateX(-50%) translateY(0);
+    }
+
+    .toast.error { background:#991b1b; }
+
+    @media (max-width:900px) {
+      .page { grid-template-columns:1fr; }
+      .grid { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon"><i class="fa-solid fa-right-left"></i></div>
+      <div>
+        <h1>Migrasi Akun Atlet</h1>
+        <p>Pindahkan SPP, absensi, raport, dan profil dari UID lama ke UID baru.</p>
+      </div>
+    </div>
+    <div class="actions">
+      <a class="btn btn-white" href="buat_user.html"><i class="fa-solid fa-user-plus"></i> Buat Akun Baru</a>
+      <a class="btn btn-white" href="admin.html"><i class="fa-solid fa-arrow-left"></i> Admin Data</a>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="panel">
+      <h2>Data Migrasi</h2>
+      <p>Buat akun login baru terlebih dahulu, lalu masukkan UID lama dan UID baru. UID baru bisa dilihat di Admin Data setelah akun dibuat.</p>
+
+      <form id="migrateForm">
+        <div class="grid">
+          <div class="form-group">
+            <label for="oldUid">UID Lama</label>
+            <input id="oldUid" required placeholder="UID akun lama">
+          </div>
+
+          <div class="form-group">
+            <label for="newUid">UID Baru</label>
+            <input id="newUid" required placeholder="UID akun baru">
+          </div>
+
+          <div class="form-group full">
+            <label for="newEmail">Email Baru</label>
+            <input id="newEmail" type="email" placeholder="email akun baru, opsional">
+          </div>
+
+          <label class="check">
+            <input id="deleteOld" type="checkbox">
+            <span>Hapus data profil Firestore UID lama setelah migrasi berhasil. Akun lama di Firebase Authentication tetap harus dihapus manual dari Firebase Console atau backend admin.</span>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-gold" id="previewBtn" type="button"><i class="fa-solid fa-magnifying-glass"></i> Cek Data</button>
+          <button class="btn btn-green" id="migrateBtn" type="submit"><i class="fa-solid fa-right-left"></i> Jalankan Migrasi</button>
+        </div>
+      </form>
+    </section>
+
+    <aside class="panel">
+      <h2>Status</h2>
+      <p>Yang dipindahkan: profil users/players, SPP bulanan, bukti bayar, absensi, raport, QR/barcode, evaluasi, dan raport_siswa.</p>
+      <div class="list" id="summaryList"></div>
+      <div class="log" id="logBox"></div>
+    </aside>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+    import {
+      auth,
+      firestoreDb,
+      collection,
+      doc,
+      getDoc,
+      getDocs,
+      setDoc,
+      deleteDoc,
+      query,
+      where,
+      onAuthStateChanged,
+      serverTimestamp
+    } from './firebase_config.js';
+
+    const form = document.getElementById('migrateForm');
+    const oldUidInput = document.getElementById('oldUid');
+    const newUidInput = document.getElementById('newUid');
+    const newEmailInput = document.getElementById('newEmail');
+    const deleteOldInput = document.getElementById('deleteOld');
+    const previewBtn = document.getElementById('previewBtn');
+    const migrateBtn = document.getElementById('migrateBtn');
+    const summaryList = document.getElementById('summaryList');
+    const logBox = document.getElementById('logBox');
+    const toast = document.getElementById('toast');
+
+    const state = {
+      user: null,
+      ready: false
+    };
+
+    function clean(value) {
+      return String(value || '').trim();
+    }
+
+    function showToast(message, type = 'info') {
+      toast.textContent = message;
+      toast.className = `toast active ${type}`;
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => {
+        toast.className = 'toast';
+      }, 4200);
+    }
+
+    function log(message, type = 'info') {
+      const div = document.createElement('div');
+      div.className = type;
+      div.textContent = message;
+      logBox.prepend(div);
+    }
+
+    function setLoading(isLoading) {
+      migrateBtn.disabled = isLoading;
+      previewBtn.disabled = isLoading;
+      migrateBtn.innerHTML = isLoading
+        ? '<i class="fa-solid fa-spinner fa-spin"></i> Memigrasi...'
+        : '<i class="fa-solid fa-right-left"></i> Jalankan Migrasi';
+    }
+
+    function isAdminRole(role) {
+      return ['admin', 'superadmin', 'owner'].includes(String(role || '').toLowerCase());
+    }
+
+    async function requireAdmin(user) {
+      if (!user) {
+        showToast('Silakan login sebagai admin terlebih dahulu.', 'error');
+        setTimeout(() => window.location.href = 'index.html', 900);
+        return;
+      }
+
+      const snap = await getDoc(doc(firestoreDb, 'users', user.uid));
+      const profile = snap.exists() ? snap.data() : {};
+
+      if (!isAdminRole(profile.role)) {
+        showToast('Halaman ini hanya untuk admin.', 'error');
+        setTimeout(() => window.location.href = 'dashboard.html', 900);
+        return;
+      }
+
+      state.user = user;
+      state.ready = true;
+      log('Admin terverifikasi. Migrasi siap digunakan.', 'ok');
+    }
+
+    function migrationContext() {
+      const oldUid = clean(oldUidInput.value);
+      const newUid = clean(newUidInput.value);
+      const newEmail = clean(newEmailInput.value).toLowerCase();
+
+      if (!oldUid || !newUid) {
+        throw new Error('UID lama dan UID baru wajib diisi.');
+      }
+
+      if (oldUid === newUid) {
+        throw new Error('UID lama dan UID baru tidak boleh sama.');
+      }
+
+      return {
+        oldUid,
+        newUid,
+        newEmail,
+        deleteOld: deleteOldInput.checked
+      };
+    }
+
+    async function docExists(pathParts) {
+      const snap = await getDoc(doc(firestoreDb, ...pathParts));
+      return snap.exists() ? { id: snap.id, ...snap.data() } : null;
+    }
+
+    async function copyProfileDoc(collectionName, ctx) {
+      const oldRef = doc(firestoreDb, collectionName, ctx.oldUid);
+      const newRef = doc(firestoreDb, collectionName, ctx.newUid);
+      const oldSnap = await getDoc(oldRef);
+
+      if (!oldSnap.exists()) {
+        log(`${collectionName}/${ctx.oldUid} tidak ada, dilewati.`, 'warn');
+        return 0;
+      }
+
+      const newSnap = await getDoc(newRef);
+      const oldData = oldSnap.data() || {};
+      const newData = newSnap.exists() ? newSnap.data() : {};
+      const email = ctx.newEmail || newData.email || oldData.email || '';
+
+      await setDoc(newRef, {
+        ...newData,
+        ...oldData,
+        uid: ctx.newUid,
+        email,
+        migrated_from_uid: ctx.oldUid,
+        migrated_at: serverTimestamp(),
+        updated_at: serverTimestamp()
+      }, { merge: true });
+
+      if (ctx.deleteOld) {
+        await deleteDoc(oldRef);
+      }
+
+      log(`${collectionName}: profil berhasil dipindahkan.`, 'ok');
+      return 1;
+    }
+
+    async function copyRecord(oldRef, newRef, ctx, label) {
+      const snap = await getDoc(oldRef);
+
+      if (!snap.exists()) return 0;
+
+      await setDoc(newRef, {
+        ...snap.data(),
+        uid: ctx.newUid,
+        player_uid: ctx.newUid,
+        athlete_uid: ctx.newUid,
+        siswa_uid: ctx.newUid,
+        migrated_from_uid: ctx.oldUid,
+        migrated_at: serverTimestamp(),
+        updated_at: serverTimestamp()
+      }, { merge: true });
+
+      if (ctx.deleteOld) {
+        await deleteDoc(oldRef);
+      }
+
+      log(`${label}: 1 record dipindahkan.`, 'ok');
+      return 1;
+    }
+
+    async function migrateAttendance(ctx) {
+      let count = 0;
+      const dates = await getDocs(collection(firestoreDb, 'attendance'));
+
+      for (const dateDoc of dates.docs) {
+        count += await copyRecord(
+          doc(firestoreDb, 'attendance', dateDoc.id, 'records', ctx.oldUid),
+          doc(firestoreDb, 'attendance', dateDoc.id, 'records', ctx.newUid),
+          ctx,
+          `attendance/${dateDoc.id}`
+        );
+      }
+
+      return count;
+    }
+
+    async function migrateMonthlyRoot(rootName, ctx) {
+      let count = 0;
+      const years = await getDocs(collection(firestoreDb, rootName));
+
+      for (const yearDoc of years.docs) {
+        const months = await getDocs(collection(firestoreDb, rootName, yearDoc.id, 'months'));
+
+        for (const monthDoc of months.docs) {
+          count += await copyRecord(
+            doc(firestoreDb, rootName, yearDoc.id, 'months', monthDoc.id, 'records', ctx.oldUid),
+            doc(firestoreDb, rootName, yearDoc.id, 'months', monthDoc.id, 'records', ctx.newUid),
+            ctx,
+            `${rootName}/${yearDoc.id}/${monthDoc.id}`
+          );
+        }
+      }
+
+      return count;
+    }
+
+    async function migrateReports(ctx) {
+      let count = 0;
+      const oldReportRef = doc(firestoreDb, 'reports', ctx.oldUid);
+      const newReportRef = doc(firestoreDb, 'reports', ctx.newUid);
+      const reportSnap = await getDoc(oldReportRef);
+
+      if (reportSnap.exists()) {
+        await setDoc(newReportRef, {
+          ...reportSnap.data(),
+          uid: ctx.newUid,
+          migrated_from_uid: ctx.oldUid,
+          migrated_at: serverTimestamp(),
+          updated_at: serverTimestamp()
+        }, { merge: true });
+        count += 1;
+      }
+
+      const items = await getDocs(collection(firestoreDb, 'reports', ctx.oldUid, 'items'));
+
+      for (const item of items.docs) {
+        await setDoc(doc(firestoreDb, 'reports', ctx.newUid, 'items', item.id), {
+          ...item.data(),
+          uid: ctx.newUid,
+          player_uid: ctx.newUid,
+          migrated_from_uid: ctx.oldUid,
+          migrated_at: serverTimestamp(),
+          updated_at: serverTimestamp()
+        }, { merge: true });
+
+        if (ctx.deleteOld) {
+          await deleteDoc(doc(firestoreDb, 'reports', ctx.oldUid, 'items', item.id));
+        }
+
+        count += 1;
+      }
+
+      if (ctx.deleteOld && reportSnap.exists()) {
+        await deleteDoc(oldReportRef);
+      }
+
+      if (count) log(`reports: ${count} data dipindahkan.`, 'ok');
+      return count;
+    }
+
+    async function migrateDocIdCollections(ctx) {
+      let count = 0;
+      const names = ['qr_cards', 'barcodes', 'evaluations'];
+
+      for (const name of names) {
+        count += await copyRecord(
+          doc(firestoreDb, name, ctx.oldUid),
+          doc(firestoreDb, name, ctx.newUid),
+          ctx,
+          name
+        );
+      }
+
+      return count;
+    }
+
+    async function migrateWhereUid(collectionName, ctx) {
+      const ids = new Set();
+      const fields = ['uid', 'player_uid', 'athlete_uid', 'siswa_uid', 'playerId'];
+      let count = 0;
+
+      for (const field of fields) {
+        const snap = await getDocs(query(collection(firestoreDb, collectionName), where(field, '==', ctx.oldUid)));
+
+        for (const item of snap.docs) {
+          if (ids.has(item.id)) continue;
+          ids.add(item.id);
+
+          await setDoc(doc(firestoreDb, collectionName, item.id), {
+            ...item.data(),
+            uid: ctx.newUid,
+            player_uid: ctx.newUid,
+            athlete_uid: ctx.newUid,
+            siswa_uid: ctx.newUid,
+            playerId: ctx.newUid,
+            migrated_from_uid: ctx.oldUid,
+            migrated_at: serverTimestamp(),
+            updated_at: serverTimestamp()
+          }, { merge: true });
+
+          count += 1;
+        }
+      }
+
+      if (count) log(`${collectionName}: ${count} dokumen field UID diperbarui.`, 'ok');
+      return count;
+    }
+
+    async function previewData() {
+      try {
+        const ctx = migrationContext();
+        summaryList.innerHTML = '';
+        logBox.innerHTML = '';
+
+        const checks = [
+          ['users lama', await docExists(['users', ctx.oldUid])],
+          ['players lama', await docExists(['players', ctx.oldUid])],
+          ['users baru', await docExists(['users', ctx.newUid])],
+          ['players baru', await docExists(['players', ctx.newUid])]
+        ];
+
+        summaryList.innerHTML = checks.map(([label, data]) => `
+          <div class="item">
+            <span>${label}</span>
+            <small class="${data ? 'ok' : 'warn'}">${data ? 'ada' : 'tidak ada'}</small>
+          </div>
+        `).join('');
+
+        showToast('Cek data selesai.');
+      } catch (error) {
+        showToast(error.message, 'error');
+      }
+    }
+
+    async function runMigration(event) {
+      event.preventDefault();
+
+      if (!state.ready) {
+        showToast('Admin belum terverifikasi.', 'error');
+        return;
+      }
+
+      let ctx;
+
+      try {
+        ctx = migrationContext();
+      } catch (error) {
+        showToast(error.message, 'error');
+        return;
+      }
+
+      const confirmed = confirm([
+        'Jalankan migrasi data akun?',
+        '',
+        `UID lama: ${ctx.oldUid}`,
+        `UID baru: ${ctx.newUid}`,
+        '',
+        'Pastikan akun baru sudah dibuat dan bisa login.'
+      ].join('\n'));
+
+      if (!confirmed) return;
+
+      setLoading(true);
+      logBox.innerHTML = '';
+
+      try {
+        let total = 0;
+
+        total += await copyProfileDoc('users', ctx);
+        total += await copyProfileDoc('players', ctx);
+        total += await migrateMonthlyRoot('spp_payments', ctx);
+        total += await migrateMonthlyRoot('payment_requests', ctx);
+        total += await migrateAttendance(ctx);
+        total += await migrateReports(ctx);
+        total += await migrateDocIdCollections(ctx);
+        total += await migrateWhereUid('raport_siswa', ctx);
+
+        log(`Migrasi selesai. Total operasi data: ${total}.`, 'ok');
+        showToast('Migrasi selesai.');
+      } catch (error) {
+        console.error(error);
+        log(`Error: ${error.message}`, 'bad');
+        showToast('Migrasi gagal. Cek log di kanan.', 'error');
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    previewBtn.addEventListener('click', previewData);
+    form.addEventListener('submit', runMigration);
+
+    onAuthStateChanged(auth, requireAdmin);
+  </script>
+</body>
+</html>

@@ -1,0 +1,2300 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Profil Pemain Premium - SSB TRFL</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    :root {
+      --primary: #00c853;
+      --primary-dark: #006b3c;
+      --primary-soft: #e8fff1;
+      --gold: #ffd166;
+      --gold-dark: #b88700;
+      --blue: #2563eb;
+      --red: #ef4444;
+      --dark: #07130d;
+      --dark-2: #0c2015;
+      --muted: #64748b;
+      --line: #d9eadf;
+      --card: rgba(255, 255, 255, 0.92);
+      --glass: rgba(255, 255, 255, 0.13);
+      --shadow: 0 24px 70px rgba(0, 61, 33, 0.18);
+      --shadow-soft: 0 14px 40px rgba(0, 61, 33, 0.12);
+      --radius: 26px;
+      --radius-sm: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--dark);
+      background:
+        radial-gradient(circle at 10% 10%, rgba(0, 200, 83, 0.18), transparent 32%),
+        radial-gradient(circle at 92% 18%, rgba(255, 209, 102, 0.22), transparent 26%),
+        linear-gradient(135deg, #f7fff9 0%, #ecf7ef 48%, #eef5ff 100%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      font-family: inherit;
+    }
+
+    .topbar {
+      min-height: 112px;
+      padding: 22px 34px;
+      color: #fff;
+      background:
+        linear-gradient(135deg, rgba(0, 80, 42, 0.96), rgba(0, 164, 80, 0.92)),
+        url("data:image/svg+xml,%3Csvg width='120' height='120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 60h120M60 0v120' stroke='rgba(255,255,255,.08)' stroke-width='2'/%3E%3Ccircle cx='60' cy='60' r='28' fill='none' stroke='rgba(255,255,255,.08)' stroke-width='2'/%3E%3C/svg%3E");
+      box-shadow: 0 12px 36px rgba(0, 83, 44, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .brand-logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 0 30px rgba(255,255,255,.1);
+      overflow: hidden;
+    }
+
+    .brand-logo i {
+      font-size: 32px;
+      color: var(--gold);
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: clamp(24px, 3vw, 36px);
+      font-weight: 900;
+      letter-spacing: -0.6px;
+    }
+
+    .brand-text p {
+      margin: 8px 0 0;
+      opacity: 0.86;
+      font-size: 15px;
+      letter-spacing: 0.3px;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      border: 0;
+      cursor: pointer;
+      border-radius: 16px;
+      padding: 13px 18px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: 0.22s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: #fff;
+      color: var(--primary-dark);
+      box-shadow: 0 12px 30px rgba(255,255,255,.16);
+    }
+
+    .btn-green {
+      background: linear-gradient(135deg, var(--primary), #0ea65c);
+      color: #fff;
+      box-shadow: 0 16px 34px rgba(0, 200, 83, 0.26);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #f59e0b);
+      color: #3b2500;
+      box-shadow: 0 16px 34px rgba(245, 158, 11, 0.18);
+    }
+
+    .btn-dark {
+      background: linear-gradient(135deg, #10251a, #07130d);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,.32);
+      color: #fff;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .page {
+      width: min(1380px, 94vw);
+      margin: 34px auto 60px;
+    }
+
+    .selector-card {
+      background: rgba(255,255,255,.82);
+      border: 1px solid rgba(0, 107, 60, .12);
+      border-radius: 22px;
+      box-shadow: var(--shadow-soft);
+      padding: 18px;
+      margin-bottom: 22px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      backdrop-filter: blur(14px);
+    }
+
+    .selector-card.active {
+      display: flex;
+    }
+
+    .selector-card label {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+      display: block;
+      margin-bottom: 7px;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+    }
+
+    .selector-card select {
+      width: min(480px, 78vw);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 15px;
+      background: #fff;
+      color: var(--dark);
+      outline: none;
+      font-weight: 700;
+    }
+
+    .profile-hero {
+      position: relative;
+      border-radius: 34px;
+      overflow: hidden;
+      min-height: 460px;
+      color: #fff;
+      box-shadow: var(--shadow);
+      background:
+        radial-gradient(circle at 82% 22%, rgba(255, 209, 102, .26), transparent 24%),
+        linear-gradient(135deg, rgba(0, 77, 36, .98), rgba(4, 125, 69, .96));
+    }
+
+    .profile-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        url("data:image/svg+xml,%3Csvg width='260' height='260' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='rgba(255,255,255,.08)' stroke-width='3'%3E%3Crect x='20' y='20' width='220' height='220' rx='18'/%3E%3Ccircle cx='130' cy='130' r='52'/%3E%3Cpath d='M0 130h260M130 0v260'/%3E%3C/g%3E%3C/svg%3E");
+      opacity: .85;
+    }
+
+    .profile-hero::after {
+      content: "SSB";
+      position: absolute;
+      right: 30px;
+      bottom: -42px;
+      font-size: clamp(110px, 17vw, 220px);
+      line-height: .8;
+      font-weight: 1000;
+      letter-spacing: -9px;
+      color: rgba(255,255,255,.07);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 28px;
+      padding: 38px;
+      align-items: center;
+    }
+
+    .player-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .avatar-wrap {
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      padding: 8px;
+      background: linear-gradient(135deg, #fff, var(--gold), rgba(255,255,255,.76));
+      box-shadow: 0 24px 60px rgba(0,0,0,.22);
+      position: relative;
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background:
+        linear-gradient(135deg, rgba(255,255,255,.88), rgba(255,255,255,.18)),
+        linear-gradient(135deg, #0b7a43, #063f24);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      border: 7px solid rgba(0, 75, 36, 0.9);
+      color: #fff;
+      font-size: 70px;
+      font-weight: 1000;
+      text-transform: uppercase;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform-origin: center;
+      will-change: transform;
+    }
+
+    .photo-position-grid {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+
+    .photo-position-preview {
+      width:150px;
+      height:150px;
+      border-radius:50%;
+      overflow:hidden;
+      border:6px solid var(--gold);
+      background:#0b7a43;
+      display:grid;
+      place-items:center;
+      color:#fff;
+      font-weight:1000;
+      font-size:42px;
+      margin-top:6px;
+    }
+
+    .photo-position-preview img {
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+      transform-origin:center;
+      will-change:transform;
+    }
+
+    .jersey-number {
+      position: absolute;
+      right: 8px;
+      bottom: 12px;
+      min-width: 78px;
+      height: 78px;
+      padding: 0 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), #f59e0b);
+      color: #2b1b00;
+      border: 6px solid rgba(255,255,255,.92);
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      font-weight: 1000;
+      box-shadow: 0 12px 30px rgba(0,0,0,.24);
+    }
+
+    .status-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .pill {
+      padding: 9px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-active {
+      background: rgba(34, 197, 94, .16);
+      border: 1px solid rgba(34, 197, 94, .38);
+      color: #d9ffe9;
+    }
+
+    .pill-warning {
+      background: rgba(255, 209, 102, .16);
+      border: 1px solid rgba(255, 209, 102, .45);
+      color: #fff3c7;
+    }
+
+    .player-main {
+      min-width: 0;
+    }
+
+    .club-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 13px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.18);
+      color: rgba(255,255,255,.88);
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .player-name {
+      margin: 0;
+      font-size: clamp(38px, 6vw, 76px);
+      line-height: .95;
+      font-weight: 1000;
+      letter-spacing: -2.6px;
+      text-shadow: 0 12px 32px rgba(0,0,0,.2);
+    }
+
+    .player-meta {
+      margin-top: 18px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .meta-chip {
+      padding: 12px 15px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.13);
+      border: 1px solid rgba(255,255,255,.2);
+      font-weight: 800;
+      color: rgba(255,255,255,.94);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-actions {
+      margin-top: 28px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .rating-line {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(120px, 1fr));
+      gap: 14px;
+    }
+
+    .rating-card {
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 20px;
+      padding: 16px;
+      backdrop-filter: blur(12px);
+    }
+
+    .rating-card span {
+      color: rgba(255,255,255,.72);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .7px;
+    }
+
+    .rating-card strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 30px;
+      font-weight: 1000;
+      color: #fff;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 22px;
+      margin-top: 24px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid rgba(0, 107, 60, .10);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+      backdrop-filter: blur(14px);
+    }
+
+    .panel-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .panel-title h2 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 1000;
+      letter-spacing: -.4px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      color: #0b2d1c;
+    }
+
+    .panel-title h2 i {
+      color: var(--primary);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .info-item {
+      padding: 16px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #fff, #f7fff9);
+      border: 1px solid var(--line);
+    }
+
+    .info-item small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .6px;
+      margin-bottom: 8px;
+    }
+
+    .info-item strong {
+      display: block;
+      color: var(--dark);
+      font-size: 16px;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .performance-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .bar-row {
+      display: grid;
+      gap: 8px;
+    }
+
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 900;
+      color: #153823;
+    }
+
+    .bar {
+      height: 13px;
+      border-radius: 999px;
+      background: #e7f3eb;
+      overflow: hidden;
+      border: 1px solid #d6eadc;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--gold));
+      min-width: 3%;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .skill {
+      padding: 10px 13px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border: 1px solid #c9f5d7;
+      color: var(--primary-dark);
+      font-weight: 900;
+      font-size: 13px;
+    }
+
+    .achievement-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .achievement {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 14px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #fffdf2, #fff);
+      border: 1px solid #f7e5a8;
+    }
+
+    .achievement i {
+      color: var(--gold-dark);
+      font-size: 22px;
+      margin-top: 2px;
+    }
+
+    .achievement strong {
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .achievement span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .empty-state,
+    .loading-state,
+    .error-state {
+      min-height: 420px;
+      border-radius: 32px;
+      background: rgba(255,255,255,.84);
+      border: 1px solid rgba(0, 107, 60, .12);
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      place-items: center;
+      padding: 36px;
+      text-align: center;
+    }
+
+    .state-box {
+      max-width: 650px;
+    }
+
+    .state-icon {
+      width: 96px;
+      height: 96px;
+      border-radius: 30px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 18px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      font-size: 38px;
+      box-shadow: 0 20px 46px rgba(0, 132, 70, .24);
+    }
+
+    .state-box h2 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      font-weight: 1000;
+      letter-spacing: -.8px;
+    }
+
+    .state-box p {
+      margin: 0 auto 22px;
+      color: var(--muted);
+      line-height: 1.65;
+      max-width: 560px;
+    }
+
+    .spinner {
+      width: 60px;
+      height: 60px;
+      border: 5px solid #dff2e6;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin .9s linear infinite;
+      margin: 0 auto 18px;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 20, 11, .72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal {
+      width: min(820px, 96vw);
+      max-height: 92vh;
+      overflow: hidden;
+      background: #fff;
+      border-radius: 28px;
+      box-shadow: 0 30px 90px rgba(0,0,0,.35);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      padding: 22px 24px;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 1000;
+    }
+
+    .modal-close {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 0;
+      cursor: pointer;
+      background: rgba(255,255,255,.18);
+      color: #fff;
+      font-size: 18px;
+    }
+
+    .modal-body {
+      padding: 24px;
+      overflow: auto;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .form-group {
+      display: grid;
+      gap: 8px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-group label {
+      font-size: 13px;
+      color: #315442;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    .form-control {
+      width: 100%;
+      border: 1px solid #d5e8db;
+      border-radius: 15px;
+      padding: 13px 14px;
+      outline: none;
+      font-size: 15px;
+      background: #fbfffc;
+      color: var(--dark);
+      transition: .18s ease;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(0,200,83,.12);
+    }
+
+    .form-control:disabled {
+      background: #f1f5f9;
+      color: #94a3b8;
+    }
+
+    textarea.form-control {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .upload-box {
+      border: 2px dashed rgba(245,158,11,.55);
+      background:
+        linear-gradient(145deg, #fffdf3, #f6fff8);
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: .2s ease;
+      box-shadow: 0 14px 34px rgba(245,158,11,.10);
+    }
+
+    .upload-box:hover {
+      background:
+        linear-gradient(145deg, #fff8dc, #edfff2);
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .upload-box i {
+      font-size: 38px;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .upload-box strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .upload-box small {
+      color: var(--muted);
+    }
+
+    .file-name {
+      margin-top: 9px;
+      color: var(--primary-dark);
+      font-weight: 900;
+      word-break: break-word;
+    }
+
+    .modal-footer {
+      padding: 18px 24px;
+      border-top: 1px solid #e5eee8;
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      background: #f8fff9;
+    }
+
+    .toast {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      max-width: 380px;
+      z-index: 200;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 18px 50px rgba(0,0,0,.18);
+      border-left: 6px solid var(--primary);
+      padding: 15px 16px;
+      display: none;
+      align-items: flex-start;
+      gap: 12px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .toast.active {
+      display: flex;
+    }
+
+    .toast.error {
+      border-left-color: var(--red);
+    }
+
+    .toast.warning {
+      border-left-color: var(--gold);
+    }
+
+    .toast i {
+      margin-top: 2px;
+      color: var(--primary);
+    }
+
+    .toast.error i {
+      color: var(--red);
+    }
+
+    .toast.warning i {
+      color: var(--gold-dark);
+    }
+
+    @media (max-width: 980px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .player-meta,
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .rating-line {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .selector-card {
+        align-items: stretch;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        padding: 18px;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .top-actions {
+        justify-content: stretch;
+      }
+
+      .top-actions .btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .hero-content {
+        padding: 24px;
+      }
+
+      .avatar-wrap {
+        width: 190px;
+        height: 190px;
+      }
+
+      .jersey-number {
+        width: 66px;
+        height: 66px;
+        font-size: 24px;
+      }
+
+      .rating-line,
+      .info-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .player-name {
+        letter-spacing: -1.2px;
+      }
+
+      .modal-footer {
+        flex-direction: column;
+      }
+
+      .modal-footer .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="mobile_production.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">
+        <i class="fa-solid fa-shield-halved"></i>
+      </div>
+      <div class="brand-text">
+        <h1>Profil Pemain</h1>
+        <p>SSB TRFL MOJANG TANGSEL SC</p>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn btn-outline" id="refreshBtn" type="button">
+        <i class="fa-solid fa-rotate-right"></i> Refresh
+      </button>
+      <a href="dashboard.html" class="btn btn-primary">
+        <i class="fa-solid fa-arrow-left"></i> Kembali ke Dashboard
+      </a>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="selector-card" id="selectorCard">
+      <div>
+        <label for="playerSelect">Pilih Pemain</label>
+        <select id="playerSelect"></select>
+      </div>
+      <button class="btn btn-green" id="addDemoBtn" type="button">
+        <i class="fa-solid fa-user-plus"></i> Buat Data Pemain Contoh
+      </button>
+    </section>
+
+    <section id="app">
+      <div class="loading-state">
+        <div class="state-box">
+          <div class="spinner"></div>
+          <h2>Memuat Profil Pemain...</h2>
+          <p>Sedang membaca data pemain dari Firestore.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="editModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-pen-to-square"></i> Edit Profil Pemain</h3>
+        <button class="modal-close" id="closeModalBtn" type="button">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <form id="editForm">
+          <div class="form-grid">
+            <div class="form-group full">
+              <label>Upload Foto Profil Baru</label>
+              <div class="upload-box" id="uploadBox">
+                <i class="fa-solid fa-camera-retro"></i>
+                <strong>Klik di sini untuk pilih foto baru</strong>
+                <small>Foto akan masuk ke Google Drive. Setelah upload, geser posisi foto agar wajah pas di profil.</small>
+                <div class="file-name" id="fileName">Belum ada file dipilih</div>
+              </div>
+              <input id="editFoto" type="file" accept=".jpg,.jpeg,.png,.webp" style="display:none" />
+            </div>
+
+            <div class="form-group full">
+              <label>Atur Posisi Foto Profil</label>
+              <div class="photo-position-grid">
+                <div>
+                  <label for="fotoPosX">Geser Kiri / Kanan</label>
+                  <input id="fotoPosX" type="range" min="0" max="100" value="50">
+                </div>
+                <div>
+                  <label for="fotoPosY">Geser Atas / Bawah</label>
+                  <input id="fotoPosY" type="range" min="0" max="100" value="50">
+                </div>
+              </div>
+              <div class="photo-position-preview" id="fotoPositionPreview"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="editNama">Nama Pemain</label>
+              <input id="editNama" class="form-control" type="text" required />
+            </div>
+
+            <div class="form-group">
+              <label for="editNomor">Nomor Punggung</label>
+              <input id="editNomor" class="form-control" type="number" min="0" max="999" />
+            </div>
+
+            <div class="form-group">
+              <label for="editPosisi">Posisi</label>
+              <select id="editPosisi" class="form-control">
+                <option value="">Pilih Posisi</option>
+                <option value="Kiper">Kiper</option>
+                <option value="Bek">Bek</option>
+                <option value="Gelandang">Gelandang</option>
+                <option value="Penyerang">Penyerang</option>
+                <option value="Winger">Winger</option>
+                <option value="Striker">Striker</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="editTanggalLahir">Tanggal Lahir</label>
+              <input id="editTanggalLahir" class="form-control" type="date" />
+            </div>
+
+            <div class="form-group">
+              <label for="editTinggi">Tinggi Badan</label>
+              <input id="editTinggi" class="form-control" type="number" placeholder="cm" />
+            </div>
+
+            <div class="form-group">
+              <label for="editBerat">Berat Badan</label>
+              <input id="editBerat" class="form-control" type="number" placeholder="kg" />
+            </div>
+
+            <div class="form-group">
+              <label for="editKaki">Kaki Dominan</label>
+              <select id="editKaki" class="form-control">
+                <option value="">Pilih</option>
+                <option value="Kanan">Kanan</option>
+                <option value="Kiri">Kiri</option>
+                <option value="Keduanya">Keduanya</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="editKelas">Kelas / Kelompok</label>
+              <input id="editKelas" class="form-control" type="text" placeholder="U-10 / U-12 / U-15" />
+            </div>
+
+            <div class="form-group">
+              <label for="editEmail">Email</label>
+              <input id="editEmail" class="form-control" type="email" disabled />
+            </div>
+
+            <div class="form-group">
+              <label for="editWhatsapp">WhatsApp</label>
+              <input id="editWhatsapp" class="form-control" type="text" placeholder="08xxxxxxxxxx" />
+            </div>
+
+            <div class="form-group">
+              <label for="editNamaWali">Nama Wali</label>
+              <input id="editNamaWali" class="form-control" type="text" />
+            </div>
+
+            <div class="form-group">
+              <label for="editTelpWali">Telepon Wali</label>
+              <input id="editTelpWali" class="form-control" type="text" />
+            </div>
+
+            <div class="form-group">
+              <label for="editStatus">Status Pemain</label>
+              <select id="editStatus" class="form-control staff-only">
+                <option value="aktif">Aktif</option>
+                <option value="pending">Pending</option>
+                <option value="nonaktif">Nonaktif</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="editSpp">Status SPP</label>
+              <select id="editSpp" class="form-control staff-only">
+                <option value="lunas">Lunas</option>
+                <option value="aktif">Aktif</option>
+                <option value="belum_lunas">Belum Lunas</option>
+                <option value="pending">Pending</option>
+              </select>
+            </div>
+
+            <div class="form-group full">
+              <label for="editAlamat">Alamat</label>
+              <textarea id="editAlamat" class="form-control" placeholder="Alamat lengkap"></textarea>
+            </div>
+
+            <div class="form-group full">
+              <label for="editSkills">Skill Unggulan</label>
+              <input id="editSkills" class="form-control" type="text" placeholder="Contoh: Dribbling, Passing, Shooting" />
+            </div>
+
+          </div>
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-dark" id="cancelModalBtn" type="button">Batal</button>
+        <button class="btn btn-green" id="saveBtn" type="button">
+          <i class="fa-solid fa-floppy-disk"></i> Simpan Perubahan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">
+    <i class="fa-solid fa-circle-info"></i>
+    <div id="toastText">Pesan</div>
+  </div>
+
+  <script type="module">
+    import {
+      auth,
+      firestoreDb,
+      collection,
+      doc,
+      getDoc,
+      setDoc,
+      updateDoc,
+      onSnapshot,
+      serverTimestamp,
+      onAuthStateChanged
+    } from './firebase_config.js';
+    import { uploadFileToDrive, driveImageUrl } from './drive_storage.js';
+
+    const app = document.getElementById('app');
+    const selectorCard = document.getElementById('selectorCard');
+    const playerSelect = document.getElementById('playerSelect');
+    const addDemoBtn = document.getElementById('addDemoBtn');
+    const refreshBtn = document.getElementById('refreshBtn');
+
+    const editModal = document.getElementById('editModal');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const cancelModalBtn = document.getElementById('cancelModalBtn');
+    const saveBtn = document.getElementById('saveBtn');
+    const editForm = document.getElementById('editForm');
+    const uploadBox = document.getElementById('uploadBox');
+    const editFoto = document.getElementById('editFoto');
+    const fileName = document.getElementById('fileName');
+
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toastText');
+
+    const state = {
+      user: null,
+      userProfile: null,
+      role: 'guest',
+      targetId: null,
+      targetPlayer: null,
+      players: [],
+      selectedFile: null,
+      selectedPreviewUrl: null,
+      unsubscribePlayers: null
+    };
+
+    function getParam(name) {
+      return new URLSearchParams(window.location.search).get(name);
+    }
+
+    function cleanId(value) {
+      return String(value || '').trim().replace(/[\/#[\]?]/g, '_');
+    }
+
+    function escapeHTML(value) {
+      return String(value ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+
+    function safe(value, fallback = '-') {
+      const text = String(value ?? '').trim();
+      return text || fallback;
+    }
+
+    function normalizeRole(value) {
+      const role = String(value || '').toLowerCase();
+      if (['admin', 'superadmin', 'owner'].includes(role)) return 'admin';
+      if (['coach', 'pelatih'].includes(role)) return 'coach';
+      if (['player', 'siswa', 'pemain'].includes(role)) return 'player';
+      return 'guest';
+    }
+
+    function isStaff() {
+      return ['admin', 'coach'].includes(state.role);
+    }
+
+    function canEditCurrentProfile() {
+      if (!state.user || !state.targetId) return false;
+      return isStaff() || state.user.uid === state.targetId;
+    }
+
+    function normalizeStatusText(status) {
+      const value = String(status || 'aktif').toLowerCase();
+      if (value === 'aktif' || value === 'active') return 'Aktif';
+      if (value === 'pending') return 'Pending';
+      if (value === 'nonaktif' || value === 'inactive' || value === 'blocked') return 'Nonaktif';
+      return safe(status, 'Aktif');
+    }
+
+    function normalizeSppText(status) {
+      const value = String(status || '').toLowerCase();
+      if (value === 'lunas') return 'Lunas';
+      if (value === 'aktif') return 'Aktif';
+      if (value === 'belum_lunas') return 'Belum Lunas';
+      if (value === 'pending') return 'Pending';
+      return safe(status, 'Belum Ada');
+    }
+
+    function firstName(name) {
+      return safe(name, 'Pemain').split(' ')[0];
+    }
+
+    function initials(name) {
+      const words = safe(name, 'Pemain').split(/\s+/).filter(Boolean);
+      const first = words[0]?.[0] || 'P';
+      const second = words[1]?.[0] || '';
+      return (first + second).toUpperCase();
+    }
+
+    function ageFromBirthdate(dateValue) {
+      if (!dateValue) return '-';
+      const date = new Date(dateValue);
+      if (Number.isNaN(date.getTime())) return '-';
+      const now = new Date();
+      let age = now.getFullYear() - date.getFullYear();
+      const monthDiff = now.getMonth() - date.getMonth();
+      if (monthDiff < 0 || (monthDiff === 0 && now.getDate() < date.getDate())) age--;
+      return age > 0 ? `${age} Tahun` : '-';
+    }
+
+    function formatDate(dateValue) {
+      if (!dateValue) return '-';
+      const date = new Date(dateValue);
+      if (Number.isNaN(date.getTime())) return safe(dateValue);
+      return date.toLocaleDateString('id-ID', {
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric'
+      });
+    }
+
+    function clampNumber(value, fallback = 0, min = 0, max = 100) {
+      const number = Number(value);
+      if (Number.isNaN(number)) return fallback;
+      return Math.min(max, Math.max(min, number));
+    }
+
+    function getStats(player) {
+      const stats = player.stats || {};
+      return {
+        rating: clampNumber(stats.rating ?? player.rating ?? 82, 82, 0, 100),
+        speed: clampNumber(stats.speed ?? player.speed ?? 78, 78, 0, 100),
+        shooting: clampNumber(stats.shooting ?? player.shooting ?? 74, 74, 0, 100),
+        passing: clampNumber(stats.passing ?? player.passing ?? 80, 80, 0, 100),
+        dribbling: clampNumber(stats.dribbling ?? player.dribbling ?? 79, 79, 0, 100),
+        defending: clampNumber(stats.defending ?? player.defending ?? 70, 70, 0, 100),
+        attendance: clampNumber(stats.attendance ?? player.attendance ?? 90, 90, 0, 100),
+        training: clampNumber(stats.training ?? player.training ?? 88, 88, 0, 100),
+        goals: clampNumber(stats.goals ?? player.goals ?? 0, 0, 0, 999),
+        assists: clampNumber(stats.assists ?? player.assists ?? 0, 0, 0, 999),
+        matches: clampNumber(stats.matches ?? player.matches ?? 0, 0, 0, 999)
+      };
+    }
+
+    function getSkills(player) {
+      if (Array.isArray(player.skills)) return player.skills.filter(Boolean);
+      if (typeof player.skills === 'string') {
+        return player.skills.split(',').map(item => item.trim()).filter(Boolean);
+      }
+      return ['Disiplin', 'Kerja Sama', 'Passing', 'Ball Control'];
+    }
+
+    function getAchievements(player) {
+      if (Array.isArray(player.achievements) && player.achievements.length) {
+        return player.achievements;
+      }
+
+      return [
+        {
+          title: 'Profil Aktif',
+          desc: 'Pemain sudah terdaftar di sistem akademi.'
+        },
+        {
+          title: 'Siap Bertanding',
+          desc: 'Data pemain siap digunakan untuk absensi, raport, SPP, dan kartu atlet.'
+        }
+      ];
+    }
+
+    function showToast(message, type = 'info') {
+      toast.className = `toast active ${type}`;
+      toastText.textContent = message;
+
+      const icon = toast.querySelector('i');
+      icon.className = 'fa-solid fa-circle-info';
+      if (type === 'error') icon.className = 'fa-solid fa-triangle-exclamation';
+      if (type === 'warning') icon.className = 'fa-solid fa-circle-exclamation';
+      if (type === 'success') icon.className = 'fa-solid fa-circle-check';
+
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => {
+        toast.className = 'toast';
+      }, 4200);
+    }
+
+    function showLoading(title = 'Memuat Profil Pemain...', text = 'Sedang membaca data pemain dari Firestore.') {
+      selectorCard.classList.remove('active');
+      app.innerHTML = `
+        <div class="loading-state">
+          <div class="state-box">
+            <div class="spinner"></div>
+            <h2>${escapeHTML(title)}</h2>
+            <p>${escapeHTML(text)}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function showLocked() {
+      selectorCard.classList.remove('active');
+      app.innerHTML = `
+        <div class="error-state">
+          <div class="state-box">
+            <div class="state-icon">
+              <i class="fa-solid fa-lock"></i>
+            </div>
+            <h2>Belum Login</h2>
+            <p>Silakan login terlebih dahulu agar bisa membuka profil pemain.</p>
+            <a href="index.html" class="btn btn-green">
+              <i class="fa-solid fa-right-to-bracket"></i> Login
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    function showError(title, message, showSeed = false) {
+      app.innerHTML = `
+        <div class="error-state">
+          <div class="state-box">
+            <div class="state-icon" style="background: linear-gradient(135deg, #ef4444, #991b1b);">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h2>${escapeHTML(title)}</h2>
+            <p>${escapeHTML(message)}</p>
+            <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+              ${showSeed ? `
+                <button class="btn btn-gold" id="seedFromErrorBtn" type="button">
+                  <i class="fa-solid fa-user-plus"></i> Buat Data Pemain Contoh
+                </button>
+              ` : ''}
+              <button class="btn btn-green" id="retryBtn" type="button">
+                <i class="fa-solid fa-rotate-right"></i> Coba Lagi
+              </button>
+              <a href="dashboard.html" class="btn btn-dark">
+                <i class="fa-solid fa-arrow-left"></i> Dashboard
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const retryBtn = document.getElementById('retryBtn');
+      if (retryBtn) retryBtn.addEventListener('click', startApp);
+
+      const seedFromErrorBtn = document.getElementById('seedFromErrorBtn');
+      if (seedFromErrorBtn) seedFromErrorBtn.addEventListener('click', seedDemoPlayers);
+    }
+
+    function showEmptyPlayers() {
+      selectorCard.classList.add('active');
+      playerSelect.innerHTML = '<option>Belum ada data pemain</option>';
+
+      app.innerHTML = `
+        <div class="empty-state">
+          <div class="state-box">
+            <div class="state-icon">
+              <i class="fa-solid fa-users"></i>
+            </div>
+            <h2>Belum Ada Data Pemain</h2>
+            <p>Collection <b>players</b> di Firestore masih kosong. Klik tombol di bawah untuk membuat data contoh premium terlebih dahulu.</p>
+            <button class="btn btn-gold" id="seedEmptyBtn" type="button">
+              <i class="fa-solid fa-user-plus"></i> Buat Data Pemain Contoh
+            </button>
+          </div>
+        </div>
+      `;
+
+      const seedEmptyBtn = document.getElementById('seedEmptyBtn');
+      if (seedEmptyBtn) seedEmptyBtn.addEventListener('click', seedDemoPlayers);
+    }
+
+    async function getUserProfile(uid) {
+      const snap = await getDoc(doc(firestoreDb, 'users', uid));
+      if (!snap.exists()) return null;
+      return { id: snap.id, ...snap.data() };
+    }
+
+    async function ensureOwnPlayerProfile(user) {
+      const playerRef = doc(firestoreDb, 'players', user.uid);
+      const existing = await getDoc(playerRef);
+
+      if (existing.exists()) {
+        return { id: existing.id, ...existing.data() };
+      }
+
+      const email = String(user.email || '').trim().toLowerCase();
+      const nama = email ? email.split('@')[0].replace(/[._-]+/g, ' ').replace(/\b\w/g, c => c.toUpperCase()) : 'Pemain Baru';
+
+      const payload = {
+        uid: user.uid,
+        email,
+        nama,
+        role: 'player',
+        status: 'pending',
+        status_spp: 'pending',
+        posisi: 'Pemain',
+        nomor_punggung: '-',
+        kelas: '-',
+        created_at: serverTimestamp(),
+        updated_at: serverTimestamp()
+      };
+
+      await setDoc(playerRef, payload, { merge: true });
+      return { id: user.uid, ...payload };
+    }
+
+    async function loadPlayerById(playerId) {
+      const id = cleanId(playerId);
+      state.targetId = id;
+
+      const playerSnap = await getDoc(doc(firestoreDb, 'players', id));
+
+      if (!playerSnap.exists()) {
+        if (state.user && id === state.user.uid) {
+          const created = await ensureOwnPlayerProfile(state.user);
+          renderPlayer(created);
+          return;
+        }
+
+        showError(
+          'Data Profil Tidak Ditemukan',
+          'Dokumen pemain belum ada di collection players. Untuk admin, buat data pemain dulu atau jalankan migrasi dari Realtime Database.',
+          isStaff()
+        );
+        return;
+      }
+
+      renderPlayer({ id: playerSnap.id, ...playerSnap.data() });
+    }
+
+    function listenPlayersForStaff() {
+      selectorCard.classList.add('active');
+      showLoading('Memuat Daftar Pemain...', 'Admin/coach dapat memilih profil pemain dari daftar Firestore.');
+
+      if (state.unsubscribePlayers) {
+        state.unsubscribePlayers();
+        state.unsubscribePlayers = null;
+      }
+
+      let finished = false;
+      const timeout = setTimeout(() => {
+        if (!finished) {
+          showError(
+            'Memuat Terlalu Lama',
+            'Biasanya karena Firestore Rules belum dipublish, akun belum role admin aktif, atau koneksi lambat.',
+            true
+          );
+        }
+      }, 12000);
+
+      state.unsubscribePlayers = onSnapshot(
+        collection(firestoreDb, 'players'),
+        (snapshot) => {
+          clearTimeout(timeout);
+          finished = true;
+
+          const rows = [];
+          snapshot.forEach(item => {
+            rows.push({ id: item.id, ...item.data() });
+          });
+
+          rows.sort((a, b) => safe(a.nama || a.name, '').localeCompare(safe(b.nama || b.name, '')));
+
+          state.players = rows;
+
+          if (!rows.length) {
+            showEmptyPlayers();
+            return;
+          }
+
+          renderPlayerSelector(rows);
+
+          const paramId = getParam('uid') || getParam('id') || getParam('playerId');
+          const selected = rows.find(item => item.id === paramId) || rows[0];
+          state.targetId = selected.id;
+          renderPlayer(selected);
+        },
+        (error) => {
+          clearTimeout(timeout);
+          finished = true;
+          console.error(error);
+          showError(
+            'Gagal Membaca Data Pemain',
+            'Akses ditolak atau rules Firestore belum sesuai. Pastikan akun admin sudah ada di users/{UID} dengan role admin dan status aktif.',
+            true
+          );
+        }
+      );
+    }
+
+    function renderPlayerSelector(players) {
+      selectorCard.classList.add('active');
+
+      playerSelect.innerHTML = players.map(player => {
+        const name = safe(player.nama || player.name, 'Tanpa Nama');
+        const pos = safe(player.posisi || player.position, 'Pemain');
+        return `<option value="${escapeHTML(player.id)}">${escapeHTML(name)} - ${escapeHTML(pos)}</option>`;
+      }).join('');
+
+      if (state.targetId) {
+        playerSelect.value = state.targetId;
+      }
+
+      playerSelect.onchange = () => {
+        const selectedId = playerSelect.value;
+        const selected = state.players.find(item => item.id === selectedId);
+        if (selected) {
+          state.targetId = selected.id;
+          renderPlayer(selected);
+        }
+      };
+    }
+
+    function getAvatarHTML(player) {
+      const photo = getPlayerPhotoUrl(player);
+      const name = safe(player.nama || player.name, 'Pemain');
+      const posX = clampPhotoPosition(player.foto_position_x ?? player.photo_position_x ?? 50);
+      const posY = clampPhotoPosition(player.foto_position_y ?? player.photo_position_y ?? 50);
+
+      if (photo.startsWith('http') || photo.startsWith('data:image')) {
+        return `<img src="${escapeHTML(photo)}" alt="${escapeHTML(name)}" style="${getPhotoCropStyle(posX, posY)}" onerror="this.remove()">`;
+      }
+
+      return escapeHTML(initials(name));
+    }
+
+    function extractDriveFileId(value) {
+      const text = String(value || '').trim();
+      if (!text) return '';
+      const patterns = [
+        /\/file\/d\/([^/]+)/,
+        /[?&]id=([^&]+)/,
+        /\/thumbnail\?id=([^&]+)/,
+        /\/uc\?[^#]*id=([^&]+)/
+      ];
+      for (const pattern of patterns) {
+        const match = text.match(pattern);
+        if (match?.[1]) return decodeURIComponent(match[1]);
+      }
+      return '';
+    }
+
+    function getDriveThumbnailUrl(fileId) {
+      return fileId ? `https://drive.google.com/thumbnail?id=${encodeURIComponent(fileId)}&sz=w1200` : '';
+    }
+
+    function getPlayerPhotoUrl(player = {}) {
+      const directPhoto = String(player.foto || player.photo || '').trim();
+      const driveId = String(player.foto_drive_id || player.photo_drive_id || extractDriveFileId(directPhoto)).trim();
+
+      if (driveId) return getDriveThumbnailUrl(driveId);
+      if (directPhoto.startsWith('http') || directPhoto.startsWith('data:image')) return directPhoto;
+      return '';
+    }
+
+    function clampPhotoPosition(value) {
+      const number = Number(value);
+      if (!Number.isFinite(number)) return 50;
+      return Math.max(0, Math.min(100, number));
+    }
+
+    function getPhotoCropStyle(posX, posY) {
+      const x = clampPhotoPosition(posX);
+      const y = clampPhotoPosition(posY);
+      const moveX = ((x - 50) / 50) * 10;
+      const moveY = ((y - 50) / 50) * 10;
+      return `object-position:${x}% ${y}%; transform:translate(${moveX}%, ${moveY}%) scale(1.22);`;
+    }
+
+    function renderPhotoPositionPreview() {
+      const player = state.targetPlayer || {};
+      const preview = document.getElementById('fotoPositionPreview');
+      const xInput = document.getElementById('fotoPosX');
+      const yInput = document.getElementById('fotoPosY');
+      if (!preview || !xInput || !yInput) return;
+
+      const photo = state.selectedPreviewUrl || getPlayerPhotoUrl(player);
+      const name = safe(player.nama || player.name, 'Pemain');
+
+      if (photo && (photo.startsWith('http') || photo.startsWith('data:image') || photo.startsWith('blob:'))) {
+        preview.innerHTML = `<img src="${escapeHTML(photo)}" alt="${escapeHTML(name)}" style="${getPhotoCropStyle(xInput.value, yInput.value)}">`;
+      } else {
+        preview.textContent = initials(name);
+      }
+    }
+
+    function renderPlayer(player) {
+      state.targetPlayer = player;
+      state.targetId = player.id || player.uid || state.targetId;
+
+      if (isStaff() && state.players.length) {
+        selectorCard.classList.add('active');
+        playerSelect.value = state.targetId;
+      } else {
+        selectorCard.classList.remove('active');
+      }
+
+      const name = safe(player.nama || player.name, 'Pemain Tanpa Nama');
+      const position = safe(player.posisi || player.position, 'Pemain');
+      const number = safe(player.nomor_punggung || player.nomor || player.jersey_number, '-');
+      const kelas = safe(player.kelas || player.kelompok || player.team, 'Akademi');
+      const status = normalizeStatusText(player.status);
+      const spp = normalizeSppText(player.status_spp || player.spp_status);
+      const stats = getStats(player);
+      const skills = getSkills(player);
+      const achievements = getAchievements(player);
+      const editAllowed = canEditCurrentProfile();
+
+      app.innerHTML = `
+        <section class="profile-hero">
+          <div class="hero-content">
+            <div class="player-visual">
+              <div class="avatar-wrap">
+                <div class="avatar">
+                  ${getAvatarHTML(player)}
+                </div>
+                <div class="jersey-number">${escapeHTML(number)}</div>
+              </div>
+
+              <div class="status-row">
+                <span class="pill pill-active">
+                  <i class="fa-solid fa-circle-check"></i> ${escapeHTML(status)}
+                </span>
+                <span class="pill pill-warning">
+                  <i class="fa-solid fa-coins"></i> SPP ${escapeHTML(spp)}
+                </span>
+              </div>
+            </div>
+
+            <div class="player-main">
+              <div class="club-label">
+                <i class="fa-solid fa-shield-halved"></i>
+                SSB TRFL MOJANG TANGSEL SC
+              </div>
+
+              <h1 class="player-name">${escapeHTML(name)}</h1>
+
+              <div class="player-meta">
+                <div class="meta-chip">
+                  <i class="fa-solid fa-shirt"></i> No. ${escapeHTML(number)}
+                </div>
+                <div class="meta-chip">
+                  <i class="fa-solid fa-futbol"></i> ${escapeHTML(position)}
+                </div>
+                <div class="meta-chip">
+                  <i class="fa-solid fa-users"></i> ${escapeHTML(kelas)}
+                </div>
+                <div class="meta-chip">
+                  <i class="fa-solid fa-star"></i> Rating ${escapeHTML(stats.rating)}
+                </div>
+              </div>
+
+              <div class="hero-actions">
+                ${editAllowed ? `
+                  <button class="btn btn-gold" id="editProfileBtn" type="button">
+                    <i class="fa-solid fa-pen-to-square"></i> Edit Profil
+                  </button>
+                ` : ''}
+                <button class="btn btn-primary" id="printBtn" type="button">
+                  <i class="fa-solid fa-print"></i> Cetak Profil
+                </button>
+              </div>
+
+              <div class="rating-line">
+                <div class="rating-card">
+                  <span>Match</span>
+                  <strong>${escapeHTML(stats.matches)}</strong>
+                </div>
+                <div class="rating-card">
+                  <span>Goal</span>
+                  <strong>${escapeHTML(stats.goals)}</strong>
+                </div>
+                <div class="rating-card">
+                  <span>Assist</span>
+                  <strong>${escapeHTML(stats.assists)}</strong>
+                </div>
+                <div class="rating-card">
+                  <span>Attendance</span>
+                  <strong>${escapeHTML(stats.attendance)}%</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-grid">
+          <div class="panel">
+            <div class="panel-title">
+              <h2><i class="fa-solid fa-id-card"></i> Data Pemain</h2>
+            </div>
+
+            <div class="info-grid">
+              <div class="info-item">
+                <small>Nama Lengkap</small>
+                <strong>${escapeHTML(name)}</strong>
+              </div>
+              <div class="info-item">
+                <small>Posisi</small>
+                <strong>${escapeHTML(position)}</strong>
+              </div>
+              <div class="info-item">
+                <small>Usia</small>
+                <strong>${escapeHTML(ageFromBirthdate(player.tanggal_lahir || player.birthdate))}</strong>
+              </div>
+              <div class="info-item">
+                <small>Tanggal Lahir</small>
+                <strong>${escapeHTML(formatDate(player.tanggal_lahir || player.birthdate))}</strong>
+              </div>
+              <div class="info-item">
+                <small>Tinggi / Berat</small>
+                <strong>${escapeHTML(safe(player.tinggi_badan || player.height, '-'))} cm / ${escapeHTML(safe(player.berat_badan || player.weight, '-'))} kg</strong>
+              </div>
+              <div class="info-item">
+                <small>Kaki Dominan</small>
+                <strong>${escapeHTML(safe(player.kaki_dominan || player.foot, '-'))}</strong>
+              </div>
+              <div class="info-item">
+                <small>Email</small>
+                <strong>${escapeHTML(safe(player.email, '-'))}</strong>
+              </div>
+              <div class="info-item">
+                <small>WhatsApp</small>
+                <strong>${escapeHTML(safe(player.whatsapp || player.phone, '-'))}</strong>
+              </div>
+              <div class="info-item">
+                <small>Nama Wali</small>
+                <strong>${escapeHTML(safe(player.nama_wali || player.parent_name, '-'))}</strong>
+              </div>
+              <div class="info-item">
+                <small>Telepon Wali</small>
+                <strong>${escapeHTML(safe(player.telp_wali || player.parent_phone, '-'))}</strong>
+              </div>
+              <div class="info-item" style="grid-column: 1 / -1;">
+                <small>Alamat</small>
+                <strong>${escapeHTML(safe(player.alamat || player.address, '-'))}</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">
+              <h2><i class="fa-solid fa-chart-line"></i> Performance</h2>
+            </div>
+
+            <div class="performance-list">
+              ${renderBar('Speed', stats.speed)}
+              ${renderBar('Shooting', stats.shooting)}
+              ${renderBar('Passing', stats.passing)}
+              ${renderBar('Dribbling', stats.dribbling)}
+              ${renderBar('Defending', stats.defending)}
+              ${renderBar('Training Discipline', stats.training)}
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">
+              <h2><i class="fa-solid fa-bolt"></i> Skill Unggulan</h2>
+            </div>
+
+            <div class="skills">
+              ${skills.map(skill => `<span class="skill">${escapeHTML(skill)}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-title">
+              <h2><i class="fa-solid fa-trophy"></i> Catatan Prestasi</h2>
+            </div>
+
+            <div class="achievement-list">
+              ${achievements.map(item => `
+                <div class="achievement">
+                  <i class="fa-solid fa-medal"></i>
+                  <div>
+                    <strong>${escapeHTML(item.title || item.judul || 'Prestasi')}</strong>
+                    <span>${escapeHTML(item.desc || item.deskripsi || '-')}</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+
+      const editProfileBtn = document.getElementById('editProfileBtn');
+      if (editProfileBtn) editProfileBtn.addEventListener('click', openEditModal);
+
+      const printBtn = document.getElementById('printBtn');
+      if (printBtn) printBtn.addEventListener('click', () => window.print());
+    }
+
+    function renderBar(label, value) {
+      const number = clampNumber(value, 0, 0, 100);
+      return `
+        <div class="bar-row">
+          <div class="bar-head">
+            <span>${escapeHTML(label)}</span>
+            <span>${escapeHTML(number)}%</span>
+          </div>
+          <div class="bar">
+            <div class="bar-fill" style="width:${number}%"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function openEditModal() {
+      const player = state.targetPlayer;
+      if (!player || !canEditCurrentProfile()) {
+        showToast('Anda tidak memiliki izin untuk mengedit profil ini.', 'error');
+        return;
+      }
+
+      state.selectedFile = null;
+      if (state.selectedPreviewUrl) {
+        URL.revokeObjectURL(state.selectedPreviewUrl);
+        state.selectedPreviewUrl = null;
+      }
+      fileName.textContent = player.foto || player.photo ? 'Foto sudah ada' : 'Belum ada file dipilih';
+
+      document.getElementById('editNama').value = player.nama || player.name || '';
+      document.getElementById('editNomor').value = player.nomor_punggung || player.nomor || '';
+      document.getElementById('editPosisi').value = player.posisi || player.position || '';
+      document.getElementById('editTanggalLahir').value = player.tanggal_lahir || player.birthdate || '';
+      document.getElementById('editTinggi').value = player.tinggi_badan || player.height || '';
+      document.getElementById('editBerat').value = player.berat_badan || player.weight || '';
+      document.getElementById('editKaki').value = player.kaki_dominan || player.foot || '';
+      document.getElementById('editKelas').value = player.kelas || player.kelompok || '';
+      document.getElementById('editEmail').value = player.email || '';
+      document.getElementById('editWhatsapp').value = player.whatsapp || player.phone || '';
+      document.getElementById('editNamaWali').value = player.nama_wali || player.parent_name || '';
+      document.getElementById('editTelpWali').value = player.telp_wali || player.parent_phone || '';
+      document.getElementById('editStatus').value = String(player.status || 'aktif').toLowerCase();
+      document.getElementById('editSpp').value = String(player.status_spp || 'aktif').toLowerCase();
+      document.getElementById('editAlamat').value = player.alamat || player.address || '';
+      document.getElementById('editSkills').value = getSkills(player).join(', ');
+      document.getElementById('fotoPosX').value = clampPhotoPosition(player.foto_position_x ?? player.photo_position_x ?? 50);
+      document.getElementById('fotoPosY').value = clampPhotoPosition(player.foto_position_y ?? player.photo_position_y ?? 50);
+      renderPhotoPositionPreview();
+
+      document.querySelectorAll('.staff-only').forEach(input => {
+        input.disabled = !isStaff();
+      });
+
+      editModal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeEditModal() {
+      editModal.classList.remove('active');
+      document.body.style.overflow = '';
+      editForm.reset();
+      state.selectedFile = null;
+      if (state.selectedPreviewUrl) {
+        URL.revokeObjectURL(state.selectedPreviewUrl);
+        state.selectedPreviewUrl = null;
+      }
+      fileName.textContent = 'Belum ada file dipilih';
+    }
+
+    function validateFile(file) {
+      if (!file) return false;
+
+      if (file.size > 10 * 1024 * 1024) {
+        showToast('Ukuran foto maksimal 10MB.', 'error');
+        return false;
+      }
+
+      const allowed = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+      if (!allowed.includes(file.type)) {
+        showToast('Format foto harus JPG, PNG, atau WEBP.', 'error');
+        return false;
+      }
+
+      return true;
+    }
+
+    function compressImageToBase64(file, maxSize = 460, quality = 0.70) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+
+        reader.onload = () => {
+          const img = new Image();
+
+          img.onload = () => {
+            let width = img.width;
+            let height = img.height;
+
+            if (width > height && width > maxSize) {
+              height = Math.round((height * maxSize) / width);
+              width = maxSize;
+            } else if (height > maxSize) {
+              width = Math.round((width * maxSize) / height);
+              height = maxSize;
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function saveProfile() {
+      if (!state.targetId || !state.targetPlayer) {
+        showToast('Data pemain belum siap.', 'error');
+        return;
+      }
+
+      if (!editForm.checkValidity()) {
+        showToast('Nama pemain wajib diisi.', 'error');
+        return;
+      }
+
+      saveBtn.disabled = true;
+      const oldText = saveBtn.innerHTML;
+      saveBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...';
+
+      try {
+        const player = state.targetPlayer;
+        const payload = {
+          nama: document.getElementById('editNama').value.trim(),
+          posisi: document.getElementById('editPosisi').value.trim(),
+          tanggal_lahir: document.getElementById('editTanggalLahir').value,
+          whatsapp: document.getElementById('editWhatsapp').value.trim(),
+          alamat: document.getElementById('editAlamat').value.trim(),
+          nomor_punggung: document.getElementById('editNomor').value.trim(),
+          nomor: document.getElementById('editNomor').value.trim(),
+          tinggi_badan: document.getElementById('editTinggi').value.trim(),
+          height: document.getElementById('editTinggi').value.trim(),
+          berat_badan: document.getElementById('editBerat').value.trim(),
+          weight: document.getElementById('editBerat').value.trim(),
+          kaki_dominan: document.getElementById('editKaki').value.trim(),
+          foot: document.getElementById('editKaki').value.trim(),
+          kelas: document.getElementById('editKelas').value.trim(),
+          kelompok: document.getElementById('editKelas').value.trim(),
+          nama_wali: document.getElementById('editNamaWali').value.trim(),
+          parent_name: document.getElementById('editNamaWali').value.trim(),
+          telp_wali: document.getElementById('editTelpWali').value.trim(),
+          parent_phone: document.getElementById('editTelpWali').value.trim(),
+          skills: document.getElementById('editSkills').value
+            .split(',')
+            .map(item => item.trim())
+            .filter(Boolean),
+          foto_position_x: clampPhotoPosition(document.getElementById('fotoPosX').value),
+          foto_position_y: clampPhotoPosition(document.getElementById('fotoPosY').value),
+          photo_position_x: clampPhotoPosition(document.getElementById('fotoPosX').value),
+          photo_position_y: clampPhotoPosition(document.getElementById('fotoPosY').value),
+          updated_at: serverTimestamp()
+        };
+
+        if (state.selectedFile) {
+          const driveFile = await uploadFileToDrive(state.selectedFile, {
+            category: 'player_photo',
+            ownerId: state.targetId,
+            ownerName: payload.nama || state.targetPlayer?.nama || state.targetId,
+            prefix: payload.nama || state.targetId
+          });
+          const photoUrl = driveImageUrl(driveFile);
+          payload.foto = photoUrl;
+          payload.photo = photoUrl;
+          payload.foto_drive_id = driveFile.id;
+          payload.photo_drive_id = driveFile.id;
+          payload.foto_drive_link = driveFile.webViewLink;
+          payload.photo_drive_link = driveFile.webViewLink;
+          payload.foto_drive_folder_id = driveFile.folderId;
+          payload.photo_drive_folder_id = driveFile.folderId;
+        }
+
+        if (isStaff()) {
+          payload.status = document.getElementById('editStatus').value;
+          payload.status_spp = document.getElementById('editSpp').value;
+        }
+
+        await updateDoc(doc(firestoreDb, 'players', state.targetId), payload);
+
+        state.targetPlayer = {
+          ...player,
+          ...payload
+        };
+
+        closeEditModal();
+        showToast('Profil pemain berhasil diperbarui.', 'success');
+
+        if (!isStaff()) {
+          await loadPlayerById(state.targetId);
+        }
+      } catch (error) {
+        console.error(error);
+
+        let message = 'Gagal menyimpan profil pemain.';
+        if (String(error?.message || '').toLowerCase().includes('permission')) {
+          message = 'Akses ditolak. Pastikan rules Firestore sudah benar dan akun memiliki izin.';
+        }
+
+        showToast(message, 'error');
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = oldText;
+      }
+    }
+
+    async function seedDemoPlayers() {
+      if (!isStaff()) {
+        showToast('Hanya admin atau coach yang bisa membuat data contoh.', 'error');
+        return;
+      }
+
+      addDemoBtn.disabled = true;
+      addDemoBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Membuat...';
+
+      try {
+        const demoPlayers = {
+          demo_raihan_10: {
+            uid: 'demo_raihan_10',
+            nama: 'Raihan Al Fatih',
+            email: 'raihan.demo@ssb.com',
+            role: 'player',
+            status: 'aktif',
+            status_spp: 'lunas',
+            posisi: 'Penyerang',
+            nomor_punggung: '10',
+            kelas: 'U-12',
+            tanggal_lahir: '2013-05-12',
+            tinggi_badan: '145',
+            berat_badan: '38',
+            kaki_dominan: 'Kanan',
+            whatsapp: '08xxxxxxxxxx',
+            alamat: 'Tangerang Selatan',
+            nama_wali: 'Bapak Raihan',
+            telp_wali: '08xxxxxxxxxx',
+            skills: ['Finishing', 'Dribbling', 'Speed', 'Movement'],
+            stats: {
+              rating: 88,
+              speed: 90,
+              shooting: 86,
+              passing: 78,
+              dribbling: 91,
+              defending: 55,
+              attendance: 96,
+              training: 94,
+              goals: 18,
+              assists: 7,
+              matches: 21
+            },
+            achievements: [
+              {
+                title: 'Top Scorer Internal',
+                desc: 'Menjadi pencetak gol terbanyak latihan internal akademi.'
+              },
+              {
+                title: 'Disiplin Latihan',
+                desc: 'Kehadiran latihan sangat baik dan konsisten.'
+              }
+            ],
+            created_at: serverTimestamp(),
+            updated_at: serverTimestamp()
+          },
+          demo_bintang_8: {
+            uid: 'demo_bintang_8',
+            nama: 'Bintang Pratama',
+            email: 'bintang.demo@ssb.com',
+            role: 'player',
+            status: 'aktif',
+            status_spp: 'aktif',
+            posisi: 'Gelandang',
+            nomor_punggung: '8',
+            kelas: 'U-13',
+            tanggal_lahir: '2012-08-20',
+            tinggi_badan: '151',
+            berat_badan: '42',
+            kaki_dominan: 'Kiri',
+            whatsapp: '08xxxxxxxxxx',
+            alamat: 'Pamulang',
+            nama_wali: 'Ibu Bintang',
+            telp_wali: '08xxxxxxxxxx',
+            skills: ['Passing', 'Vision', 'Ball Control', 'Teamwork'],
+            stats: {
+              rating: 85,
+              speed: 76,
+              shooting: 72,
+              passing: 90,
+              dribbling: 84,
+              defending: 70,
+              attendance: 91,
+              training: 89,
+              goals: 5,
+              assists: 15,
+              matches: 23
+            },
+            achievements: [
+              {
+                title: 'Playmaker Terbaik',
+                desc: 'Memiliki visi bermain dan kemampuan passing yang menonjol.'
+              }
+            ],
+            created_at: serverTimestamp(),
+            updated_at: serverTimestamp()
+          }
+        };
+
+        await Promise.all(
+          Object.entries(demoPlayers).map(([id, data]) => {
+            return setDoc(doc(firestoreDb, 'players', id), data, { merge: true });
+          })
+        );
+
+        showToast('Data pemain contoh berhasil dibuat.', 'success');
+      } catch (error) {
+        console.error(error);
+        showToast('Gagal membuat data contoh. Pastikan akun ini admin aktif dan rules sudah dipublish.', 'error');
+      } finally {
+        addDemoBtn.disabled = false;
+        addDemoBtn.innerHTML = '<i class="fa-solid fa-user-plus"></i> Buat Data Pemain Contoh';
+      }
+    }
+
+    async function startApp() {
+      showLoading();
+
+      if (!state.user) {
+        showLocked();
+        return;
+      }
+
+      try {
+        const userProfile = await getUserProfile(state.user.uid);
+        state.userProfile = userProfile;
+        state.role = normalizeRole(userProfile?.role || 'player');
+
+        const urlTargetId = getParam('uid') || getParam('id') || getParam('playerId');
+
+        if (urlTargetId) {
+          await loadPlayerById(urlTargetId);
+          return;
+        }
+
+        if (isStaff()) {
+          listenPlayersForStaff();
+          return;
+        }
+
+        await loadPlayerById(state.user.uid);
+      } catch (error) {
+        console.error(error);
+
+        let message = 'Terjadi kesalahan saat membuka profil pemain.';
+        if (String(error?.message || '').toLowerCase().includes('permission')) {
+          message = 'Akses Firestore ditolak. Pastikan akun sudah ada di collection users dengan role/status yang benar, dan Firestore Rules sudah dipublish.';
+        }
+
+        showError('Gagal Membuka Profil', message, isStaff());
+      }
+    }
+
+    refreshBtn.addEventListener('click', startApp);
+    addDemoBtn.addEventListener('click', seedDemoPlayers);
+
+    closeModalBtn.addEventListener('click', closeEditModal);
+    cancelModalBtn.addEventListener('click', closeEditModal);
+    saveBtn.addEventListener('click', saveProfile);
+
+    editModal.addEventListener('click', (event) => {
+      if (event.target === editModal) closeEditModal();
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && editModal.classList.contains('active')) {
+        closeEditModal();
+      }
+    });
+
+    uploadBox.addEventListener('click', () => {
+      editFoto.click();
+    });
+
+    editFoto.addEventListener('change', (event) => {
+      const file = event.target.files?.[0];
+      if (!validateFile(file)) {
+        editFoto.value = '';
+        return;
+      }
+
+      state.selectedFile = file;
+      if (state.selectedPreviewUrl) {
+        URL.revokeObjectURL(state.selectedPreviewUrl);
+      }
+      state.selectedPreviewUrl = URL.createObjectURL(file);
+      fileName.textContent = file.name;
+      renderPhotoPositionPreview();
+    });
+
+    ['fotoPosX', 'fotoPosY'].forEach((id) => {
+      const input = document.getElementById(id);
+      if (input) input.addEventListener('input', renderPhotoPositionPreview);
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      state.user = user || null;
+      await startApp();
+    });
+
+    window.addEventListener('beforeunload', () => {
+      if (state.unsubscribePlayers) state.unsubscribePlayers();
+    });
+  </script>
+</body>
+</html>
+
+

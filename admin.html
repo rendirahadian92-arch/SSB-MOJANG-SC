@@ -1,0 +1,1708 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Admin Premium - SSB TRFL</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #00a65a;
+      --primary-dark: #005c35;
+      --gold: #ffd166;
+      --danger: #ef4444;
+      --blue: #2563eb;
+      --dark: #07130d;
+      --muted: #64748b;
+      --line: #dbeade;
+      --card: rgba(255,255,255,.92);
+      --shadow: 0 22px 60px rgba(0, 73, 35, .14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--dark);
+      background:
+        radial-gradient(circle at 8% 12%, rgba(0,166,90,.15), transparent 30%),
+        radial-gradient(circle at 90% 16%, rgba(255,209,102,.22), transparent 28%),
+        linear-gradient(135deg, #f8fff9, #edf8f0);
+    }
+
+    .topbar {
+      padding: 22px 30px;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 12px 34px rgba(0, 92, 53, .25);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.28);
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      font-size: 26px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 28px;
+      font-weight: 1000;
+      letter-spacing: -.6px;
+    }
+
+    .brand p {
+      margin: 5px 0 0;
+      opacity: .86;
+      font-size: 14px;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      border: 0;
+      cursor: pointer;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      text-decoration: none;
+      transition: .2s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-white {
+      background: #fff;
+      color: var(--primary-dark);
+    }
+
+    .btn-green {
+      background: linear-gradient(135deg, var(--primary), #0bbd6a);
+      color: #fff;
+      box-shadow: 0 12px 24px rgba(0,166,90,.18);
+    }
+
+    .btn-dark {
+      background: #10251a;
+      color: #fff;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #f59e0b);
+      color: #322000;
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .page {
+      width: min(1500px, 94vw);
+      margin: 28px auto 60px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .stat {
+      background: var(--card);
+      border: 1px solid rgba(0, 92, 53, .12);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+    }
+
+    .stat small {
+      color: var(--muted);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    .stat strong {
+      display: block;
+      margin-top: 8px;
+      font-size: 30px;
+      font-weight: 1000;
+      color: var(--primary-dark);
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid rgba(0, 92, 53, .12);
+      border-radius: 26px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      margin-bottom: 22px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .tab {
+      border: 0;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 11px 16px;
+      font-weight: 1000;
+      color: #114328;
+      background: #effaf3;
+      border: 1px solid #d4eadb;
+    }
+
+    .tab.active {
+      background: linear-gradient(135deg, var(--primary), #0bbd6a);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr 170px auto auto;
+      gap: 12px;
+      align-items: end;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      display: grid;
+      gap: 7px;
+    }
+
+    label {
+      font-weight: 900;
+      color: #315442;
+      font-size: 13px;
+      letter-spacing: .45px;
+      text-transform: uppercase;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 13px;
+      background: #fff;
+      color: var(--dark);
+      outline: none;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(0,166,90,.1);
+    }
+
+    .table-wrap {
+      overflow: auto;
+      border-radius: 22px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      min-width: 1100px;
+      border-collapse: collapse;
+    }
+
+    th {
+      background: #f1fff5;
+      color: #12452b;
+      text-align: left;
+      padding: 14px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      font-weight: 1000;
+      border-bottom: 1px solid var(--line);
+    }
+
+    td {
+      padding: 13px 14px;
+      border-bottom: 1px solid #edf5ef;
+      vertical-align: middle;
+      font-weight: 700;
+    }
+
+    tr:hover td {
+      background: #fbfffc;
+    }
+
+    .person-cell {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-weight: 1000;
+      flex: 0 0 auto;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .person-cell strong {
+      display: block;
+    }
+
+    .person-cell small {
+      display: block;
+      color: var(--muted);
+      margin-top: 3px;
+      font-weight: 800;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 1000;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .badge-active {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .badge-pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .badge-off {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      border: 0;
+      cursor: pointer;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 1000;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-green {
+      background: var(--primary);
+    }
+
+    .mini-blue {
+      background: var(--blue);
+    }
+
+    .mini-gold {
+      background: #f59e0b;
+      color: #322000;
+    }
+
+    .mini-danger {
+      background: var(--danger);
+    }
+
+    .loading,
+    .empty,
+    .error {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .spinner {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 5px solid #dff2e6;
+      border-top-color: var(--primary);
+      animation: spin .8s linear infinite;
+      margin: 0 auto 16px;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 20, 11, .72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal {
+      width: min(900px, 96vw);
+      max-height: 92vh;
+      background: #fff;
+      border-radius: 28px;
+      box-shadow: 0 30px 90px rgba(0,0,0,.35);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 22px 24px;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 1000;
+    }
+
+    .modal-close {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 0;
+      cursor: pointer;
+      background: rgba(255,255,255,.18);
+      color: #fff;
+      font-size: 18px;
+    }
+
+    .modal-body {
+      padding: 24px;
+      overflow: auto;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .password-action-box {
+      grid-column: 1 / -1;
+      display: grid;
+      gap: 10px;
+      padding: 14px;
+      border-radius: 18px;
+      background: #fff8df;
+      border: 1px solid rgba(245,158,11,.32);
+    }
+
+    .password-action-box[hidden] {
+      display: none;
+    }
+
+    .password-action-box p {
+      margin: 0;
+      color: #6b4a00;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+
+    .password-action-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .modal-footer {
+      padding: 18px 24px;
+      border-top: 1px solid #e5eee8;
+      background: #f8fff9;
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      top: 18px;
+      z-index: 999;
+      max-width: 400px;
+      display: none;
+      background: #fff;
+      border-left: 6px solid var(--primary);
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: 0 18px 44px rgba(0,0,0,.18);
+      font-weight: 800;
+      line-height: 1.45;
+    }
+
+    .toast.active {
+      display: block;
+    }
+
+    .toast.error {
+      border-left-color: var(--danger);
+    }
+
+    @media (max-width: 1100px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .toolbar {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .topbar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .top-actions .btn {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .stats-grid,
+      .toolbar,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-footer {
+        flex-direction: column;
+      }
+
+      .modal-footer .btn {
+        width: 100%;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="mobile_production.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">
+        <i class="fa-solid fa-user-shield"></i>
+      </div>
+      <div>
+        <h1>Admin Data</h1>
+        <p>Manajemen pemain, pelatih, user role, dan data sistem</p>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button class="btn btn-gold" id="seedBtn" type="button">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> Buat Data Contoh
+      </button>
+      <a href="dashboard.html" class="btn btn-white">
+        <i class="fa-solid fa-arrow-left"></i> Dashboard
+      </a>
+    </div>
+  </header>
+
+  <main class="page">
+    <section class="stats-grid">
+      <div class="stat">
+        <small>Total Users</small>
+        <strong id="statUsers">0</strong>
+      </div>
+      <div class="stat">
+        <small>Pemain</small>
+        <strong id="statPlayers">0</strong>
+      </div>
+      <div class="stat">
+        <small>Pelatih</small>
+        <strong id="statCoaches">0</strong>
+      </div>
+      <div class="stat">
+        <small>Admin</small>
+        <strong id="statAdmins">0</strong>
+      </div>
+      <div class="stat">
+        <small>Status</small>
+        <strong id="statStatus">-</strong>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="tabs">
+        <button class="tab active" data-tab="players" type="button">
+          <i class="fa-solid fa-users"></i> Pemain
+        </button>
+        <button class="tab" data-tab="coaches" type="button">
+          <i class="fa-solid fa-user-tie"></i> Pelatih
+        </button>
+        <button class="tab" data-tab="users" type="button">
+          <i class="fa-solid fa-user-gear"></i> Users/Role
+        </button>
+      </div>
+
+      <div class="toolbar">
+        <div class="form-group">
+          <label for="searchInput">Cari Data</label>
+          <input type="search" id="searchInput" placeholder="Cari nama, email, posisi, kelas...">
+        </div>
+
+        <div class="form-group">
+          <label for="statusFilter">Status</label>
+          <select id="statusFilter">
+            <option value="all">Semua</option>
+            <option value="aktif">Aktif</option>
+            <option value="pending">Pending</option>
+            <option value="nonaktif">Nonaktif</option>
+          </select>
+        </div>
+
+        <button class="btn btn-green" id="addBtn" type="button">
+          <i class="fa-solid fa-plus"></i> Tambah
+        </button>
+
+        <button class="btn btn-dark" id="refreshBtn" type="button">
+          <i class="fa-solid fa-rotate"></i> Refresh
+        </button>
+      </div>
+
+      <div class="table-wrap" id="tableWrap">
+        <div class="loading">
+          <div class="spinner"></div>
+          Memuat data...
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="editModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">Tambah Data</h3>
+        <button class="modal-close" id="closeModalBtn" type="button">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <form id="editForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="fieldUid">UID / Document ID</label>
+              <input id="fieldUid" type="text" required placeholder="contoh: demo_raihan_10 atau UID Auth">
+            </div>
+
+            <div class="form-group">
+              <label for="fieldNama">Nama</label>
+              <input id="fieldNama" type="text" required>
+            </div>
+
+            <div class="form-group">
+              <label for="fieldEmail">Email</label>
+              <input id="fieldEmail" type="email">
+            </div>
+
+            <div class="password-action-box" id="passwordActionBox" hidden>
+              <div class="password-action-row">
+                <button class="btn btn-gold" id="resetPasswordBtn" type="button">
+                  <i class="fa-solid fa-key"></i> Kirim Link Reset Password
+                </button>
+                <a class="btn btn-dark" href="buat_user.html">
+                  <i class="fa-solid fa-user-plus"></i> Buat Akun Login Baru
+                </a>
+                <a class="btn btn-blue" href="migrasi_akun.html">
+                  <i class="fa-solid fa-right-left"></i> Migrasi Data UID
+                </a>
+              </div>
+              <p>
+                Mengganti email di form ini hanya mengubah data profil Firestore, bukan email login Firebase Authentication. Link reset hanya masuk ke email yang memang sudah terdaftar sebagai akun login. Kalau email lama palsu/tidak aktif, buat akun login baru dari tombol di atas atau gunakan backend admin khusus untuk set password manual.
+              </p>
+            </div>
+
+            <div class="form-group">
+              <label for="fieldStatus">Status</label>
+              <select id="fieldStatus">
+                <option value="aktif">Aktif</option>
+                <option value="pending">Pending</option>
+                <option value="nonaktif">Nonaktif</option>
+              </select>
+            </div>
+
+            <div class="form-group player-field">
+              <label for="fieldPosisi">Posisi</label>
+              <input id="fieldPosisi" type="text" placeholder="Penyerang / Gelandang / Bek">
+            </div>
+
+            <div class="form-group player-field">
+              <label for="fieldKelas">Kelas / Kelompok</label>
+              <input id="fieldKelas" type="text" placeholder="U-10 / U-12 / U-15">
+            </div>
+
+            <div class="form-group player-field">
+              <label for="fieldNomor">Nomor Punggung</label>
+              <input id="fieldNomor" type="number">
+            </div>
+
+            <div class="form-group player-field">
+              <label for="fieldSpp">Status SPP</label>
+              <select id="fieldSpp">
+                <option value="aktif">Aktif</option>
+                <option value="lunas">Lunas</option>
+                <option value="belum_lunas">Belum Lunas</option>
+                <option value="pending">Pending</option>
+              </select>
+            </div>
+
+            <div class="form-group coach-field">
+              <label for="fieldJabatan">Jabatan Pelatih</label>
+              <input id="fieldJabatan" type="text" placeholder="Pelatih Kepala / Pelatih Asisten">
+            </div>
+
+            <div class="form-group user-field">
+              <label for="fieldRole">Role User</label>
+              <select id="fieldRole">
+                <option value="player">Player</option>
+                <option value="coach">Coach</option>
+                <option value="admin">Admin</option>
+              </select>
+            </div>
+
+            <div class="form-group full">
+              <label for="fieldWhatsapp">WhatsApp</label>
+              <input id="fieldWhatsapp" type="text" placeholder="08xxxxxxxxxx">
+            </div>
+
+            <div class="form-group full">
+              <label for="fieldAlamat">Alamat / Deskripsi</label>
+              <textarea id="fieldAlamat" placeholder="Alamat pemain atau deskripsi pelatih"></textarea>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-dark" id="cancelModalBtn" type="button">Batal</button>
+        <button class="btn btn-green" id="saveBtn" type="button">
+          <i class="fa-solid fa-floppy-disk"></i> Simpan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+    import {
+      auth,
+      firestoreDb,
+      collection,
+      doc,
+      getDoc,
+      getDocs,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      onAuthStateChanged,
+      sendPasswordResetEmail,
+      serverTimestamp
+    } from './firebase_config.js';
+
+    const statUsers = document.getElementById('statUsers');
+    const statPlayers = document.getElementById('statPlayers');
+    const statCoaches = document.getElementById('statCoaches');
+    const statAdmins = document.getElementById('statAdmins');
+    const statStatus = document.getElementById('statStatus');
+
+    const tabs = document.querySelectorAll('.tab');
+    const searchInput = document.getElementById('searchInput');
+    const statusFilter = document.getElementById('statusFilter');
+    const addBtn = document.getElementById('addBtn');
+    const refreshBtn = document.getElementById('refreshBtn');
+    const seedBtn = document.getElementById('seedBtn');
+    const tableWrap = document.getElementById('tableWrap');
+
+    const editModal = document.getElementById('editModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const cancelModalBtn = document.getElementById('cancelModalBtn');
+    const saveBtn = document.getElementById('saveBtn');
+    const resetPasswordBtn = document.getElementById('resetPasswordBtn');
+    const passwordActionBox = document.getElementById('passwordActionBox');
+
+    const fieldUid = document.getElementById('fieldUid');
+    const fieldNama = document.getElementById('fieldNama');
+    const fieldEmail = document.getElementById('fieldEmail');
+    const fieldStatus = document.getElementById('fieldStatus');
+    const fieldPosisi = document.getElementById('fieldPosisi');
+    const fieldKelas = document.getElementById('fieldKelas');
+    const fieldNomor = document.getElementById('fieldNomor');
+    const fieldSpp = document.getElementById('fieldSpp');
+    const fieldJabatan = document.getElementById('fieldJabatan');
+    const fieldRole = document.getElementById('fieldRole');
+    const fieldWhatsapp = document.getElementById('fieldWhatsapp');
+    const fieldAlamat = document.getElementById('fieldAlamat');
+    const toast = document.getElementById('toast');
+
+    const state = {
+      user: null,
+      role: 'guest',
+      activeTab: 'players',
+      rows: [],
+      filtered: [],
+      unsubscribe: null,
+      editingId: null,
+      editingOriginalEmail: ''
+    };
+
+    function escapeHTML(value) {
+      return String(value ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+
+    function safe(value, fallback = '-') {
+      const text = String(value ?? '').trim();
+      return text || fallback;
+    }
+
+    function cleanId(value) {
+      return String(value || '').trim().replace(/[\/#[\]?]/g, '_');
+    }
+
+    function initials(name) {
+      const words = safe(name, 'User').split(/\s+/).filter(Boolean);
+      const first = words[0]?.[0] || 'U';
+      const second = words[1]?.[0] || '';
+      return (first + second).toUpperCase();
+    }
+
+    function extractDriveFileId(value) {
+      const text = String(value || '').trim();
+
+      if (!text) return '';
+
+      const patterns = [
+        /\/file\/d\/([^/]+)/,
+        /[?&]id=([^&]+)/,
+        /\/d\/([^/]+)/,
+        /\/thumbnail\?id=([^&]+)/
+      ];
+
+      for (const pattern of patterns) {
+        const match = text.match(pattern);
+
+        if (match?.[1]) {
+          return decodeURIComponent(match[1]);
+        }
+      }
+
+      return '';
+    }
+
+    function driveThumbnailUrl(fileId) {
+      return fileId ? `https://drive.google.com/thumbnail?id=${encodeURIComponent(fileId)}&sz=w500` : '';
+    }
+
+    function clampPhotoPosition(value) {
+      const number = Number(value);
+
+      if (!Number.isFinite(number)) return 50;
+
+      return Math.min(100, Math.max(0, number));
+    }
+
+    function photoPosition(row) {
+      const x = clampPhotoPosition(row.foto_position_x ?? row.photo_position_x ?? 50);
+      const y = clampPhotoPosition(row.foto_position_y ?? row.photo_position_y ?? 50);
+
+      return `${x}% ${y}%`;
+    }
+
+    function loginPageUrl() {
+      const path = window.location.pathname.replace(/admin\.html$/i, 'index.html');
+      return `${window.location.origin}${path}`;
+    }
+
+    function normalizeRole(value) {
+      const role = String(value || '').toLowerCase();
+      if (['admin', 'superadmin', 'owner'].includes(role)) return 'admin';
+      if (['coach', 'pelatih'].includes(role)) return 'coach';
+      if (['player', 'siswa', 'pemain'].includes(role)) return 'player';
+      return 'guest';
+    }
+
+    function normalizeStatus(value) {
+      const status = String(value || 'aktif').toLowerCase();
+      if (['aktif', 'active'].includes(status)) return 'aktif';
+      if (['pending'].includes(status)) return 'pending';
+      if (['nonaktif', 'inactive', 'blocked'].includes(status)) return 'nonaktif';
+      return 'aktif';
+    }
+
+    function showToast(message, type = 'info') {
+      toast.textContent = message;
+      toast.className = `toast active ${type}`;
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => {
+        toast.className = 'toast';
+      }, 4200);
+    }
+
+    function getCollectionName() {
+      if (state.activeTab === 'players') return 'players';
+      if (state.activeTab === 'coaches') return 'coaches';
+      return 'users';
+    }
+
+    function showLoading() {
+      tableWrap.innerHTML = `
+        <div class="loading">
+          <div class="spinner"></div>
+          Memuat data ${getCollectionName()}...
+        </div>
+      `;
+    }
+
+    function getAvatar(row) {
+      const name = safe(row.nama || row.name, 'User');
+      const fallback = escapeHTML(initials(name));
+      const directPhoto = String(row.foto || row.photo || row.foto_url || row.photo_url || '').trim();
+      const driveId = String(row.foto_drive_id || row.photo_drive_id || extractDriveFileId(directPhoto)).trim();
+      const photo = driveId ? driveThumbnailUrl(driveId) : directPhoto;
+
+      if (photo && (photo.startsWith('http') || photo.startsWith('data:image'))) {
+        return `<img src="${escapeHTML(photo)}" alt="${escapeHTML(name)}" style="object-position:${escapeHTML(photoPosition(row))};" onerror="const box=this.parentElement; this.remove(); if(box) box.textContent='${fallback}';">`;
+      }
+
+      return fallback;
+    }
+
+    function statusBadge(status) {
+      const value = normalizeStatus(status);
+
+      if (value === 'aktif') {
+        return '<span class="badge badge-active"><i class="fa-solid fa-check"></i> Aktif</span>';
+      }
+
+      if (value === 'pending') {
+        return '<span class="badge badge-pending"><i class="fa-solid fa-clock"></i> Pending</span>';
+      }
+
+      return '<span class="badge badge-off"><i class="fa-solid fa-ban"></i> Nonaktif</span>';
+    }
+
+    async function checkAdmin() {
+      if (!state.user) return false;
+
+      const snap = await getDoc(doc(firestoreDb, 'users', state.user.uid));
+
+      if (!snap.exists()) return false;
+
+      const data = snap.data() || {};
+      state.role = normalizeRole(data.role);
+
+      return state.role === 'admin' && normalizeStatus(data.status) === 'aktif';
+    }
+
+    function listenActiveCollection() {
+      if (state.unsubscribe) {
+        state.unsubscribe();
+        state.unsubscribe = null;
+      }
+
+      showLoading();
+
+      state.unsubscribe = onSnapshot(
+        collection(firestoreDb, getCollectionName()),
+        (snapshot) => {
+          const rows = [];
+
+          snapshot.forEach((item) => {
+            rows.push({ id: item.id, ...item.data() });
+          });
+
+          rows.sort((a, b) => safe(a.nama || a.name || a.email, '').localeCompare(safe(b.nama || b.name || b.email, '')));
+
+          state.rows = rows;
+          applyFilter();
+        },
+        (error) => {
+          console.error(error);
+          tableWrap.innerHTML = `
+            <div class="error">
+              <i class="fa-solid fa-triangle-exclamation" style="font-size:44px;color:#ef4444;margin-bottom:12px;"></i>
+              <h2>Gagal Membaca Data</h2>
+              <p>Akses Firestore ditolak. Pastikan akun ini admin aktif dan rules sudah dipublish.</p>
+            </div>
+          `;
+        }
+      );
+    }
+
+    async function updateStats() {
+      try {
+        const usersSnap = await getDocs(collection(firestoreDb, 'users'));
+        const playersSnap = await getDocs(collection(firestoreDb, 'players'));
+        const coachesSnap = await getDocs(collection(firestoreDb, 'coaches'));
+
+        let adminCount = 0;
+
+        usersSnap.forEach((item) => {
+          if (normalizeRole(item.data().role) === 'admin') {
+            adminCount++;
+          }
+        });
+
+        statUsers.textContent = usersSnap.size;
+        statPlayers.textContent = playersSnap.size;
+        statCoaches.textContent = coachesSnap.size;
+        statAdmins.textContent = adminCount;
+        statStatus.textContent = 'Aktif';
+      } catch (error) {
+        console.warn(error);
+        statStatus.textContent = 'Error';
+      }
+    }
+
+    function applyFilter() {
+      const q = searchInput.value.trim().toLowerCase();
+      const status = statusFilter.value;
+
+      state.filtered = state.rows.filter((row) => {
+        const haystack = [
+          row.nama,
+          row.name,
+          row.email,
+          row.posisi,
+          row.position,
+          row.kelas,
+          row.kelompok,
+          row.role,
+          row.whatsapp
+        ].join(' ').toLowerCase();
+
+        const matchText = !q || haystack.includes(q);
+        const rowStatus = normalizeStatus(row.status);
+        const matchStatus = status === 'all' || rowStatus === status;
+
+        return matchText && matchStatus;
+      });
+
+      renderTable();
+      updateStats();
+    }
+
+    function renderTable() {
+      if (!state.filtered.length) {
+        tableWrap.innerHTML = `
+          <div class="empty">
+            <i class="fa-solid fa-folder-open" style="font-size:44px;color:#94a3b8;margin-bottom:12px;"></i>
+            <h2>Data Kosong</h2>
+            <p>Belum ada data atau tidak cocok dengan filter.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const tab = state.activeTab;
+
+      tableWrap.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Email</th>
+              <th>${tab === 'players' ? 'Posisi/Kelas' : tab === 'coaches' ? 'Jabatan' : 'Role'}</th>
+              <th>Status</th>
+              <th>WhatsApp</th>
+              <th>UID</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${state.filtered.map((row) => {
+              const name = safe(row.nama || row.name, 'Tanpa Nama');
+              const email = safe(row.email, '-');
+              let extra = '-';
+
+              if (tab === 'players') {
+                extra = `${safe(row.posisi || row.position, '-')} / ${safe(row.kelas || row.kelompok, '-')}`;
+              } else if (tab === 'coaches') {
+                extra = safe(row.posisi || row.jabatan || row.position, 'Pelatih');
+              } else {
+                extra = safe(row.role, 'player');
+              }
+
+              const whatsapp = safe(row.whatsapp || row.phone, '-');
+
+              return `
+                <tr>
+                  <td>
+                    <div class="person-cell">
+                      <div class="avatar">${getAvatar(row)}</div>
+                      <div>
+                        <strong>${escapeHTML(name)}</strong>
+                        <small>${escapeHTML(tab)}</small>
+                      </div>
+                    </div>
+                  </td>
+                  <td>${escapeHTML(email)}</td>
+                  <td>${escapeHTML(extra)}</td>
+                  <td>${statusBadge(row.status)}</td>
+                  <td>${escapeHTML(whatsapp)}</td>
+                  <td>${escapeHTML(row.id)}</td>
+                  <td>
+                    <div class="action-row">
+                      <button class="mini-btn mini-blue" data-action="edit" data-id="${escapeHTML(row.id)}">
+                        <i class="fa-solid fa-pen"></i> Edit
+                      </button>
+                      <button class="mini-btn mini-green" data-action="active" data-id="${escapeHTML(row.id)}">
+                        <i class="fa-solid fa-check"></i> Aktif
+                      </button>
+                      <button class="mini-btn mini-gold" data-action="pending" data-id="${escapeHTML(row.id)}">
+                        <i class="fa-solid fa-clock"></i> Pending
+                      </button>
+                      <button class="mini-btn mini-danger" data-action="delete" data-id="${escapeHTML(row.id)}">
+                        <i class="fa-solid fa-trash"></i> Hapus
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      `;
+
+      document.querySelectorAll('.mini-btn').forEach((button) => {
+        button.addEventListener('click', async () => {
+          const action = button.getAttribute('data-action');
+          const id = button.getAttribute('data-id');
+
+          if (action === 'edit') openModal(id);
+          if (action === 'active') await updateStatus(id, 'aktif');
+          if (action === 'pending') await updateStatus(id, 'pending');
+          if (action === 'delete') await deleteRow(id);
+        });
+      });
+    }
+
+    function setModalFieldsByTab() {
+      document.querySelectorAll('.player-field').forEach((el) => {
+        el.style.display = state.activeTab === 'players' ? 'grid' : 'none';
+      });
+
+      document.querySelectorAll('.coach-field').forEach((el) => {
+        el.style.display = state.activeTab === 'coaches' ? 'grid' : 'none';
+      });
+
+      document.querySelectorAll('.user-field').forEach((el) => {
+        el.style.display = state.activeTab === 'users' ? 'grid' : 'none';
+      });
+    }
+
+    function resetForm() {
+      fieldUid.value = '';
+      fieldNama.value = '';
+      fieldEmail.value = '';
+      fieldStatus.value = 'aktif';
+      fieldPosisi.value = '';
+      fieldKelas.value = '';
+      fieldNomor.value = '';
+      fieldSpp.value = 'aktif';
+      fieldJabatan.value = '';
+      fieldRole.value = 'player';
+      fieldWhatsapp.value = '';
+      fieldAlamat.value = '';
+      fieldUid.disabled = false;
+      passwordActionBox.hidden = true;
+      resetPasswordBtn.disabled = true;
+      state.editingOriginalEmail = '';
+    }
+
+    function openModal(id = null) {
+      resetForm();
+      setModalFieldsByTab();
+
+      state.editingId = id;
+      modalTitle.textContent = id ? 'Edit Data' : 'Tambah Data';
+      passwordActionBox.hidden = !id;
+      resetPasswordBtn.disabled = true;
+
+      if (id) {
+        const row = state.rows.find((item) => item.id === id);
+
+        if (!row) {
+          showToast('Data tidak ditemukan.', 'error');
+          return;
+        }
+
+        fieldUid.value = row.id;
+        fieldUid.disabled = true;
+        fieldNama.value = row.nama || row.name || '';
+        fieldEmail.value = row.email || '';
+        state.editingOriginalEmail = String(row.email || '').trim().toLowerCase();
+        fieldStatus.value = normalizeStatus(row.status);
+        fieldPosisi.value = row.posisi || row.position || '';
+        fieldKelas.value = row.kelas || row.kelompok || '';
+        fieldNomor.value = row.nomor_punggung || row.nomor || '';
+        fieldSpp.value = row.status_spp || 'aktif';
+        fieldJabatan.value = row.posisi || row.jabatan || row.position || '';
+        fieldRole.value = normalizeRole(row.role || 'player');
+        fieldWhatsapp.value = row.whatsapp || row.phone || '';
+        fieldAlamat.value = row.alamat || row.address || row.deskripsi || row.description || '';
+        resetPasswordBtn.disabled = !fieldEmail.value.trim();
+      }
+
+      editModal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      editModal.classList.remove('active');
+      document.body.style.overflow = '';
+      state.editingId = null;
+    }
+
+    function buildPayload(uid) {
+      const namaValue = fieldNama.value.trim();
+      const emailValue = fieldEmail.value.trim().toLowerCase();
+
+      const common = {
+        uid: uid,
+        nama: namaValue,
+        name: namaValue,
+        email: emailValue,
+        status: fieldStatus.value,
+        whatsapp: fieldWhatsapp.value.trim(),
+        updated_at: serverTimestamp()
+      };
+
+      if (state.activeTab === 'players') {
+        return {
+          ...common,
+          role: 'player',
+          posisi: fieldPosisi.value.trim(),
+          position: fieldPosisi.value.trim(),
+          kelas: fieldKelas.value.trim(),
+          nomor_punggung: fieldNomor.value.trim(),
+          status_spp: fieldSpp.value,
+          alamat: fieldAlamat.value.trim()
+        };
+      }
+
+      if (state.activeTab === 'coaches') {
+        return {
+          ...common,
+          role: 'coach',
+          posisi: fieldJabatan.value.trim(),
+          jabatan: fieldJabatan.value.trim(),
+          deskripsi: fieldAlamat.value.trim()
+        };
+      }
+
+      return {
+        ...common,
+        role: fieldRole.value,
+        alamat: fieldAlamat.value.trim()
+      };
+    }
+
+    async function syncUserRole(uid, payload) {
+      let roleValue = payload.role || 'player';
+
+      if (state.activeTab === 'players') roleValue = 'player';
+      if (state.activeTab === 'coaches') roleValue = 'coach';
+
+      await setDoc(doc(firestoreDb, 'users', uid), {
+        uid: uid,
+        nama: payload.nama || '',
+        name: payload.name || payload.nama || '',
+        email: payload.email || '',
+        role: roleValue,
+        status: payload.status || 'aktif',
+        updated_at: serverTimestamp()
+      }, { merge: true });
+    }
+
+    async function saveData() {
+      const uid = cleanId(fieldUid.value);
+
+      if (!uid) {
+        showToast('UID wajib diisi.', 'error');
+        return;
+      }
+
+      if (!fieldNama.value.trim()) {
+        showToast('Nama wajib diisi.', 'error');
+        return;
+      }
+
+      saveBtn.disabled = true;
+      const oldText = saveBtn.innerHTML;
+      saveBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Menyimpan...';
+
+      try {
+        const payload = buildPayload(uid);
+
+        if (!state.editingId) {
+          payload.created_at = serverTimestamp();
+        }
+
+        await setDoc(doc(firestoreDb, getCollectionName(), uid), payload, { merge: true });
+        await syncUserRole(uid, payload);
+
+        const emailChanged = Boolean(
+          state.editingId &&
+          state.editingOriginalEmail &&
+          payload.email &&
+          state.editingOriginalEmail !== payload.email
+        );
+
+        closeModal();
+        showToast(emailChanged
+          ? 'Data berhasil disimpan. Catatan: email login Firebase Auth tidak ikut berubah, jadi reset password ke email baru belum bisa sebelum akun login dibuat/diperbarui.'
+          : 'Data berhasil disimpan.'
+        );
+        updateStats();
+      } catch (error) {
+        console.error(error);
+        showToast('Gagal menyimpan data. Pastikan rules Firestore benar.', 'error');
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = oldText;
+      }
+    }
+
+    async function sendAthletePasswordReset() {
+      if (!state.editingId) {
+        showToast('Pilih data yang ingin direset passwordnya terlebih dahulu.', 'error');
+        return;
+      }
+
+      const email = fieldEmail.value.trim().toLowerCase();
+
+      if (!email) {
+        showToast('Email atlet belum diisi. Isi email dulu agar link reset bisa dikirim.', 'error');
+        return;
+      }
+
+      const yakin = confirm([
+        `Kirim link reset password ke ${email}?`,
+        '',
+        'Catatan: link hanya masuk kalau email ini sudah terdaftar di Firebase Authentication.',
+        'Kalau email baru hanya diganti dari form admin, email login Auth belum ikut berubah.'
+      ].join('\n'));
+
+      if (!yakin) return;
+
+      resetPasswordBtn.disabled = true;
+      const oldText = resetPasswordBtn.innerHTML;
+      resetPasswordBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Mengirim...';
+
+      try {
+        await sendPasswordResetEmail(auth, email, {
+          url: loginPageUrl(),
+          handleCodeInApp: false
+        });
+
+        await setDoc(doc(firestoreDb, 'users', state.editingId), {
+          password_reset_requested_at: serverTimestamp(),
+          password_reset_requested_by: state.user?.uid || '',
+          updated_at: serverTimestamp()
+        }, { merge: true });
+
+        showToast(`Link reset password sudah dikirim ke ${email}.`);
+      } catch (error) {
+        console.error(error);
+
+        let message = 'Gagal mengirim reset password.';
+
+        if (error.code === 'auth/user-not-found') {
+          message = 'Email ini belum terdaftar di Firebase Authentication. Data pemain saja tidak cukup, akunnya harus pernah dibuat untuk login.';
+        } else if (error.code === 'auth/invalid-email') {
+          message = 'Format email atlet tidak valid.';
+        } else if (error.code === 'auth/too-many-requests') {
+          message = 'Terlalu banyak permintaan reset. Coba lagi beberapa menit.';
+        } else if (error.code === 'auth/unauthorized-continue-uri') {
+          message = 'Domain aplikasi belum diizinkan di Firebase Authentication Authorized domains.';
+        }
+
+        showToast(message, 'error');
+      } finally {
+        resetPasswordBtn.disabled = !fieldEmail.value.trim();
+        resetPasswordBtn.innerHTML = oldText;
+      }
+    }
+
+    async function updateStatus(id, status) {
+      try {
+        await updateDoc(doc(firestoreDb, getCollectionName(), id), {
+          status: status,
+          updated_at: serverTimestamp()
+        });
+
+        await setDoc(doc(firestoreDb, 'users', id), {
+          status: status,
+          updated_at: serverTimestamp()
+        }, { merge: true });
+
+        showToast('Status berhasil diperbarui.');
+      } catch (error) {
+        console.error(error);
+        showToast('Gagal mengubah status.', 'error');
+      }
+    }
+
+    async function deleteRow(id) {
+      const yakin = confirm(`Hapus data ${id}? Data Authentication tidak ikut terhapus.`);
+
+      if (!yakin) return;
+
+      try {
+        await deleteDoc(doc(firestoreDb, getCollectionName(), id));
+
+        if (getCollectionName() !== 'users') {
+          await setDoc(doc(firestoreDb, 'users', id), {
+            status: 'nonaktif',
+            updated_at: serverTimestamp()
+          }, { merge: true });
+        }
+
+        showToast('Data berhasil dihapus/nonaktif.');
+        updateStats();
+      } catch (error) {
+        console.error(error);
+        showToast('Gagal menghapus data.', 'error');
+      }
+    }
+
+    async function seedDemoData() {
+      seedBtn.disabled = true;
+      const oldText = seedBtn.innerHTML;
+      seedBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Membuat...';
+
+      try {
+        const players = {
+          demo_raihan_10: {
+            uid: 'demo_raihan_10',
+            nama: 'Raihan Al Fatih',
+            name: 'Raihan Al Fatih',
+            email: 'raihan.demo@ssb.com',
+            role: 'player',
+            status: 'aktif',
+            status_spp: 'lunas',
+            posisi: 'Penyerang',
+            position: 'Penyerang',
+            kelas: 'U-12',
+            nomor_punggung: '10',
+            whatsapp: '08xxxxxxxxxx',
+            alamat: 'Tangerang Selatan',
+            created_at: serverTimestamp(),
+            updated_at: serverTimestamp()
+          },
+          demo_bintang_8: {
+            uid: 'demo_bintang_8',
+            nama: 'Bintang Pratama',
+            name: 'Bintang Pratama',
+            email: 'bintang.demo@ssb.com',
+            role: 'player',
+            status: 'aktif',
+            status_spp: 'aktif',
+            posisi: 'Gelandang',
+            position: 'Gelandang',
+            kelas: 'U-13',
+            nomor_punggung: '8',
+            whatsapp: '08xxxxxxxxxx',
+            alamat: 'Pamulang',
+            created_at: serverTimestamp(),
+            updated_at: serverTimestamp()
+          }
+        };
+
+        const coaches = {
+          redy: {
+            uid: 'redy',
+            nama: 'Coach Redy',
+            name: 'Coach Redy',
+            email: 'redy@ssb.com',
+            role: 'coach',
+            status: 'aktif',
+            posisi: 'Pelatih Kepala',
+            jabatan: 'Pelatih Kepala',
+            whatsapp: '08xxxxxxxxxx',
+            deskripsi: 'Pelatih kepala berpengalaman.',
+            created_at: serverTimestamp(),
+            updated_at: serverTimestamp()
+          },
+          rendi: {
+            uid: 'rendi',
+            nama: 'Coach Rendi',
+            name: 'Coach Rendi',
+            email: 'rendi@ssb.com',
+            role: 'coach',
+            status: 'aktif',
+            posisi: 'Pelatih Asisten',
+            jabatan: 'Pelatih Asisten',
+            whatsapp: '08xxxxxxxxxx',
+            deskripsi: 'Pelatih asisten bidang teknik.',
+            created_at: serverTimestamp(),
+            updated_at: serverTimestamp()
+          }
+        };
+
+        const playerWrites = Object.entries(players).map(([id, data]) => {
+          return setDoc(doc(firestoreDb, 'players', id), data, { merge: true });
+        });
+
+        const playerUserWrites = Object.entries(players).map(([id, data]) => {
+          return setDoc(doc(firestoreDb, 'users', id), {
+            uid: id,
+            nama: data.nama,
+            name: data.name,
+            email: data.email,
+            role: 'player',
+            status: data.status,
+            created_at: serverTimestamp(),
+            updated_at: serverTimestamp()
+          }, { merge: true });
+        });
+
+        const coachWrites = Object.entries(coaches).map(([id, data]) => {
+          return setDoc(doc(firestoreDb, 'coaches', id), data, { merge: true });
+        });
+
+        const coachUserWrites = Object.entries(coaches).map(([id, data]) => {
+          return setDoc(doc(firestoreDb, 'users', id), {
+            uid: id,
+            nama: data.nama,
+            name: data.name,
+            email: data.email,
+            role: 'coach',
+            status: data.status,
+            created_at: serverTimestamp(),
+            updated_at: serverTimestamp()
+          }, { merge: true });
+        });
+
+        await Promise.all([
+          ...playerWrites,
+          ...playerUserWrites,
+          ...coachWrites,
+          ...coachUserWrites
+        ]);
+
+        showToast('Data contoh pemain dan pelatih berhasil dibuat.');
+        updateStats();
+      } catch (error) {
+        console.error(error);
+        showToast('Gagal membuat data contoh.', 'error');
+      } finally {
+        seedBtn.disabled = false;
+        seedBtn.innerHTML = oldText;
+      }
+    }
+
+    async function startApp() {
+      if (!state.user) {
+        tableWrap.innerHTML = `
+          <div class="error">
+            <i class="fa-solid fa-lock" style="font-size:44px;color:#ef4444;margin-bottom:12px;"></i>
+            <h2>Belum Login</h2>
+            <p>Silakan login terlebih dahulu.</p>
+          </div>
+        `;
+        return;
+      }
+
+      try {
+        const ok = await checkAdmin();
+
+        if (!ok) {
+          tableWrap.innerHTML = `
+            <div class="error">
+              <i class="fa-solid fa-user-lock" style="font-size:44px;color:#ef4444;margin-bottom:12px;"></i>
+              <h2>Akses Ditolak</h2>
+              <p>Akun ini belum role admin aktif di collection users.</p>
+            </div>
+          `;
+          statStatus.textContent = 'Ditolak';
+          return;
+        }
+
+        statStatus.textContent = 'Admin';
+        updateStats();
+        listenActiveCollection();
+      } catch (error) {
+        console.error(error);
+        tableWrap.innerHTML = `
+          <div class="error">
+            <i class="fa-solid fa-triangle-exclamation" style="font-size:44px;color:#ef4444;margin-bottom:12px;"></i>
+            <h2>Gagal Membuka Admin</h2>
+            <p>Pastikan Firestore Rules sudah dipublish dan users/{UID} berisi role admin status aktif.</p>
+          </div>
+        `;
+      }
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((item) => item.classList.remove('active'));
+        tab.classList.add('active');
+
+        state.activeTab = tab.getAttribute('data-tab');
+        searchInput.value = '';
+        statusFilter.value = 'all';
+
+        listenActiveCollection();
+      });
+    });
+
+    searchInput.addEventListener('input', applyFilter);
+    statusFilter.addEventListener('change', applyFilter);
+    refreshBtn.addEventListener('click', listenActiveCollection);
+    addBtn.addEventListener('click', () => openModal());
+    seedBtn.addEventListener('click', seedDemoData);
+
+    closeModalBtn.addEventListener('click', closeModal);
+    cancelModalBtn.addEventListener('click', closeModal);
+    saveBtn.addEventListener('click', saveData);
+    resetPasswordBtn.addEventListener('click', sendAthletePasswordReset);
+    fieldEmail.addEventListener('input', () => {
+      if (state.editingId) {
+        resetPasswordBtn.disabled = !fieldEmail.value.trim();
+      }
+    });
+
+    editModal.addEventListener('click', (event) => {
+      if (event.target === editModal) {
+        closeModal();
+      }
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      state.user = user || null;
+      startApp();
+    });
+
+    window.addEventListener('beforeunload', () => {
+      if (state.unsubscribe) {
+        state.unsubscribe();
+      }
+    });
+  </script>
+</body>
+</html>
+
